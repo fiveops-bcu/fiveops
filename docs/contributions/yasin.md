@@ -93,3 +93,30 @@ acceptance assessment and final demonstration preparation.
 Remaining priorities include GitHub commit-status permissions,
 production validation, access-control review, monitoring
 evidence and final acceptance assessment.
+
+## 28 November 2026 - Quality gate and repository governance
+
+Completed additional hands-on technical work as Team Leader:
+
+- Resolved the observed Jenkins GitHub HTTP 403 issue.
+- Configured repository-restricted GitHub credentials.
+- Applied least-privilege token permissions.
+- Corrected the Jenkins HTTPS server URL.
+- Verified successful main pipeline Build #31.
+- Configured mandatory Jenkins pull request status checks.
+- Verified active branch protection without bypass actors.
+- Created controlled validation PR #56.
+- Executed baseline, negative and recovery experiments.
+- Demonstrated that failed application tests prevent
+  image publication and deployment.
+- Verified failed required status reporting in GitHub.
+- Closed the temporary PR without merging.
+
+The three PR builds produced SUCCESS, expected FAILURE
+and SUCCESS respectively.
+
+This contribution demonstrates practical CI/CD governance,
+security configuration, automated quality enforcement,
+controlled testing and evidence-based evaluation.
+
+See [Target 06 evidence](../evidence/target-06/README.md).

@@ -157,3 +157,32 @@ These limitations prevent Target 04 and Target 06 from being recorded as fully s
 Raw build reports and redacted screenshots should be linked under `docs/evidence/` following the agreed team evidence-naming convention.
 
 Deliberately introduced security test fixtures must remain isolated from the main branch.
+
+## Team Leader quality-gate validation - 28 November 2026
+
+| Target | Updated assessment |
+|---|---|
+| 04 | Partial - restricted GitHub credentials and active branch protection verified. Wider access audit remains outstanding. |
+| 06 | Controlled experiment PASS - successful baseline, intentional application-test rejection and successful recovery demonstrated. |
+
+Jenkins main Build #31 completed successfully in 39 seconds.
+
+PR #56 demonstrated:
+
+- Build #1: 13 passing tests.
+- Build #2: 13 passing tests and one intentional failure.
+- Image publication and deployment skipped after failure.
+- GitHub received the failed required Jenkins status.
+- Build #3: successful recovery with 13 passing tests.
+
+The protect-main ruleset requires:
+continuous-integration/jenkins/pr-head
+
+The HTTP 403 reporting issue was resolved in the
+observed validation runs.
+
+Full release-wide Target 06 compliance remains subject
+to final assessment. Production validation and the
+wider access-control audit remain outstanding.
+
+See [Target 06 evidence](evidence/target-06/README.md).
