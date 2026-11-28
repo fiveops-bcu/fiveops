@@ -157,6 +157,3 @@ These limitations prevent Target 04 and Target 06 from being recorded as fully s
 Raw build reports and redacted screenshots should be linked under `docs/evidence/` following the agreed team evidence-naming convention.
 
 Deliberately introduced security test fixtures must remain isolated from the main branch.
-
-
-
