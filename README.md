@@ -231,3 +231,24 @@ the active Jenkins TEST SSH credential.
 Production credential verification and fresh Vagrant
 provisioning remain outstanding. Key format validation
 does not replace environment-specific fingerprint approval.
+
+## Latest validation update — 28 November 2026
+
+Jenkins main Build #24 successfully completed application
+testing, security scanning, GHCR publication and TEST
+deployment for commit 246d2c4.
+
+All 13 automated tests passed with 97.09% coverage.
+
+Three controlled TEST rollback drills completed in 15,
+15 and 14 seconds. TEST infrastructure idempotency was
+also demonstrated through repeated provisioning runs.
+
+Production runtime validation, GitHub commit-status
+reporting, wider access-control verification, live alert
+notification testing and scheduled shutdown remain
+outstanding.
+
+See the updated [evaluation](docs/evaluation.md) and
+[release trace](docs/evidence/release-trace-target-01-03-06.md)
+for the current acceptance assessment.

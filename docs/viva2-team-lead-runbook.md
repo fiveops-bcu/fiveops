@@ -50,3 +50,28 @@ Original playbook filenames: `L1-people.png`, `L3-push-rejected.png`, `L4-board.
 ## Personal defence draft
 
 My contribution is the governance and integration of FiveOps. I established the repository and documentation, submitted pinned requirements and baseline Ansible playbooks, resolved the CI/CD and platform conflicts in PRs #28 and #31, and corrected the production deployment path and opt-in gate in PR #36. I coordinate evidence from every role, rather than claiming the team's technical contributions as my own. The remaining priority is to enforce passing Jenkins checks and demonstrate a traceable release with measured results. I will explain any incomplete tests and their impact on the client instead of claiming an unverified production-ready system.
+
+## Evidence update — 28 November 2026
+
+Use the following latest evidence during Viva 2:
+
+- Main Build #24: successful integrated CI/CD and TEST deployment.
+- Automated tests: 13 passed; 97.09% coverage.
+- GHCR image: support-app:246d2c4.
+- Automated rollback: three successful TEST drills,
+  with a maximum duration of 15 seconds.
+- Infrastructure: two actual provisioning runs with zero changes.
+- Database recovery: 874 milliseconds for a small synthetic dataset.
+- Security: successful Bandit negative and recovery tests.
+
+Explain the remaining limitations honestly:
+
+- Production runtime deployment has not been validated.
+- GitHub status reporting continues to return HTTP 403.
+- Gitleaks negative testing remains inconclusive.
+- A fresh VM rebuild remains outstanding.
+- Alert delivery and idle shutdown remain unverified.
+- Passing the Trivy policy does not mean zero vulnerabilities.
+
+Target 02 is demonstrated in TEST. Other acceptance
+targets remain partial or pending.
