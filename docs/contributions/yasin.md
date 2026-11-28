@@ -120,3 +120,19 @@ security configuration, automated quality enforcement,
 controlled testing and evidence-based evaluation.
 
 See [Target 06 evidence](../evidence/target-06/README.md).
+
+## 28 November 2026 - Deployment timing evaluation
+
+Completed the Target 01 merge-to-TEST timing
+evaluation using PR #57 and Jenkins Build #32.
+
+Correlated the GitHub merge timestamp with Jenkins
+deployment health and version verification.
+
+Measured elapsed duration: 2 minutes 45.111 seconds.
+
+The release achieved the TEST timing threshold.
+Collected additional release traceability evidence
+for Target 03, including the immutable GHCR digest.
+
+Production runtime validation remains outstanding.
