@@ -51,3 +51,70 @@
 ## Acceptance and reporting
 
 Record the method, actual inputs, date, output and failures (including failed runs). A result passes only if the corresponding target is measured and supported by a traceable file or log. Use the target IDs in sprint retrospectives and the final Viva 2 demonstration.
+
+
+
+## Security and quality evaluation update — 28 November 2026
+
+**Contributor:** Fadumo Ibrahim — Quality and Security Engineer
+
+### Target 04 — Access control and least privilege
+
+**Result: Pending — partially verified.**
+
+An access-control review was conducted across the available GitHub and Jenkins configurations. Individual GitHub account access and personal two-factor authentication were confirmed. Jenkins account permissions, authorization settings and credential identifiers were also inspected.
+
+The review identified that further verification of Jenkins permissions, credential scope, repository administration controls, team-wide two-factor authentication and VM users/groups is required.
+
+Although progress has been made towards individual accountability and secure credential management, the available evidence does not demonstrate that all shared administrator access has been eliminated or that least privilege is consistently enforced.
+
+### Target 06 — Testing and deployment gates
+
+**Result: Pending — positive validation and controlled negative-test evidence available.**
+
+On 27 November 2026, Jenkins main Build #19 successfully completed the integrated pipeline using commit `12e70937b49220f2f6c822003a1c45fd9a76b2a7`.
+
+The build completed in approximately 58 seconds, with 13 passing tests and no reported test failures. Gitleaks, Bandit and Trivy security gates completed successfully under the configured scanning policies.
+
+The Docker image was published to GHCR and successfully deployed to the TEST environment through Ansible. Application health verification passed, with no failed or unreachable hosts reported.
+
+Production deployment was not enabled during this validation. Therefore, the result does not establish production deployment compliance or demonstrate that every release satisfies the minimum 80% coverage requirement.
+
+### Security validation results
+
+| Security control | Method | Observed result |
+|---|---|---|
+| Gitleaks | Repository and Git history scanning | No secrets detected during the successful baseline scan |
+| Bandit | Python static application security testing | Baseline passed; controlled negative Build #2 failed and recovery Build #3 succeeded |
+| Trivy | Container image vulnerability scanning | No blocking HIGH or CRITICAL vulnerabilities under the configured policy |
+| TEST deployment | Automated Ansible deployment and health verification | Successful |
+| Gitleaks negative test | Synthetic credentials introduced on an isolated test branch | Inconclusive; expected blocking behaviour was not demonstrated |
+| Access control | GitHub and Jenkins configuration review | Partially verified |
+
+### Critical evaluation and remaining risks
+
+The integrated security gates improve release assurance by identifying potential security issues before image publication and deployment. Automated scanning also reduces dependence on manual inspection and provides repeatable evidence for release decisions.
+
+However, a successful security scan does not guarantee that the application is free from vulnerabilities or exposed credentials. Unfixed container vulnerabilities remain a residual risk and require continued monitoring.
+
+Further work should include validating Gitleaks blocking behaviour with an appropriate synthetic test fixture, completing the access-control audit and confirming that sensitive information is not exposed in centralised application logs.
+
+These limitations prevent Target 04 and Target 06 from being recorded as fully satisfied at this stage.
+
+### Evidence and traceability
+
+- [Security pipeline implementation — PR #26](https://github.com/fiveops-bcu/fiveops/pull/26)
+- [Security validation task — Issue #19](https://github.com/fiveops-bcu/fiveops/issues/19)
+- [Individual contribution update — PR #47](https://github.com/fiveops-bcu/fiveops/pull/47)
+- [Final security validation — PR #53](https://github.com/fiveops-bcu/fiveops/pull/53)
+- [Individual security contribution record](contributions/fadumo.md)
+- Jenkins main Build #19 and archived security reports.
+- Bandit negative Build #2 and recovery Build #3.
+- Gitleaks isolated negative-test build results.
+
+Raw build reports and redacted screenshots should be linked under `docs/evidence/` following the agreed team evidence-naming convention.
+
+Deliberately introduced security test fixtures must remain isolated from the main branch.
+
+
+
