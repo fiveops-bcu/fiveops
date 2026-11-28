@@ -60,12 +60,12 @@ are retained for traceability.
 
 | Target | Updated result | Evidence and limitations |
 |---|---|---|
-| 01 | Partial | Jenkins main Build #19 completed in 58 seconds. Full commit-to-live timing remains outstanding. |
+| 01 | PASS (TEST) | PR #57 and Jenkins Build #32 demonstrated deployment in 165.111 seconds against the 1200-second threshold. Evidence merged through PR #58. Production remains unverified. |
 | 02 | PASS (TEST) | Three rollback drills completed in 15, 15 and 14 seconds. Slowest recovery was 15 seconds, below the 600-second threshold. |
 | 03 | Partial | Main Build #24 records commit 246d2c4, successful GHCR publication and TEST deployment. Complete production release trace remains outstanding. |
 | 04 | Partial | Individual access and deployment credentials have been reviewed. Jenkins least-privilege permissions and wider account audit remain outstanding. |
 | 05 | Partial | Two actual TEST provisioning runs returned changed=0. Fresh VM rebuild and full infrastructure validation remain outstanding. |
-| 06 | Partial | 13 tests passed with 97.09% coverage. Bandit rejection demonstrated. Failed application-test deployment prevention and required GitHub checks remain outstanding. |
+| 06 | PASS (controlled validation) | PR #56 demonstrated baseline success, intentional test failure, deployment prevention and recovery. Coverage reached 97.09%. Mandatory Jenkins checks are active. Evidence merged through PR #57. Release-wide compliance remains unverified. |
 | 07 | Pending | Monitoring configuration exists. Three timed alert notification trials remain outstanding. |
 | 08 | Pending | Automated scheduled TEST shutdown has not been evidenced. |
 
