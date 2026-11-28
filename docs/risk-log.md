@@ -26,3 +26,17 @@
 3. Escalate a leaked credential immediately; revoke/rotate it before any cosmetic repository clean-up.
 4. If one person cannot complete an assigned task, document the hand-off and accept/decline decision without personal judgement.
 5. Cross-reference the release targets in [`evaluation.md`](evaluation.md).
+
+## Risk review — 28 November 2026
+
+| Risk | Updated assessment |
+|---|---|
+| Automated rollback failure | Reduced: three successful controlled TEST drills; production recovery remains unverified. |
+| GitHub commit-status reporting | Open: Jenkins HTTP 403 prevents reliable status reporting. |
+| Production deployment | Open: runtime validation and production SSH verification required. |
+| Infrastructure reproducibility | Reduced: TEST idempotency demonstrated; fresh rebuild outstanding. |
+| Secret detection | Open: Gitleaks negative test inconclusive. |
+| Container vulnerabilities | Open: unfixed findings require continued monitoring. |
+| Jenkins authorisation | Open: least-privilege review required. |
+| Monitoring and notifications | Open: live end-to-end alert timing not evidenced. |
+| Idle resource consumption | Open: scheduled shutdown not validated. |

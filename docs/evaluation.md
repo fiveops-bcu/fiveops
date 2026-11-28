@@ -52,6 +52,48 @@
 
 Record the method, actual inputs, date, output and failures (including failed runs). A result passes only if the corresponding target is measured and supported by a traceable file or log. Use the target IDs in sprint retrospectives and the final Viva 2 demonstration.
 
+## Evaluation update — 28 November 2026
+
+This update supersedes the earlier interim assessment
+where newer evidence is available. Historical observations
+are retained for traceability.
+
+| Target | Updated result | Evidence and limitations |
+|---|---|---|
+| 01 | Partial | Jenkins main Build #19 completed in 58 seconds. Full commit-to-live timing remains outstanding. |
+| 02 | PASS (TEST) | Three rollback drills completed in 15, 15 and 14 seconds. Slowest recovery was 15 seconds, below the 600-second threshold. |
+| 03 | Partial | Main Build #24 records commit 246d2c4, successful GHCR publication and TEST deployment. Complete production release trace remains outstanding. |
+| 04 | Partial | Individual access and deployment credentials have been reviewed. Jenkins least-privilege permissions and wider account audit remain outstanding. |
+| 05 | Partial | Two actual TEST provisioning runs returned changed=0. Fresh VM rebuild and full infrastructure validation remain outstanding. |
+| 06 | Partial | 13 tests passed with 97.09% coverage. Bandit rejection demonstrated. Failed application-test deployment prevention and required GitHub checks remain outstanding. |
+| 07 | Pending | Monitoring configuration exists. Three timed alert notification trials remain outstanding. |
+| 08 | Pending | Automated scheduled TEST shutdown has not been evidenced. |
+
+### Rollback evaluation
+
+- Diagnostic job: FiveOps-TEST-Rollback-Drill.
+- Build #1: 15 seconds, PASS.
+- Build #2: 15 seconds, PASS.
+- Build #3: 14 seconds, PASS.
+- Average: 14.67 seconds.
+- Slowest: 15 seconds.
+- Restored release: 55b27ab.
+- Application health and database readiness confirmed.
+- Scope: existing TEST infrastructure, not full disaster recovery.
+
+### Supporting evidence
+
+- [Platform contribution](contributions/abdisalan.md)
+- [CI/CD contribution](contributions/arkadiusz.md)
+- [Security contribution](contributions/fadumo.md)
+- [Operations contribution](contributions/aissatou.md)
+- [Rollback documentation](operations/rollback.md)
+- [Jenkins main Build #24](https://win-d52ppdakv0f.tailc7815e.ts.net/job/FiveOps-Pipeline/job/main/24/)
+
+Production deployment remains unverified. Security policy
+compliance does not establish that the container is free
+of vulnerabilities. Gitleaks negative testing remains
+inconclusive.
 
 
 ## Security and quality evaluation update — 28 November 2026
@@ -115,6 +157,3 @@ These limitations prevent Target 04 and Target 06 from being recorded as fully s
 Raw build reports and redacted screenshots should be linked under `docs/evidence/` following the agreed team evidence-naming convention.
 
 Deliberately introduced security test fixtures must remain isolated from the main branch.
-
-
-
