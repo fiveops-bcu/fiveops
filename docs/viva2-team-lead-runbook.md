@@ -75,3 +75,22 @@ Explain the remaining limitations honestly:
 
 Target 02 is demonstrated in TEST. Other acceptance
 targets remain partial or pending.
+
+## Team Leader quality-gate demonstration
+
+Demonstrate the following evidence:
+
+1. Restricted GitHub token permissions.
+2. Correct Jenkins HTTPS configuration.
+3. Successful main Build #31 in 39 seconds.
+4. Active protect-main ruleset.
+5. Successful PR #56 baseline Build #1.
+6. Expected negative Build #2.
+7. Skipped image publication and deployment stages.
+8. Failed required GitHub status check.
+9. Successful recovery Build #3.
+10. PR #56 closed without merging.
+
+Explain least privilege, automated quality gates,
+branch protection, controlled failure testing and
+remaining production and access-control limitations.

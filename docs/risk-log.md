@@ -40,3 +40,15 @@
 | Jenkins authorisation | Open: least-privilege review required. |
 | Monitoring and notifications | Open: live end-to-end alert timing not evidenced. |
 | Idle resource consumption | Open: scheduled shutdown not validated. |
+
+## Quality gate risk update - 28 November 2026
+
+| Risk | Updated status |
+|---|---|
+| Jenkins GitHub HTTP 403 | Resolved in observed validation builds |
+| Incorrect Jenkins build URL | Resolved |
+| Missing mandatory Jenkins status check | Mitigated |
+| Defective application deployment | Mitigated through controlled negative testing |
+| Excessive Jenkins permissions | Wider audit outstanding |
+| GitHub status spoofing | Residual risk where any status source is accepted |
+| Production runtime failure | Outstanding |

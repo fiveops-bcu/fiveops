@@ -252,3 +252,17 @@ outstanding.
 See the updated [evaluation](docs/evaluation.md) and
 [release trace](docs/evidence/release-trace-target-01-03-06.md)
 for the current acceptance assessment.
+
+## Quality gate validation - 28 November 2026
+
+GitHub commit-status reporting has been restored.
+The Jenkins PR status check is now mandatory under
+the active protect-main ruleset.
+
+Controlled baseline, failure and recovery testing
+was completed through PR #56.
+
+Failed application tests prevented subsequent image
+publication and deployment.
+
+See [Target 06 validation evidence](docs/evidence/target-06/README.md).
