@@ -160,3 +160,22 @@ Independent logging verification and final evidence collection
 remain outstanding due to VM connectivity issues.
 
 Evidence: docs/operations/centralised-logging.md
+
+## Operational Evaluation Update - 29 November 2026
+
+- Verified successful Alertmanager notification delivery to the approved Discord alerts channel at 14:46 UTC.
+- Recorded the synthetic notification test and supporting screenshot.
+- Updated the evaluation document with the rollback and PostgreSQL recovery results reported by Abdisalan.
+- Documented the three reported rollback durations and compared them against the ten-minute recovery threshold.
+- Distinguished completed notification verification from the outstanding controlled application failure tests.
+- Created a draft pull request and requested peer review through GitHub.
+
+### Outstanding Activities
+
+- Complete three controlled alert delivery trials for Target 07.
+- Verify alert resolution following application recovery.
+- Obtain automated idle shutdown evidence for Target 08.
+- Reconcile the final deployed logging configuration with the repository.
+- Complete final documentation and pull request review.
+
+Evidence: docs/operations/evaluation-results.md
