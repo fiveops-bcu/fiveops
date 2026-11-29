@@ -186,3 +186,51 @@ to final assessment. Production validation and the
 wider access-control audit remain outstanding.
 
 See [Target 06 evidence](evidence/target-06/README.md).
+
+## Consolidated evaluation — 29 November 2026
+
+This assessment supersedes older status statements.
+Historical observations are retained for traceability.
+
+| Target | Current result | Evidence |
+|---|---|---|
+| 01 | PASS (TEST) | Build #32: 165.111 seconds. See [evidence](evidence/target-01/README.md). |
+| 02 | PASS (TEST) | Three rollback drills: 15, 15 and 14 seconds. See [operations results](operations/evaluation-results.md). |
+| 03 | TEST trace demonstrated; overall partial | PR #67 contains 20 screenshots. Production and every-release traceability remain unverified. See [evidence](evidence/target-03/README.md). |
+| 04 | PARTIAL | Organisation 2FA enforced; 5/5 members verified. Jenkins permissions, credentials and VM access audit outstanding. |
+| 05 | PARTIAL | Two reported Ansible runs returned changed=0. Fresh rebuild and original provisioning logs outstanding. |
+| 06 | PASS (controlled experiment) | Failed tests prevented deployment. Build #38 recorded 21 passing tests and 97.66% coverage. Release-wide compliance remains unverified. |
+| 07 | PARTIAL | Monitoring operational and synthetic Discord notification received. Three timed controlled alert trials remain outstanding. |
+| 08 | PARTIAL | Shutdown implementation and preparation exist. Actual scheduled VM power-off remains unverified. |
+
+### Target 04 supporting evidence
+
+- [GitHub 2FA verification](https://github.com/fiveops-bcu/fiveops/pull/54#issuecomment-7259773189)
+- [Access audit](evidence/fadumo-target04-access-audit.md)
+- [Secrets inventory](secrets-inventory.md)
+- [Security contribution](contributions/fadumo.md)
+
+### Target 05 supporting evidence
+
+- [Infrastructure evidence](evidence/target-05/README.md)
+- [Platform contribution](contributions/abdisalan.md)
+- [PR #63](https://github.com/fiveops-bcu/fiveops/pull/63)
+
+### Target 07 supporting evidence
+
+- [Operational results](operations/evaluation-results.md)
+- [Centralised logging](operations/centralised-logging.md)
+- [Operations contribution](contributions/aissatou.md)
+- [PR #60](https://github.com/fiveops-bcu/fiveops/pull/60)
+
+### Target 08 supporting evidence
+
+- [Shutdown documentation](operations/idle-shutdown.md)
+- [Ansible playbook](../ansible/playbooks/idle-shutdown.yml)
+- [Jenkins pipeline](../jenkins/idle-shutdown.Jenkinsfile)
+- [CI/CD contribution](contributions/arkadiusz.md)
+- [PR #65](https://github.com/fiveops-bcu/fiveops/pull/65)
+- [PR #66](https://github.com/fiveops-bcu/fiveops/pull/66)
+
+No unperformed test is recorded as passed.
+Production acceptance remains unverified.
