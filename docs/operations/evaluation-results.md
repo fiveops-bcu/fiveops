@@ -28,9 +28,9 @@ Required: Each rollback must complete within ten minutes.
 
 | Trial | Original version | Restored version | Start time (UTC) | Recovery time (UTC) | Duration | Result |
 |---|---|---|---|---|---|---|
-| 1 | Not recorded | Not recorded | Not recorded | Not recorded | 15 seconds | PASS (reported) |
-| 2 | Not recorded | Not recorded | Not recorded | Not recorded | 15 seconds | PASS (reported) |
-| 3 | Not recorded | Not recorded | Not recorded | Not recorded | 14 seconds | PASS (reported) |
+| 1 | 55b27ab | 55b27ab | 21:26:04 | 21:26:19 | 15 seconds | PASS (verified) |
+| 2 | 55b27ab | 55b27ab | 21:32:48 | 21:33:03 | 15 seconds | PASS (verified) |
+| 3 | 55b27ab | 55b27ab | 21:35:50 | 21:36:04 | 14 seconds | PASS (verified) |
 
 ## PostgreSQL Recovery
 
@@ -105,7 +105,7 @@ Further details: docs/operations/centralised-logging.md
 - Slowest recorded rollback: 15 seconds.
 - All three reported rollback durations were below the ten-minute threshold.
 - Rollback and database restoration were performed by Abdisalan.
-- Exact rollback timestamps were unavailable in the recorded evidence.
+- Exact rollback timestamps were independently verified on 29 November 2026 using Jenkins builds #1, #2 and #3 from 27 November 2026.
 - Application health following the isolated database restoration remains unconfirmed.
 
 ## Discord Notification Verification - 29 November 2026
@@ -119,3 +119,20 @@ Further details: docs/operations/centralised-logging.md
 - This test does not count towards the three Target 07 controlled alert trials.
 
 Evidence: Aissatou_03_Alertmanager_Discord_Notification.png
+
+## Target 08 Status Update - 29 November 2026
+
+Arkadiusz confirmed that successful implementation and
+testing of automated idle shutdown have not been verified.
+
+The following evidence remains unavailable:
+
+- Confirmed shutdown and startup schedule.
+- Successful Jenkins execution records.
+- VM power-state verification.
+
+Shutdown and deployment activities will remain on hold
+until the controlled alert tests have been coordinated.
+
+Target 08 remains pending implementation confirmation
+and verification. No successful outcome is claimed.
