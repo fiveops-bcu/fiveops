@@ -38,3 +38,21 @@
 - For each new decision, link a meeting note, PR or issue, note the rejected alternative, and state its impact on security and assessment scope.
 - If the team moves Jenkins to cloud hosting, record the provider, cost/free limits, administrative owner, private access, rollback plan, and how Vagrant/Ansible evidence remains satisfied.
 - Do not change another contributor's historical Git author attribution. PR #9 was authored by Yasin and reviewed by Abdisalan; its playbook operational ownership remains assigned to Abdisalan unless the team changes it explicitly.
+
+## Decision - Mandatory Jenkins quality gate
+
+**Date:** 28 November 2026
+**Decision owner:** Yasin Mohammed Miah
+
+Require continuous-integration/jenkins/pr-head under
+the active protect-main GitHub ruleset.
+
+Rationale: prevent changes from being merged without
+successful automated Jenkins validation.
+
+Validation: PR #56 demonstrated baseline success,
+expected failure and successful recovery.
+
+Trade-off: merging depends on Jenkins availability.
+Restricted credentials and clear recovery procedures
+are required to maintain reliable delivery.

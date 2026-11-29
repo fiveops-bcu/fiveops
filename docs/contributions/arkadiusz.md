@@ -1,63 +1,88 @@
-# Arkadiusz Borkowski – CI/CD Engineer Contribution
-
-## Done
-
-- Implemented the Docker image build stage in the Jenkins CI/CD pipeline.
-- Created and merged Pull Request #12: Add Docker image build stage.
-- Verified Jenkins Build #2 on `main`: SUCCESS.
-- Confirmed 13 automated tests passed.
-- Confirmed PostgreSQL integration test passed.
-- Achieved 97.09% test coverage, exceeding the 80% requirement.
-- Confirmed Jenkins archived the coverage report and recorded JUnit test results.
-- Integrated Gitleaks, Bandit and Trivy security stages through the team's merged Pull Request #26.
-- Reviewed the GHCR publishing requirements and confirmed the Jenkins credential ID `ghcr-push`.
-- Created Pull Request #28 for GHCR publishing and Ansible TEST deployment integration.
-- Created Pull Request #29 for a dedicated Ansible production deployment playbook.
-- Created a Jenkins production approval and deployment change for team review.
-- Reviewed Abdisalan's Pull Request #31 and submitted a Request Changes review to coordinate GHCR publishing with the TEST deployment workflow.
-
 ## In progress
 
-- Integrating GHCR publishing with the Ansible TEST deployment workflow.
-- Coordinating with Abdisalan on Pull Request #31.
-- Completing Jenkins production approval and deployment integration.
-- Verifying Gitleaks, Bandit and Trivy availability and execution on Jenkins.
-- Preparing the final end-to-end Jenkins pipeline validation.
-- Updating individual contribution documentation.
+- Resolving the GitHub commit-status reporting issue (HTTP 403) affecting Jenkins credential `github-access`.
+- Completing the remaining Jenkins production approval and deployment validation with Abdisalan.
+- Confirming production SSH key verification and production runtime readiness.
+- Verifying the security of the diagnostic Jenkins job with Abdisalan.
+- Completing final contribution documentation and collecting outstanding evidence.
+
+## Completed verification
+
+- Successfully implemented and verified the Jenkins CI/CD pipeline stages for Gitleaks, Docker/PostgreSQL tests, Bandit, Docker image builds and Trivy.
+- Successfully executed all 13 automated tests with 97.09% code coverage.
+- Verified Gitleaks scans with no secrets detected.
+- Verified Bandit scans with no security issues identified.
+- Successfully completed Trivy vulnerability scans with zero HIGH and CRITICAL vulnerabilities in subsequent builds.
+- Successfully built Docker images tagged with Git commit SHAs.
+- Successfully published authorised Docker images to GitHub Container Registry (GHCR).
+- Verified GHCR authentication and image retrieval on the TEST environment.
+- Successfully deployed GHCR-published images to TEST using Ansible.
+- Verified application health and PostgreSQL availability after TEST deployment.
+- Confirmed successful Ansible deployment with zero failed and unreachable tasks.
+- Completed three controlled TEST rollback drills, all passing within 15, 15 and 14 seconds.
+- Verified restoration of release `55b27ab`, its original immutable image reference and database availability.
+- Achieved Evaluation Target 02.
 
 ## Next steps
 
-1. Coordinate with Abdisalan to update PR #31 to use the GHCR-published image.
-2. Integrate the existing Jenkins credential `ghcr-push`.
-3. Verify that the TEST environment can pull the image from GHCR.
-4. Complete the Jenkins production approval and Ansible PROD deployment integration.
-5. Confirm PostgreSQL 17 is used consistently across environments.
-6. Run the complete Jenkins pipeline and collect build evidence.
-7. Verify test results, security reports, image digest and deployment health checks.
-8. Update documentation and request final team review.
+1. Resolve the GitHub commit-status 403 error by confirming the required token permissions and repository access.
+2. Complete diagnostic Jenkins job security verification with Abdisalan.
+3. Verify the production SSH key and production environment configuration.
+4. Complete production approval and runtime validation when authorised.
+5. Confirm that all required Jenkins build evidence and security reports are recorded.
+6. Finalise individual contribution documentation and submit it for team review.
 
 ## Blockers and dependencies
 
-- PR #28 requires review and integration with Abdisalan's deployment implementation.
-- PR #29 requires review and confirmation of production deployment configuration.
-- PR #31 requires changes to align direct image transfer with the agreed GHCR publishing workflow.
-- Jenkins security tool availability and successful execution still need verification.
-- GHCR publishing and TEST/PROD image pulling require validation using the configured credentials.
-- Production deployment depends on Ansible Vault configuration, SSH access and manual approval permissions.
-- Full pipeline validation depends on Jenkins server availability and coordination with the platform team.
+- GitHub commit-status reporting remains unsuccessful. Jenkins continues to receive HTTP 403 `Resource not accessible by personal access token` when attempting to publish commit statuses using the `github-access` credential.
+- The effective GitHub token permissions and repository access for the `github-access` credential require verification by Yasin and Fadumo.
+- Production deployment verification depends on Abdisalan completing the remaining PROD configuration and SSH key verification.
+- Diagnostic Jenkins job security requires confirmation from Abdisalan.
+- Production runtime validation remains outstanding.
 
-## Evidence
+## Latest Jenkins Evidence
 
-- Pull Request #12: Add Docker image build stage – merged.
-- Pull Request #26: Add Gitleaks, Bandit and Trivy security gates – merged.
-- Pull Request #28: Integrate GHCR publishing and TEST deployment – open.
-- Pull Request #29: Add Ansible production deployment playbook – open.
-- Pull Request #31: Jenkins image transfer and Ansible TEST deployment – review requested changes.
-- Jenkins Build #2 on `main`: SUCCESS.
+**Build #24 – Successful pipeline execution**
+
+- Jenkins build URL: https://win-d52ppdakv0f.tailc7815e.ts.net/job/FiveOps-Pipeline/job/main/24/
+- Branch: `main`
+- Result: SUCCESS
+- Commit SHA: `246d2c415ed9fa6b50b22115a7c2161f2a492021`
+- Commit message: `docs(platform): document verified automated rollback evaluation (#50)`
+- Gitleaks: 49 commits scanned, no leaks found.
 - Automated tests: 13 passed.
-- PostgreSQL integration test: passed.
-- Test coverage: 97.09%.
-- JUnit test results and coverage report archived by Jenkins.
-- Docker-based test execution completed successfully using PostgreSQL 17.
+- Code coverage: 97.09%.
+- Bandit: no issues identified.
+- Trivy: zero HIGH and CRITICAL vulnerabilities.
+- Docker image: `ghcr.io/fiveops-bcu/support-app:246d2c4`
+- GHCR digest: `sha256:ed31fb146bfed39c78d3ac00126ff478e192e6ba676f79ea4c077a6ebaa30580`
+- GHCR publishing: successful.
+- TEST deployment: successful.
+- Application health verification: successful.
+- Ansible recap: `ok=14`, `changed=4`, `unreachable=0`, `failed=0`, `skipped=0`, `rescued=0`.
+- Production approval and deployment: skipped.
 
-**Validation status:** The complete GHCR publishing, security scanning and TEST/PROD deployment workflow has not yet been verified end to end.
+**Outstanding issue – GitHub commit status**
+
+- Jenkins received HTTP 403 during checkout and post-build commit-status updates.
+- Error: `Resource not accessible by personal access token`.
+- The pipeline itself completed successfully.
+- Token permission and repository access verification remains outstanding.
+
+**Automated Rollback Evaluation**
+
+- Three controlled TEST rollback drills completed successfully.
+- Recorded durations: 15 seconds, 15 seconds and 14 seconds.
+- Average duration: 14.67 seconds.
+- Recovery release: `55b27ab`.
+- Original immutable image reference and database availability verified.
+- Evaluation Target 02: achieved.
+
+**Earlier Jenkins verification**
+
+- Build #19 successfully completed the CI/CD pipeline, GHCR publishing and TEST deployment.
+- Build #18 previously encountered a Trivy runtime SIGBUS error. Subsequent successful Trivy scans in Builds #19 and #24 demonstrate that this earlier failure is no longer blocking the pipeline.
+
+**Validation status**
+
+The automated CI pipeline, security scans, GHCR publishing, TEST deployment and automated rollback evaluation have been successfully demonstrated. GitHub commit-status reporting and final production validation remain outstanding.

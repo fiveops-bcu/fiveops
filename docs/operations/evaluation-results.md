@@ -86,4 +86,13 @@ This organisational security restriction prevented the webhook notification inte
 
 The existing Prometheus, Grafana and Alertmanager monitoring services remain unchanged.
 
-An alternative approved notification method is awaiting agreement with the team. Target 07 alert-delivery testing remains pending.
+Discord was approved by the team lead as the alternative notification channel. The configuration has been prepared, but live notification delivery requires verification. Target 07 alert-delivery testing remains pending.
+
+## Centralised Logging Evaluation - 29 November 2026
+
+- The original Loki and Alloy configurations were used as the basis for the live implementation.
+- Abdisalan adapted the configuration to support authenticated NGINX forwarding, file-based log collection and Alloy v1.22.0.
+- Successful application log delivery to Loki was confirmed by Abdisalan.
+- Independent Grafana verification and supporting evidence collection remain pending due to VM connectivity issues.
+
+Further details: docs/operations/centralised-logging.md

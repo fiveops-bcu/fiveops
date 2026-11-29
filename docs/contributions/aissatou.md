@@ -92,7 +92,7 @@ My assigned responsibilities include:
 - Prepared evaluation results documentation for Targets 02, 07 and 08.
 - Coordinated with team members regarding outstanding evaluation tasks.
 
-### Outstanding Tasks
+### Outstanding Tasks as of 27 November 2026
 
 - Configure and verify Discord notifications with Yasin.
 - Complete three coordinated alert delivery tests.
@@ -103,7 +103,7 @@ My assigned responsibilities include:
 - Deploy and verify centralised logging using Loki and Grafana Alloy.
 - Finalise evaluation results and supporting evidence.
 
-## Current Implementation Status
+## Implementation Status as of 27 November 2026
 
 The monitoring stack has been successfully deployed and
 verified in the TEST environment. Prometheus, Grafana,
@@ -145,3 +145,18 @@ Evidence: commit a306a91.
 Live deployment, Alloy configuration validation and end-to-end
 log collection verification remain pending VM availability
 and authorised access to the TEST environment.
+
+## Centralised Logging Update - 29 November 2026
+
+- Reviewed feedback from Abdisalan regarding the live logging implementation.
+- Confirmed that the original Loki and Alloy configurations were used as the basis for the deployed solution.
+- Updated the centralised logging documentation to reflect the adapted infrastructure.
+- Documented Alloy v1.22.0, file-based log collection and authenticated NGINX forwarding.
+- Recorded successful application log delivery as confirmed by Abdisalan.
+- Distinguished the original implementation from subsequent infrastructure adaptations.
+- Reviewed and resolved merge conflicts to preserve monitoring configurations and team documentation.
+
+Independent logging verification and final evidence collection
+remain outstanding due to VM connectivity issues.
+
+Evidence: docs/operations/centralised-logging.md

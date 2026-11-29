@@ -1,59 +1,108 @@
-# FiveOps Centralised Logging
+# Centralised Logging
 
 ## Purpose
 
-Centralised logging supports application troubleshooting,
-incident investigation and operational monitoring.
+Centralised logging supports application troubleshooting, incident investigation and operational monitoring within the FiveOps TEST environment.
 
-## Architecture
+## Original Implementation
 
-- Grafana Alloy collects TEST application container logs.
-- Loki receives and stores application logs.
-- Grafana provides an interface for viewing and querying logs.
+The initial logging configuration was developed using Grafana Loki and Grafana Alloy.
+
+- Loki was configured to receive and store application logs.
+
+- Grafana was configured to use Loki as a data source.
+
+- Alloy v1.9.2 was configured to collect application container logs through the Docker socket.
+
+- Docker Compose configurations were prepared to support deployment and persistent log storage.
+
+The original configurations were committed to GitHub and used as the basis for the live implementation.
+
+## Final Deployed Architecture
+
+The original configuration was adapted by Abdisalan to meet the requirements of the live infrastructure.
+
+The deployed implementation includes:
+
+- Grafana Alloy v1.22.0.
+
+- File-based application log collection.
+
+- Authenticated NGINX forwarding between Alloy and Loki.
+
+- Centralised application log storage using Loki.
+
+- Grafana as the intended interface for viewing and querying logs.
 
 ## Security Considerations
 
 - Restrict log collection to the authorised TEST environment.
-- Obtain approval before accessing the Docker socket.
-- Treat Docker socket access as privileged access.
-- Use an approved private connection between Alloy and Loki.
-- Do not publicly expose the unauthenticated Loki endpoint.
+
+- Use authenticated forwarding to protect log ingestion.
+
+- Avoid publicly exposing the Loki endpoint.
+
+- Store authentication credentials securely outside GitHub.
+
 - Avoid collecting or exposing sensitive application data.
 
-## Verification
+- Restrict access to authorised team members.
 
-- Validate the Loki and Alloy configurations.
-- Confirm Loki is running on the monitoring VM.
-- Confirm Alloy is running on the TEST VM.
-- Verify connectivity between Alloy and Loki.
-- Confirm TEST application logs appear in Grafana.
-- Capture redacted screenshots for evaluation and Viva 2.
+## Implementation Responsibilities
 
-## Current Status
+The initial Loki and Alloy configurations, Grafana data source configuration and logging documentation were developed by Aissatou.
 
-Configuration and deployment files have been prepared
-and committed to GitHub.
+Abdisalan adapted the original configuration to support the live infrastructure, including authenticated NGINX forwarding, file-based collection and the updated Alloy version.
 
-Live deployment and end-to-end verification remain
-pending VM availability and team authorisation.
+## Verification Results
 
-## Logging Test Cases
+Abdisalan confirmed that the live logging implementation is operational and that application logs are successfully reaching Loki.
 
-| ID | Test | Expected Result | Status |
-|---|---|---|---|
-| L01 | Validate Loki configuration | No configuration errors | Pending |
-| L02 | Validate Alloy configuration | No configuration errors | Pending |
-| L03 | Check Loki service | Loki is running and ready | Pending |
-| L04 | Check Alloy service | Alloy is running successfully | Pending |
-| L05 | Verify private connectivity | Alloy can securely reach Loki | Pending |
-| L06 | Verify Grafana data source | Loki connection is successful | Pending |
-| L07 | Query TEST application logs | Application logs appear in Grafana | Pending |
-| L08 | Verify log labels | TEST environment and app service labels are present | Pending |
+| ID | Test | Status |
+|---|---|---|
+| L01 | Validate Loki configuration | Detailed evidence pending |
+| L02 | Validate Alloy configuration | Detailed evidence pending |
+| L03 | Check Loki service | Operational, reported by Abdisalan |
+| L04 | Check Alloy service | Operational, reported by Abdisalan |
+| L05 | Verify log forwarding | Successful, reported by Abdisalan |
+| L06 | Verify Grafana data source | Independent verification pending |
+| L07 | Query TEST application logs in Grafana | Independent verification pending |
+| L08 | Verify log labels | Pending verification |
 
 ## Evidence Requirements
 
 - Loki and Alloy service status.
+
+- Successful authenticated NGINX forwarding.
+
 - Successful Grafana Loki data source connection.
+
 - TEST application logs displayed in Grafana Explore.
-- Actual verification timestamps and test outcomes.
+
+- Verification timestamps and test outcomes.
+
 - Redacted screenshots without sensitive information.
+
+## Current Status
+
+The centralised logging implementation has been deployed successfully, with application log delivery confirmed by Abdisalan.
+
+Independent verification and final evidence collection remain outstanding due to monitoring VM connectivity issues.
+
+The original GitHub configurations are retained as development records and do not fully represent the adapted live deployment. The final deployed configuration should be documented and reconciled with the repository following team review.
+
+## Repository Configuration
+
+The original Grafana Loki data source configuration has been
+retained at monitoring/examples/loki-datasource.yml.
+
+It is excluded from automatic Grafana provisioning because
+the current repository configuration does not include an
+active Loki service.
+
+The original Loki and Alloy configurations are retained
+as development records and should not be deployed over
+the working live implementation without team approval.
+
+The final live configuration requires reconciliation
+with the repository following team review.

@@ -51,3 +51,138 @@
 ## Acceptance and reporting
 
 Record the method, actual inputs, date, output and failures (including failed runs). A result passes only if the corresponding target is measured and supported by a traceable file or log. Use the target IDs in sprint retrospectives and the final Viva 2 demonstration.
+
+## Evaluation update — 28 November 2026
+
+This update supersedes the earlier interim assessment
+where newer evidence is available. Historical observations
+are retained for traceability.
+
+| Target | Updated result | Evidence and limitations |
+|---|---|---|
+| 01 | Partial | Jenkins main Build #19 completed in 58 seconds. Full commit-to-live timing remains outstanding. |
+| 02 | PASS (TEST) | Three rollback drills completed in 15, 15 and 14 seconds. Slowest recovery was 15 seconds, below the 600-second threshold. |
+| 03 | Partial | Main Build #24 records commit 246d2c4, successful GHCR publication and TEST deployment. Complete production release trace remains outstanding. |
+| 04 | Partial | Individual access and deployment credentials have been reviewed. Jenkins least-privilege permissions and wider account audit remain outstanding. |
+| 05 | Partial | Two actual TEST provisioning runs returned changed=0. Fresh VM rebuild and full infrastructure validation remain outstanding. |
+| 06 | Partial | 13 tests passed with 97.09% coverage. Bandit rejection demonstrated. Failed application-test deployment prevention and required GitHub checks remain outstanding. |
+| 07 | Pending | Monitoring configuration exists. Three timed alert notification trials remain outstanding. |
+| 08 | Pending | Automated scheduled TEST shutdown has not been evidenced. |
+
+### Rollback evaluation
+
+- Diagnostic job: FiveOps-TEST-Rollback-Drill.
+- Build #1: 15 seconds, PASS.
+- Build #2: 15 seconds, PASS.
+- Build #3: 14 seconds, PASS.
+- Average: 14.67 seconds.
+- Slowest: 15 seconds.
+- Restored release: 55b27ab.
+- Application health and database readiness confirmed.
+- Scope: existing TEST infrastructure, not full disaster recovery.
+
+### Supporting evidence
+
+- [Platform contribution](contributions/abdisalan.md)
+- [CI/CD contribution](contributions/arkadiusz.md)
+- [Security contribution](contributions/fadumo.md)
+- [Operations contribution](contributions/aissatou.md)
+- [Rollback documentation](operations/rollback.md)
+- [Jenkins main Build #24](https://win-d52ppdakv0f.tailc7815e.ts.net/job/FiveOps-Pipeline/job/main/24/)
+
+Production deployment remains unverified. Security policy
+compliance does not establish that the container is free
+of vulnerabilities. Gitleaks negative testing remains
+inconclusive.
+
+
+## Security and quality evaluation update — 28 November 2026
+
+**Contributor:** Fadumo Ibrahim — Quality and Security Engineer
+
+### Target 04 — Access control and least privilege
+
+**Result: Pending — partially verified.**
+
+An access-control review was conducted across the available GitHub and Jenkins configurations. Individual GitHub account access and personal two-factor authentication were confirmed. Jenkins account permissions, authorization settings and credential identifiers were also inspected.
+
+The review identified that further verification of Jenkins permissions, credential scope, repository administration controls, team-wide two-factor authentication and VM users/groups is required.
+
+Although progress has been made towards individual accountability and secure credential management, the available evidence does not demonstrate that all shared administrator access has been eliminated or that least privilege is consistently enforced.
+
+### Target 06 — Testing and deployment gates
+
+**Result: Pending — positive validation and controlled negative-test evidence available.**
+
+On 27 November 2026, Jenkins main Build #19 successfully completed the integrated pipeline using commit `12e70937b49220f2f6c822003a1c45fd9a76b2a7`.
+
+The build completed in approximately 58 seconds, with 13 passing tests and no reported test failures. Gitleaks, Bandit and Trivy security gates completed successfully under the configured scanning policies.
+
+The Docker image was published to GHCR and successfully deployed to the TEST environment through Ansible. Application health verification passed, with no failed or unreachable hosts reported.
+
+Production deployment was not enabled during this validation. Therefore, the result does not establish production deployment compliance or demonstrate that every release satisfies the minimum 80% coverage requirement.
+
+### Security validation results
+
+| Security control | Method | Observed result |
+|---|---|---|
+| Gitleaks | Repository and Git history scanning | No secrets detected during the successful baseline scan |
+| Bandit | Python static application security testing | Baseline passed; controlled negative Build #2 failed and recovery Build #3 succeeded |
+| Trivy | Container image vulnerability scanning | No blocking HIGH or CRITICAL vulnerabilities under the configured policy |
+| TEST deployment | Automated Ansible deployment and health verification | Successful |
+| Gitleaks negative test | Synthetic credentials introduced on an isolated test branch | Inconclusive; expected blocking behaviour was not demonstrated |
+| Access control | GitHub and Jenkins configuration review | Partially verified |
+
+### Critical evaluation and remaining risks
+
+The integrated security gates improve release assurance by identifying potential security issues before image publication and deployment. Automated scanning also reduces dependence on manual inspection and provides repeatable evidence for release decisions.
+
+However, a successful security scan does not guarantee that the application is free from vulnerabilities or exposed credentials. Unfixed container vulnerabilities remain a residual risk and require continued monitoring.
+
+Further work should include validating Gitleaks blocking behaviour with an appropriate synthetic test fixture, completing the access-control audit and confirming that sensitive information is not exposed in centralised application logs.
+
+These limitations prevent Target 04 and Target 06 from being recorded as fully satisfied at this stage.
+
+### Evidence and traceability
+
+- [Security pipeline implementation — PR #26](https://github.com/fiveops-bcu/fiveops/pull/26)
+- [Security validation task — Issue #19](https://github.com/fiveops-bcu/fiveops/issues/19)
+- [Individual contribution update — PR #47](https://github.com/fiveops-bcu/fiveops/pull/47)
+- [Final security validation — PR #53](https://github.com/fiveops-bcu/fiveops/pull/53)
+- [Individual security contribution record](contributions/fadumo.md)
+- Jenkins main Build #19 and archived security reports.
+- Bandit negative Build #2 and recovery Build #3.
+- Gitleaks isolated negative-test build results.
+
+Raw build reports and redacted screenshots should be linked under `docs/evidence/` following the agreed team evidence-naming convention.
+
+Deliberately introduced security test fixtures must remain isolated from the main branch.
+
+## Team Leader quality-gate validation - 28 November 2026
+
+| Target | Updated assessment |
+|---|---|
+| 04 | Partial - restricted GitHub credentials and active branch protection verified. Wider access audit remains outstanding. |
+| 06 | Controlled experiment PASS - successful baseline, intentional application-test rejection and successful recovery demonstrated. |
+
+Jenkins main Build #31 completed successfully in 39 seconds.
+
+PR #56 demonstrated:
+
+- Build #1: 13 passing tests.
+- Build #2: 13 passing tests and one intentional failure.
+- Image publication and deployment skipped after failure.
+- GitHub received the failed required Jenkins status.
+- Build #3: successful recovery with 13 passing tests.
+
+The protect-main ruleset requires:
+continuous-integration/jenkins/pr-head
+
+The HTTP 403 reporting issue was resolved in the
+observed validation runs.
+
+Full release-wide Target 06 compliance remains subject
+to final assessment. Production validation and the
+wider access-control audit remain outstanding.
+
+See [Target 06 evidence](evidence/target-06/README.md).
