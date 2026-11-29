@@ -1,0 +1,7 @@
+---
+# Collections the FiveOps playbooks need beyond ansible-core.
+# Install on the Jenkins host (as the jenkins user) and on any admin machine:
+#   ansible-galaxy collection install -r ansible/requirements.yml
+collections:
+  - name: community.docker  # docker_login, docker_compose_v2 (deploy.yml)
+    version: ">=3.10.0"

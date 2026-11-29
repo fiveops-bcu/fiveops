@@ -1,0 +1,108 @@
+---
+# Target 08: switch off idle non-production servers outside working hours.
+#
+# Safe by default: idle_shutdown_dry_run is true, so the playbook only logs
+# what it WOULD do. Jenkins (jenkins/idle-shutdown.Jenkinsfile) passes
+# -e idle_shutdown_dry_run=false once the team has approved the schedule.
+#
+# A server counts as idle when ALL of these hold:
+#   - the local time (idle_shutdown_timezone) is outside working hours
+#   - nobody is logged in (who), apart from the account Ansible uses
+#   - the 5-minute load average is below idle_shutdown_max_load
+# Every run appends one evidence line to idle_shutdown_log on the server.
+- name: Shut down idle non-production servers
+  hosts: "{{ idle_shutdown_hosts | default('app') }}"
+  become: true
+  gather_facts: true
+
+  vars:
+    idle_shutdown_dry_run: true
+    idle_shutdown_timezone: Europe/London
+    idle_shutdown_work_start_hour: 7     # 07:00 local
+    idle_shutdown_work_end_hour: 19      # 19:00 local
+    idle_shutdown_max_load: 0.5
+    idle_shutdown_delay_minutes: 2       # gives a logged-in user time to cancel
+    idle_shutdown_log: /var/log/fiveops-idle-shutdown.log
+    # Ansible's own SSH session can appear in `who`; ignore the account it
+    # connects as (Jenkins uses deploy). Real people should use their own.
+    idle_shutdown_ignore_users:
+      - "{{ ansible_user | default('deploy') }}"
+
+  tasks:
+    - name: Never shut down production
+      ansible.builtin.assert:
+        that:
+          - (fiveops_environment | default('test')) != 'production'
+          - ansible_hostname != 'fiveops-production'
+          - ansible_hostname != 'fiveops-prod'
+        fail_msg: "Idle shutdown is for non-production servers only."
+        quiet: true
+
+    - name: Read local hour
+      ansible.builtin.command:
+        argv: [date, +%H]
+      environment:
+        TZ: "{{ idle_shutdown_timezone }}"
+      register: idle_hour
+      changed_when: false
+      check_mode: false
+
+    - name: Count logged-in users
+      ansible.builtin.command:
+        argv: [who]
+      register: idle_who
+      changed_when: false
+      check_mode: false
+
+    - name: Decide whether the server is idle
+      ansible.builtin.set_fact:
+        idle_outside_hours: >-
+          {{ (idle_hour.stdout | int) < (idle_shutdown_work_start_hour | int)
+             or (idle_hour.stdout | int) >= (idle_shutdown_work_end_hour | int) }}
+        idle_users: >-
+          {{ idle_who.stdout_lines
+             | map('split') | map('first')
+             | reject('in', idle_shutdown_ignore_users) | list | length }}
+        idle_load: "{{ ansible_loadavg['5m'] | default(0) | float | round(2) }}"
+
+    - name: Record the decision
+      ansible.builtin.set_fact:
+        idle_should_stop: >-
+          {{ (idle_outside_hours | bool) and (idle_users | int == 0)
+             and (idle_load | float < idle_shutdown_max_load | float) }}
+        idle_mode: "{{ 'DRY-RUN' if (idle_shutdown_dry_run | bool) else 'LIVE' }}"
+
+    - name: Build the evidence line
+      ansible.builtin.set_fact:
+        idle_line: >-
+          {{ now(utc=true, fmt='%Y-%m-%dT%H:%M:%SZ') }} IDLE-SHUTDOWN {{ idle_mode }}
+          host={{ ansible_hostname }} local_hour={{ idle_hour.stdout }}
+          users={{ idle_users }} load5={{ idle_load }}
+          decision={{ 'SKIP' if not (idle_should_stop | bool)
+                      else ('WOULD-SHUTDOWN' if (idle_shutdown_dry_run | bool)
+                            else 'SHUTDOWN') }}
+
+    - name: Append evidence line on the server
+      ansible.builtin.lineinfile:
+        path: "{{ idle_shutdown_log }}"
+        line: "{{ idle_line }}"
+        create: true
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Show decision in the Jenkins console
+      ansible.builtin.debug:
+        msg: "{{ idle_line }}"
+
+    - name: Schedule power-off
+      ansible.builtin.command:
+        argv:
+          - shutdown
+          - -h
+          - "+{{ idle_shutdown_delay_minutes }}"
+          - "FiveOps idle shutdown (Target 08). Cancel with: sudo shutdown -c"
+      when:
+        - idle_should_stop | bool
+        - not (idle_shutdown_dry_run | bool)
+      changed_when: true

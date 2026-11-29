@@ -4,6 +4,6 @@
 - name: Jenkins
   ansible.builtin.import_playbook: jenkins.yml
 
-# Enable once Aissatou provides agents.yml
-# - name: Monitoring agents
-#   ansible.builtin.import_playbook: agents.yml
+# Node Exporter on the app servers, scraped by Prometheus on :9100
+- name: Monitoring agents
+  ansible.builtin.import_playbook: agents.yml

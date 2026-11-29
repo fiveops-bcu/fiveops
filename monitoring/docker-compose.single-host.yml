@@ -1,0 +1,15 @@
+# Override for the single-VM layout: Prometheus scrapes the app and node
+# exporter on the same host via host.docker.internal. Ports stay as in
+# docker-compose.yml (127.0.0.1:9090 / 3000 / 9093), clear of Jenkins on
+# 8080 and the app on 8000.
+services:
+  prometheus:
+    volumes: !override
+      - ./prometheus/prometheus-single-host.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus_data:/prometheus
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  blackbox:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
