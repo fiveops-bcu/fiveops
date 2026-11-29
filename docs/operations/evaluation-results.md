@@ -136,3 +136,19 @@ until the controlled alert tests have been coordinated.
 
 Target 08 remains pending implementation confirmation
 and verification. No successful outcome is claimed.
+
+## Team Leader reconciliation — 29 November 2026
+
+Target 08 implementation is now available through PR #65.
+PR #66 documents Arkadiusz's successful preparation build.
+
+The preparation job did not execute a VM shutdown
+or startup.
+
+The repository shutdown pipeline and the proposed
+weekday schedule require reconciliation before activation.
+Automatic VM startup is not yet demonstrated.
+
+Target 07 remains partially verified.
+Target 08 remains partially verified.
+No live shutdown or timed alert pass is claimed.
