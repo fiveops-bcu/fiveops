@@ -32,6 +32,13 @@ def create_customer():
     return jsonify(id=customer.id, name=name, email=email), 201
 
 
+@bp.get("/customers")
+def list_customers():
+    return jsonify([
+        c.to_dict() for c in Customer.query.order_by(Customer.id)
+    ])
+
+
 @bp.post("/tickets")
 def create_ticket():
     data = request.get_json(silent=True) or {}

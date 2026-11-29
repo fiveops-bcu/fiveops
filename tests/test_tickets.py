@@ -48,3 +48,31 @@ def test_update_status(client, customer_id):
     assert bad.status_code == 400
     missing = client.patch("/tickets/999", json={"status": "closed"})
     assert missing.status_code == 404
+
+
+def test_ticket_includes_iso_created_at(client, customer_id):
+    from datetime import datetime, timezone
+
+    res = new_ticket(client, customer_id)
+    assert res.status_code == 201
+    created = res.get_json()["created_at"]
+    parsed = datetime.fromisoformat(created)
+    assert parsed.tzinfo is not None
+    assert abs((datetime.now(timezone.utc) - parsed).total_seconds()) < 10
+    listed = client.get("/tickets").get_json()
+    assert listed[0]["created_at"] == created
+
+
+
+def test_list_customers_empty(client):
+    res = client.get("/customers")
+    assert res.status_code == 200
+    assert res.get_json() == []
+
+
+def test_list_customers(client, customer_id):
+    res = client.get("/customers")
+    assert res.status_code == 200
+    assert res.get_json() == [
+        {"id": customer_id, "name": "Ada", "email": "ada@example.com"}
+    ]

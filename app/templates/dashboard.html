@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FiveOps · Support desk</title>
+  <style>
+    :root {
+      --navy: #0f2a43;
+      --navy-2: #163650;
+      --teal: #0f7a75;
+      --teal-dark: #0b5e5a;
+      --amber: #c4841d;
+      --slate: #5b6570;
+      --line: #e2e8ef;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1c2430;
+      --muted: #5c6773;
+      --shadow: 0 1px 2px rgba(15, 42, 67, 0.06), 0 8px 24px rgba(15, 42, 67, 0.06);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 60%, #0f4a52 100%);
+      color: #fff;
+      padding: 1.1rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; flex-direction: column; gap: 0.15rem; }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+    }
+    .brand p { margin: 0; font-size: 0.85rem; color: #c9d6e2; }
+    .status-bar { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.8rem;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+    .dot.ok { background: #3dd68c; box-shadow: 0 0 0 3px rgba(61, 214, 140, 0.25); }
+    .dot.down { background: #f87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.25); }
+    main { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem 1.1rem;
+    }
+    .card h2, .panel h2 {
+      margin: 0 0 0.35rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 650;
+    }
+    .metric { font-size: 1.85rem; font-weight: 700; color: var(--navy); }
+    .metric.open { color: var(--teal); }
+    .metric.progress { color: var(--amber); }
+    .metric.closed { color: var(--slate); }
+    .panel { margin-bottom: 1.25rem; }
+    .chart-track {
+      display: flex;
+      height: 22px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e8edf2;
+      margin: 0.6rem 0 0.75rem;
+    }
+    .chart-track span { display: block; height: 100%; transition: width 0.3s ease; }
+    .seg-open { background: var(--teal); }
+    .seg-progress { background: var(--amber); }
+    .seg-closed { background: var(--slate); }
+    .legend { display: flex; gap: 1rem; font-size: 0.85rem; color: var(--muted); }
+    .legend i {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      margin-right: 0.35rem;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 0.75rem;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
+    }
+    .filters { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    button, select, input[type="text"], input[type="email"] {
+      font: inherit;
+    }
+    button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 0.4rem 0.75rem;
+      cursor: pointer;
+    }
+    button:hover { background: #f3f6f8; }
+    button.active, button.primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    button.primary:hover { background: var(--teal-dark); }
+    button.small { padding: 0.2rem 0.5rem; font-size: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.65rem 0.55rem; border-bottom: 1px solid var(--line); }
+    th { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    tr:last-child td { border-bottom: 0; }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge.open { background: #d8f3f0; color: var(--teal-dark); }
+    .badge.in_progress { background: #f8ead0; color: #8a5b0e; }
+    .badge.closed { background: #e8ebef; color: #3d4650; }
+    .forms {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+    form { display: grid; gap: 0.55rem; }
+    label { font-size: 0.8rem; color: var(--muted); }
+    input, select {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem;
+      background: #fff;
+    }
+    .msg { font-size: 0.85rem; min-height: 1.2em; }
+    .msg.error { color: #b42318; }
+    .msg.ok { color: var(--teal-dark); }
+    .empty { color: var(--muted); padding: 0.8rem 0; }
+    .actions { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .cards, .forms { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .cards, .forms { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>FIVEOPS</h1>
+      <p>Support desk · Evolving Ltd</p>
+    </div>
+    <div class="status-bar">
+      <span class="pill" id="health-pill"><span class="dot" id="health-dot"></span><span id="health-label">Checking health…</span></span>
+      <span class="pill">Version <strong id="version-label">…</strong></span>
+    </div>
+  </header>
+  <main>
+    <section class="cards" aria-label="Ticket summary">
+      <article class="card"><h2>Total tickets</h2><div class="metric" id="count-total">0</div></article>
+      <article class="card"><h2>Open</h2><div class="metric open" id="count-open">0</div></article>
+      <article class="card"><h2>In progress</h2><div class="metric progress" id="count-progress">0</div></article>
+      <article class="card"><h2>Closed</h2><div class="metric closed" id="count-closed">0</div></article>
+    </section>
+
+    <section class="panel card" aria-label="Status mix">
+      <h2>Status mix</h2>
+      <div class="chart-track" id="chart">
+        <span class="seg-open" id="bar-open" style="width:0%"></span>
+        <span class="seg-progress" id="bar-progress" style="width:0%"></span>
+        <span class="seg-closed" id="bar-closed" style="width:0%"></span>
+      </div>
+      <div class="legend">
+        <span><i class="seg-open"></i>Open</span>
+        <span><i class="seg-progress"></i>In progress</span>
+        <span><i class="seg-closed"></i>Closed</span>
+      </div>
+    </section>
+
+    <section class="panel card">
+      <div class="toolbar">
+        <h2 style="margin:0">Tickets</h2>
+        <div class="filters" role="group" aria-label="Filter by status">
+          <button type="button" class="active" data-filter="" id="filter-all">All</button>
+          <button type="button" data-filter="open">Open</button>
+          <button type="button" data-filter="in_progress">In progress</button>
+          <button type="button" data-filter="closed">Closed</button>
+        </div>
+      </div>
+      <div id="ticket-empty" class="empty" hidden>No tickets to show.</div>
+      <div style="overflow-x:auto">
+        <table id="ticket-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Subject</th>
+              <th>Customer</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Update</th>
+            </tr>
+          </thead>
+          <tbody id="ticket-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="forms">
+      <article class="card">
+        <h2>Add customer</h2>
+        <form id="customer-form">
+          <label for="customer-name">Name</label>
+          <input id="customer-name" name="name" type="text" required maxlength="120" placeholder="Ada Lovelace">
+          <label for="customer-email">Email</label>
+          <input id="customer-email" name="email" type="email" required maxlength="254" placeholder="ada@example.com">
+          <button type="submit" class="primary">Add customer</button>
+          <div class="msg" id="customer-msg"></div>
+        </form>
+      </article>
+      <article class="card">
+        <h2>Create ticket</h2>
+        <form id="ticket-form">
+          <label for="ticket-customer">Customer</label>
+          <select id="ticket-customer" name="customer_id" required>
+            <option value="">Select a customer</option>
+          </select>
+          <label for="ticket-subject">Subject</label>
+          <input id="ticket-subject" name="subject" type="text" required maxlength="200" placeholder="Login broken">
+          <button type="submit" class="primary">Create ticket</button>
+          <div class="msg" id="ticket-msg"></div>
+        </form>
+      </article>
+    </section>
+  </main>
+  <script>
+    const STATUSES = ["open", "in_progress", "closed"];
+    const LABELS = { open: "Open", in_progress: "In progress", closed: "Closed" };
+    let currentFilter = "";
+    let customers = [];
+
+    function $(id) { return document.getElementById(id); }
+
+    async function getJson(url, options) {
+      const res = await fetch(url, options);
+      const body = await res.json().catch(function () { return {}; });
+      if (!res.ok) {
+        throw new Error(body.error || ("Request failed (" + res.status + ")"));
+      }
+      return body;
+    }
+
+    async function loadHealth() {
+      try {
+        const data = await getJson("/health");
+        const ok = data.status === "ok";
+        $("health-dot").className = "dot " + (ok ? "ok" : "down");
+        $("health-label").textContent = ok ? "Healthy" : "Degraded";
+      } catch (err) {
+        $("health-dot").className = "dot down";
+        $("health-label").textContent = "Unreachable";
+      }
+    }
+
+    async function loadVersion() {
+      try {
+        const data = await getJson("/version");
+        $("version-label").textContent = data.version || "dev";
+      } catch (err) {
+        $("version-label").textContent = "unknown";
+      }
+    }
+
+    function customerLabel(id) {
+      const found = customers.find(function (c) { return c.id === id; });
+      return found ? (found.name + " (#" + found.id + ")") : ("#" + id);
+    }
+
+    function formatWhen(iso) {
+      if (!iso) return "—";
+      const dt = new Date(iso);
+      if (isNaN(dt.getTime())) return iso;
+      return dt.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+    }
+
+    async function loadCustomers() {
+      customers = await getJson("/customers");
+      const select = $("ticket-customer");
+      const previous = select.value;
+      select.innerHTML = '<option value="">Select a customer</option>';
+      customers.forEach(function (c) {
+        const opt = document.createElement("option");
+        opt.value = String(c.id);
+        opt.textContent = c.name + " · " + c.email;
+        select.appendChild(opt);
+      });
+      if (previous) select.value = previous;
+    }
+
+    function renderSummary(tickets) {
+      const counts = { open: 0, in_progress: 0, closed: 0 };
+      tickets.forEach(function (t) {
+        if (counts[t.status] !== undefined) counts[t.status] += 1;
+      });
+      const total = tickets.length;
+      $("count-total").textContent = total;
+      $("count-open").textContent = counts.open;
+      $("count-progress").textContent = counts.in_progress;
+      $("count-closed").textContent = counts.closed;
+      const pct = function (n) { return total ? (n / total * 100) : 0; };
+      $("bar-open").style.width = pct(counts.open) + "%";
+      $("bar-progress").style.width = pct(counts.in_progress) + "%";
+      $("bar-closed").style.width = pct(counts.closed) + "%";
+    }
+
+    function renderTickets(tickets) {
+      const body = $("ticket-body");
+      body.innerHTML = "";
+      $("ticket-empty").hidden = tickets.length > 0;
+      $("ticket-table").style.display = tickets.length ? "" : "none";
+      tickets.forEach(function (t) {
+        const tr = document.createElement("tr");
+        const statusSelect = STATUSES.map(function (s) {
+          const selected = s === t.status ? " selected" : "";
+          return '<option value="' + s + '"' + selected + ">" + LABELS[s] + "</option>";
+        }).join("");
+        tr.innerHTML =
+          "<td>" + t.id + "</td>" +
+          "<td>" + escapeHtml(t.subject) + "</td>" +
+          "<td>" + escapeHtml(customerLabel(t.customer_id)) + "</td>" +
+          '<td><span class="badge ' + t.status + '">' + LABELS[t.status] + "</span></td>" +
+          "<td>" + escapeHtml(formatWhen(t.created_at)) + "</td>" +
+          '<td><div class="actions"><select data-ticket-id="' + t.id + '">' + statusSelect + "</select></div></td>";
+        body.appendChild(tr);
+        tr.querySelector("select").addEventListener("change", function (ev) {
+          changeStatus(t.id, ev.target.value);
+        });
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadTickets() {
+      const all = await getJson("/tickets");
+      renderSummary(all);
+      const filtered = currentFilter
+        ? all.filter(function (t) { return t.status === currentFilter; })
+        : all;
+      renderTickets(filtered);
+    }
+
+    async function refresh() {
+      await loadCustomers();
+      await loadTickets();
+    }
+
+    async function changeStatus(id, status) {
+      await getJson("/tickets/" + id, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: status })
+      });
+      await loadTickets();
+    }
+
+    document.querySelectorAll(".filters button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".filters button").forEach(function (b) {
+          b.classList.remove("active");
+        });
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-filter") || "";
+        loadTickets().catch(showError);
+      });
+    });
+
+    $("customer-form").addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      const msg = $("customer-msg");
+      msg.className = "msg";
+      try {
+        await getJson("/customers", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: $("customer-name").value,
+            email: $("customer-email").value
+          })
+        });
+        $("customer-form").reset();
+        msg.className = "msg ok";
+        msg.textContent = "Customer added.";
+        await refresh();
+      } catch (err) {
+        msg.className = "msg error";
+        msg.textContent = err.message;
+      }
+    });
+
+    $("ticket-form").addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      const msg = $("ticket-msg");
+      msg.className = "msg";
+      try {
+        await getJson("/tickets", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            customer_id: Number($("ticket-customer").value),
+            subject: $("ticket-subject").value
+          })
+        });
+        $("ticket-form").reset();
+        msg.className = "msg ok";
+        msg.textContent = "Ticket created.";
+        await loadTickets();
+        await loadCustomers();
+      } catch (err) {
+        msg.className = "msg error";
+        msg.textContent = err.message;
+      }
+    });
+
+    function showError(err) {
+      $("ticket-msg").className = "msg error";
+      $("ticket-msg").textContent = err.message;
+    }
+
+    loadHealth();
+    loadVersion();
+    refresh().catch(showError);
+    setInterval(loadHealth, 15000);
+  </script>
+</body>
+</html>

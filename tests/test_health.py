@@ -18,3 +18,68 @@ def test_health_reports_database_down(client, monkeypatch):
     res = client.get("/health")
     assert res.status_code == 503
     assert res.get_json()["database"] == "down"
+
+
+def test_app_starts_when_database_is_unreachable():
+    from app import create_app, db
+
+    # Port 1 is unused, so the connection fails immediately
+    config = {
+        "TESTING": True,
+        "SQLALCHEMY_DATABASE_URI":
+            "postgresql+psycopg://nobody:wrong@127.0.0.1:1/none",
+    }
+    app = create_app(config)
+    res = app.test_client().get("/health")
+    assert res.status_code == 503
+    assert res.get_json() == {"status": "error", "database": "down"}
+    with app.app_context():
+        db.session.remove()
+        db.engine.dispose()
+
+
+def test_unknown_path_returns_json_404(client):
+    res = client.get("/nonexistent")
+    assert res.status_code == 404
+    assert res.content_type.startswith("application/json")
+    assert res.get_json() == {"error": "not found"}
+
+
+def test_wrong_method_returns_json_405(client):
+    # GET /tickets/<id> is not implemented; only PATCH is allowed
+    res = client.get("/tickets/1")
+    assert res.status_code == 405
+    assert res.content_type.startswith("application/json")
+    assert res.get_json() == {"error": "method not allowed"}
+
+
+def test_dashboard_page(client):
+    res = client.get("/")
+    assert res.status_code == 200
+    assert res.content_type.startswith("text/html")
+    assert b"FiveOps" in res.data or b"FIVEOPS" in res.data
+    assert b"Evolving Ltd" in res.data
+
+
+def test_http_exception_returns_json():
+    from flask import abort
+
+    from app import create_app, db
+    from tests.conftest import TEST_CONFIG
+
+    app = create_app(TEST_CONFIG)
+
+    @app.get("/__teapot")
+    def teapot():
+        abort(418)
+
+    res = app.test_client().get("/__teapot")
+    assert res.status_code == 418
+    assert res.content_type.startswith("application/json")
+    body = res.get_json()
+    assert "error" in body
+    assert body["error"]
+    with app.app_context():
+        db.session.remove()
+        db.drop_all()
+        db.engine.dispose()
