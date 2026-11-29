@@ -16,6 +16,8 @@ This inventory documents planned arrangements. Ownership does not automatically 
 | vault_db_password | Database access; separate values for test and production | Ansible Vault for each environment | Fadumo | Proposed: deployment process and application runtime for the relevant environment; pending verification | If leaked; routine schedule pending agreement |
 | vault_ghcr_read_token | Allow servers to pull container images | Ansible Vault for test and production | Abdisalan | Proposed: deployment process and authorised image-pull processes on target servers; pending verification | 90 days proposed; team agreement pending |
 | vault_grafana_admin_password | Grafana administrator access | Ansible Vault for monitoring | Aissatou | Proposed: monitoring provisioning process and named Grafana administrators; pending verification | If leaked; routine schedule pending agreement |
+| app_secret_key (SECRET_KEY) | Signs FiveOps session cookies and API tokens | Proposed: Ansible Vault per environment, passed to the app container as `SECRET_KEY` | Fadumo | Proposed: deployment process and application runtime; pending verification | If leaked (all sessions and tokens become invalid); routine schedule pending agreement |
+| app_admin_password (FIVEOPS_ADMIN_PASSWORD) | First FiveOps admin account, seeded once at start-up | Proposed: Ansible Vault per environment; change after first sign-in | Yasin | Proposed: deployment process only; pending verification | After first sign-in and if leaked |
 
 ## Vault password storage and recovery
 
