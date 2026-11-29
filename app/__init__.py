@@ -1,7 +1,7 @@
 import logging
 import os
 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import text
 from werkzeug.exceptions import HTTPException
@@ -44,6 +44,10 @@ def create_app(test_config=None):
     @app.get("/version")
     def version():
         return jsonify(version=os.environ.get("APP_VERSION", "dev"))
+
+    @app.get("/")
+    def dashboard():
+        return render_template("dashboard.html")
 
     @app.errorhandler(404)
     def not_found(_exc):

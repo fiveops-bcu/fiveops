@@ -61,3 +61,18 @@ def test_ticket_includes_iso_created_at(client, customer_id):
     assert abs((datetime.now(timezone.utc) - parsed).total_seconds()) < 10
     listed = client.get("/tickets").get_json()
     assert listed[0]["created_at"] == created
+
+
+
+def test_list_customers_empty(client):
+    res = client.get("/customers")
+    assert res.status_code == 200
+    assert res.get_json() == []
+
+
+def test_list_customers(client, customer_id):
+    res = client.get("/customers")
+    assert res.status_code == 200
+    assert res.get_json() == [
+        {"id": customer_id, "name": "Ada", "email": "ada@example.com"}
+    ]

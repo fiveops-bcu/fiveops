@@ -8,6 +8,9 @@ class Customer(db.Model):
     name = db.Column(db.String(120), nullable=False)
     email = db.Column(db.String(254), nullable=False, unique=True)
 
+    def to_dict(self):
+        return {"id": self.id, "name": self.name, "email": self.email}
+
 
 class Ticket(db.Model):
     id = db.Column(db.Integer, primary_key=True)

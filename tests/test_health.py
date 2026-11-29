@@ -46,10 +46,19 @@ def test_unknown_path_returns_json_404(client):
 
 
 def test_wrong_method_returns_json_405(client):
-    res = client.get("/customers")
+    # GET /tickets/<id> is not implemented; only PATCH is allowed
+    res = client.get("/tickets/1")
     assert res.status_code == 405
     assert res.content_type.startswith("application/json")
     assert res.get_json() == {"error": "method not allowed"}
+
+
+def test_dashboard_page(client):
+    res = client.get("/")
+    assert res.status_code == 200
+    assert res.content_type.startswith("text/html")
+    assert b"FiveOps" in res.data or b"FIVEOPS" in res.data
+    assert b"Evolving Ltd" in res.data
 
 
 def test_http_exception_returns_json():
