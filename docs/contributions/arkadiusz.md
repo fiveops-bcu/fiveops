@@ -2,8 +2,8 @@
 
 - Completing final CI/CD evidence collection and individual contribution documentation.
 - Consolidating Jenkins pipeline evidence, security reports and Build #32 deployment timings.
-- Completing the individual evidence pull request and obtaining Team Leader review.
-- Target 08 – Automated Idle Shutdown: implementation and execution remain unverified, pending implementation files and authorised infrastructure access.
+- Completing the individual CI/CD evidence pull request and obtaining Team Leader review.
+- Target 08 – Automated Idle Shutdown: Jenkins preparation job created and successfully tested. Actual VM shutdown and startup functionality is being handled separately by Abdisalan and remains subject to operational testing.
 
 ## Completed verification
 
@@ -23,14 +23,19 @@
 - Achieved Evaluation Target 02.
 - Confirmed successful restoration of GitHub commit-status reporting on 28 November 2026.
 - Confirmed that the required Jenkins PR status check is active.
+- Created the Jenkins `fiveops-idle` preparation pipeline for Target 08.
+- Successfully executed `fiveops-idle` Build #1, which completed with `SUCCESS`.
+- Verified that the preparation pipeline records the proposed TEST shutdown and startup schedules.
+- Confirmed that `fiveops-idle` remains disabled and that no automatic build triggers are enabled.
+- Confirmed that Build #1 performed no VM shutdown, startup or deployment operations.
 
 ## Next steps
 
-1. Complete final CI/CD screenshots and organise the supporting evidence.
-2. Finalise `docs/contributions/arkadiusz.md` with the latest validation results.
-3. Submit the individual CI/CD evidence pull request for Team Leader review.
-4. Confirm that all relevant Jenkins build evidence and security reports are recorded.
-5. Document Target 08 separately when implementation files and authorised infrastructure access become available.
+1. Complete and organise the remaining individual CI/CD evidence.
+2. Submit the individual evidence pull request for Team Leader review and obtain the required Jenkins check.
+3. Provide Aissatou with the `fiveops-idle` Build #1 console output and configuration screenshots.
+4. Coordinate with Abdisalan regarding the implementation and timing of Target 08 operational testing.
+5. Record actual shutdown, recovery and health-check results only after authorised operational testing.
 6. Continue production validation only when explicitly authorised by the infrastructure team.
 
 ## Blockers and dependencies
@@ -38,7 +43,8 @@
 - Production deployment and runtime validation remain outstanding and require explicit authorisation.
 - Production SSH key verification and production environment readiness have not been confirmed.
 - Diagnostic Jenkins jobs remain disabled pending coordination with Abdisalan.
-- Target 08 implementation and VM shutdown/recovery evidence remain unavailable because the implementation files and authorised infrastructure access have not been provided.
+- Target 08 operational testing remains outstanding. Abdisalan has confirmed that he is working on the actual shutdown and startup functionality.
+- The `fiveops-idle` Jenkins preparation job is intentionally disabled. It contains no active automatic shutdown or startup operations.
 - Direct GHCR package access is not currently available to me; existing Jenkins publication evidence and recorded image digest are used instead.
 
 ## Latest Jenkins Evidence
@@ -95,12 +101,34 @@
 - Original immutable image reference and database availability verified.
 - Evaluation Target 02: achieved.
 
+**Target 08 – Jenkins Idle Management Preparation**
+
+- Jenkins job: `fiveops-idle`
+- Build: `#1`
+- Result: SUCCESS
+- Environment: TEST
+- Timezone: Europe/London
+- Proposed shutdown schedule: Monday–Friday at 20:00.
+- Proposed startup schedule: Tuesday–Saturday at 08:00.
+- Shutdown cron proposal: `0 20 * * 1-5`
+- Startup cron proposal: `0 8 * * 2-6`
+- Job status: Disabled.
+- Automatic build triggers: Disabled.
+- Execution authorised variable: `false`.
+- No VM shutdown, startup or deployment was performed during Build #1.
+- Abdisalan confirmed permission to proceed and advised that he is working on the actual Target 08 functionality.
+- Operational testing and VM recovery evidence remain outstanding.
+
 **Earlier Jenkins verification**
 
 - Build #19 successfully completed the CI/CD pipeline, GHCR publishing and TEST deployment.
 - Build #24 successfully completed the pipeline, automated tests, security scans, GHCR publication and TEST deployment.
 - Build #18 previously encountered a Trivy runtime SIGBUS error. Subsequent successful scans demonstrated that this earlier failure was no longer blocking the pipeline.
 
-**Validation status**
+## Validation status
 
-The automated CI pipeline, security scanning, GHCR publishing, TEST deployment, quality-gate behaviour and automated rollback evaluation have been demonstrated. Production deployment, fresh infrastructure rebuild and complete release-wide compliance remain unverified.
+The automated CI pipeline, security scanning, GHCR publishing, TEST deployment, quality-gate behaviour and automated rollback evaluation have been demonstrated successfully.
+
+Target 08 preparation has also been completed and its Jenkins pipeline tested. Actual VM shutdown and startup functionality has not yet been operationally verified.
+
+Production deployment, fresh infrastructure rebuild and complete release-wide compliance remain unverified.
