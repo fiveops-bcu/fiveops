@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FiveOps · Sign in</title>
+  <style>
+    :root { --navy: #0f2a43; --teal: #0f7a75; --teal-dark: #0b5e5a; --line: #e2e8ef; --muted: #5c6773; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      font-family: "Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2a43 0%, #163650 55%, #0f4a52 100%);
+      color: #1c2430;
+    }
+    .box {
+      width: min(92vw, 380px); background: #fff; border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25); padding: 2rem 1.8rem 1.6rem;
+    }
+    h1 { margin: 0; letter-spacing: 0.12em; color: var(--navy); font-size: 1.4rem; }
+    .sub { margin: 0.2rem 0 1.4rem; color: var(--muted); font-size: 0.9rem; }
+    form { display: grid; gap: 0.55rem; }
+    label { font-size: 0.8rem; color: var(--muted); }
+    input { font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.7rem; }
+    input:focus { outline: 2px solid rgba(15,122,117,0.35); border-color: var(--teal); }
+    button {
+      font: inherit; margin-top: 0.4rem; border: 0; border-radius: 8px; padding: 0.65rem;
+      background: var(--teal); color: #fff; cursor: pointer; font-weight: 600;
+    }
+    button:hover { background: var(--teal-dark); }
+    .msg { min-height: 1.2em; font-size: 0.85rem; color: #b42318; }
+    .foot { margin-top: 1rem; font-size: 0.75rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <h1>FIVEOPS</h1>
+    <p class="sub">Support desk · Evolving Ltd — staff sign in</p>
+    <form id="login-form">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required maxlength="64" autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+      <div class="msg" id="login-msg" role="alert"></div>
+    </form>
+    <p class="foot">Individual accounts only — no shared logins. Ask an administrator for an account.</p>
+  </main>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      const msg = document.getElementById("login-msg");
+      msg.textContent = "";
+      try {
+        const res = await fetch("/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: document.getElementById("username").value,
+            password: document.getElementById("password").value
+          })
+        });
+        const body = await res.json().catch(function () { return {}; });
+        if (!res.ok) throw new Error(body.error || "Sign in failed");
+        window.location.href = "/";
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>

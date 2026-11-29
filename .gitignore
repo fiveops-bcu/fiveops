@@ -230,3 +230,7 @@ reports/
 .vagrant/
 # Test reports
 reports/
+
+# Local demo databases
+*.db
+instance/
