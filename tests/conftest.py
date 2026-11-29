@@ -1,13 +1,18 @@
 import pytest
 
-from app import create_app
+from app import create_app, db
 
 TEST_CONFIG = {"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite://"}
 
 
 @pytest.fixture
 def client():
-    return create_app(TEST_CONFIG).test_client()
+    app = create_app(TEST_CONFIG)
+    with app.app_context():
+        yield app.test_client()
+        db.session.remove()
+        db.drop_all()
+        db.engine.dispose()
 
 
 @pytest.fixture
