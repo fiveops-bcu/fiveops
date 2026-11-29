@@ -17,6 +17,7 @@ def create_app(test_config=None):
         # The password arrives from the environment, never from code
         app.config["SQLALCHEMY_DATABASE_URI"] = os.environ["DATABASE_URL"]
 
+    logging.basicConfig(level=logging.INFO)
     db.init_app(app)
     from . import models  # noqa: F401  (registers the tables)
     from .tickets import bp
@@ -60,5 +61,4 @@ def create_app(test_config=None):
         from prometheus_flask_exporter import PrometheusMetrics
         PrometheusMetrics(app)  # adds /metrics for Prometheus
 
-    logging.basicConfig(level=logging.INFO)
     return app
