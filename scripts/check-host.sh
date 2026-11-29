@@ -8,7 +8,7 @@ FAILS=0
 ok()   { printf '  [ OK ] %s\n' "$*"; }
 warn() { printf '  [WARN] %s\n' "$*"; }
 fail() { printf '  [FAIL] %s\n' "$*"; FAILS=$((FAILS + 1)); }
-ver()  { "$@" 2>/dev/null | head -n 1; }
+ver()  { "$@" 2>&1 | head -n 1; }
 need() {  # need <label> <command> [version args...]
   local label=$1 cmd=$2; shift 2
   if command -v "$cmd" >/dev/null 2>&1; then ok "$label: $(ver "$cmd" "$@")"
@@ -30,7 +30,7 @@ need "ansible-playbook" ansible-playbook --version
 need "gitleaks" gitleaks version
 need "bandit" bandit --version
 need "trivy" trivy --version
-need "ssh-keygen" ssh-keygen -V
+need "ssh" ssh -V
 command -v ansible-galaxy >/dev/null 2>&1 && {
   if ansible-galaxy collection list community.docker 2>/dev/null | grep -q community.docker; then
     ok "ansible collection community.docker: $(ansible-galaxy collection list community.docker 2>/dev/null | awk '/community.docker/{print $2; exit}')"
