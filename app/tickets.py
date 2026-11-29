@@ -5,7 +5,7 @@ from flask import Blueprint, jsonify, request
 from sqlalchemy import or_
 
 from . import db
-from .auth import audit, bad, current_user, login_required
+from .auth import audit, bad, current_user, json_body, login_required
 from .models import PRIORITIES, STATUSES, Comment, Customer, Ticket, User
 
 bp = Blueprint("tickets", __name__)
@@ -29,7 +29,7 @@ def _assignee(value):
 @bp.post("/customers")
 @login_required()
 def create_customer():
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     name = str(data.get("name", "")).strip()
     email = str(data.get("email", "")).strip().lower()
     if not name or not EMAIL.match(email):
@@ -56,7 +56,7 @@ def list_customers():
 @bp.post("/tickets")
 @login_required()
 def create_ticket():
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     subject = str(data.get("subject", "")).strip()
     customer_id = data.get("customer_id")
     if not subject or not isinstance(customer_id, int) \
@@ -131,7 +131,7 @@ def update_ticket(ticket_id):
     ticket = _get_ticket(ticket_id)
     if ticket is None:
         return bad("ticket not found", 404)
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     changes = []
     if "status" in data or not data:
         if data.get("status") not in STATUSES:
@@ -195,7 +195,7 @@ def add_comment(ticket_id):
     ticket = _get_ticket(ticket_id)
     if ticket is None:
         return bad("ticket not found", 404)
-    body = str((request.get_json(silent=True) or {}).get("body", "")).strip()
+    body = str(json_body().get("body", "")).strip()
     if not body:
         return bad("body is required")
     comment = Comment(ticket_id=ticket.id, author_id=current_user().id,

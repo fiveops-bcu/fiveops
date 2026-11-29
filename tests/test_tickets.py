@@ -243,3 +243,21 @@ def test_schema_upgrade_adds_missing_columns():
             db.engine.dispose()
     finally:
         os.remove(path)
+
+
+@pytest.mark.parametrize("path", [
+    "/customers", "/tickets", "/tickets/1", "/tickets/1/comments"])
+@pytest.mark.parametrize("body", [[1, 2], ["name"], "text", 42])
+def test_non_object_json_body_is_rejected(client, customer_id, path, body):
+    new_ticket(client, customer_id)
+    send = client.patch if path == "/tickets/1" else client.post
+    res = send(path, json=body)
+    assert res.status_code == 400
+    assert res.get_json() == {"error": "request body must be a JSON object"}
+
+
+@pytest.mark.parametrize("path", ["/auth/login", "/users"])
+def test_auth_endpoints_reject_json_lists(admin, path):
+    res = admin.post(path, json=[{"username": "x"}])
+    assert res.status_code == 400
+    assert res.get_json()["error"] == "request body must be a JSON object"

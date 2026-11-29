@@ -4,7 +4,7 @@ import logging
 import re
 
 import click
-from flask import (Blueprint, current_app, g, jsonify, redirect,
+from flask import (Blueprint, abort, current_app, g, jsonify, redirect,
                    render_template, request, session, url_for)
 from itsdangerous import BadSignature, URLSafeTimedSerializer
 
@@ -22,6 +22,16 @@ _DUMMY_HASH = None
 
 def bad(message, code=400):
     return jsonify(error=message), code
+
+
+def json_body():
+    """Return the JSON body as a dict; a list, string or number gets a 400."""
+    data = request.get_json(silent=True)
+    if data is None:
+        return {}
+    if not isinstance(data, dict):
+        abort(400, description="request body must be a JSON object")
+    return data
 
 
 def _serializer():
@@ -136,7 +146,7 @@ def login_page():
 @bp.post("/auth/login")
 def login():
     global _DUMMY_HASH
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     username = str(data.get("username", "")).strip()
     password = str(data.get("password", ""))
     user = User.query.filter_by(username=username).first() if username else None
@@ -187,7 +197,7 @@ def list_users():
 @bp.post("/users")
 @login_required("admin")
 def add_user():
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     username = str(data.get("username", "")).strip()
     password = str(data.get("password", ""))
     role = str(data.get("role", "agent"))
@@ -209,7 +219,7 @@ def update_user(user_id):
     user = db.session.get(User, user_id)
     if user is None:
         return bad("user not found", 404)
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     changes = []
     if "role" in data:
         if data["role"] not in ROLES:
