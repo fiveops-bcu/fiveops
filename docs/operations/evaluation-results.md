@@ -119,3 +119,20 @@ Further details: docs/operations/centralised-logging.md
 - This test does not count towards the three Target 07 controlled alert trials.
 
 Evidence: Aissatou_03_Alertmanager_Discord_Notification.png
+
+## Target 08 Status Update - 29 November 2026
+
+Arkadiusz confirmed that successful implementation and
+testing of automated idle shutdown have not been verified.
+
+The following evidence remains unavailable:
+
+- Confirmed shutdown and startup schedule.
+- Successful Jenkins execution records.
+- VM power-state verification.
+
+Shutdown and deployment activities will remain on hold
+until the controlled alert tests have been coordinated.
+
+Target 08 remains pending implementation confirmation
+and verification. No successful outcome is claimed.
