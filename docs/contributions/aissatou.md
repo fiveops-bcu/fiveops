@@ -71,8 +71,111 @@ My assigned responsibilities include:
 - Rollback plan: docs/operations/rollback.md
 - Test plan: docs/operations/monitoring-test-plan.md
 
-## Current Implementation Status
+## Progress - 27 November 2026
 
-Monitoring configuration and documentation have
-been prepared. Live deployment and testing remain
-pending infrastructure access and permissions.
+### Completed
+
+- Established secure SSH access to the monitoring VM.
+- Verified connectivity to the TEST application.
+- Verified Node Exporter and Flask application metrics.
+- Updated Prometheus targets for the TEST environment.
+- Deployed the four monitoring containers using Docker Compose.
+- Validated Prometheus and Alertmanager configurations.
+- Confirmed all three Prometheus targets were UP.
+- Verified live infrastructure and application metrics in Grafana.
+- Confirmed Alertmanager accessibility.
+- Investigated an unexpected application interruption.
+- Confirmed Prometheus detected the failed health check.
+- Recorded the interruption timestamps and alert state.
+- Communicated the monitoring findings to Abdi.
+- Captured screenshots for operational evaluation and Viva 2.
+- Prepared evaluation results documentation for Targets 02, 07 and 08.
+- Coordinated with team members regarding outstanding evaluation tasks.
+
+### Outstanding Tasks as of 27 November 2026
+
+- Configure and verify Discord notifications with Yasin.
+- Complete three coordinated alert delivery tests.
+- Complete three rollback drills with Abdi.
+- Document PostgreSQL recovery results.
+- Confirm the Jenkins idle shutdown and startup configuration.
+- Verify scheduled shutdown following team approval.
+- Deploy and verify centralised logging using Loki and Grafana Alloy.
+- Finalise evaluation results and supporting evidence.
+
+## Implementation Status as of 27 November 2026
+
+The monitoring stack has been successfully deployed and
+verified in the TEST environment. Prometheus, Grafana,
+Alertmanager and Blackbox Exporter are operational.
+
+Application and infrastructure metrics have been verified.
+An unexpected application interruption was successfully
+detected and documented.
+
+Discord notification delivery, controlled recovery tests,
+database recovery and scheduled shutdown verification
+remain pending team coordination.
+
+Production monitoring remains outside the current
+verification scope until infrastructure details are confirmed.
+
+Additional evidence: docs/operations/evaluation-results.md
+
+## Independent Peer Review - 27 November 2026
+
+- Reviewed all seven documentation files in PR #44.
+- Checked documentation consistency, risk management, release traceability and Viva 2 preparation.
+- Provided written feedback on the latest monitoring progress.
+- Highlighted the BCU DLP restriction affecting Teams notifications.
+- Formally approved PR #44, which was subsequently merged into main.
+
+Evidence: https://github.com/fiveops-bcu/fiveops/pull/44
+
+## Centralised Logging Progress - 28 November 2026
+
+- Created the Loki configuration for centralised log storage.
+- Configured Grafana to use Loki as a data source.
+- Prepared Grafana Alloy to collect TEST application container logs.
+- Updated Docker Compose to include Loki and persistent log storage.
+- Committed and pushed the logging configurations to GitHub.
+
+Evidence: commit a306a91.
+
+Live deployment, Alloy configuration validation and end-to-end
+log collection verification remain pending VM availability
+and authorised access to the TEST environment.
+
+## Centralised Logging Update - 29 November 2026
+
+- Reviewed feedback from Abdisalan regarding the live logging implementation.
+- Confirmed that the original Loki and Alloy configurations were used as the basis for the deployed solution.
+- Updated the centralised logging documentation to reflect the adapted infrastructure.
+- Documented Alloy v1.22.0, file-based log collection and authenticated NGINX forwarding.
+- Recorded successful application log delivery as confirmed by Abdisalan.
+- Distinguished the original implementation from subsequent infrastructure adaptations.
+- Reviewed and resolved merge conflicts to preserve monitoring configurations and team documentation.
+
+Independent logging verification and final evidence collection
+remain outstanding due to VM connectivity issues.
+
+Evidence: docs/operations/centralised-logging.md
+
+## Operational Evaluation Update - 29 November 2026
+
+- Verified successful Alertmanager notification delivery to the approved Discord alerts channel at 14:46 UTC.
+- Recorded the synthetic notification test and supporting screenshot.
+- Updated the evaluation document with the rollback and PostgreSQL recovery results reported by Abdisalan.
+- Documented the three reported rollback durations and compared them against the ten-minute recovery threshold.
+- Distinguished completed notification verification from the outstanding controlled application failure tests.
+- Created a draft pull request and requested peer review through GitHub.
+
+### Outstanding Activities
+
+- Complete three controlled alert delivery trials for Target 07.
+- Verify alert resolution following application recovery.
+- Obtain automated idle shutdown evidence for Target 08.
+- Reconcile the final deployed logging configuration with the repository.
+- Complete final documentation and pull request review.
+
+Evidence: docs/operations/evaluation-results.md
