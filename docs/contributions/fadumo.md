@@ -102,10 +102,10 @@
 ## Current blockers
 
 - GitHub repository administration settings require assistance from an authorised administrator.
-- Resolution of the GitHub HTTP 403 commit-status error has not yet been confirmed.
+- GitHub HTTP 403 commit-status error resolved on 28 November 2026.
 - Jenkins least-privilege authorization requires further review.
 - Target 04 cannot yet be recorded as fully passed.
-- Integrated negative security gate testing requires further evidence.
+- Local Gitleaks negative testing successfully validated on 29 November 2026; integrated Jenkins Gitleaks failure testing remains unverified.
 - Remaining unfixed vulnerabilities require monitoring until suitable patches become available.
 
 ## My part in the web app
@@ -181,4 +181,67 @@ Overall, the implemented security gates provide an additional layer of protectio
 All deliberately introduced security test files were removed from the current versions of their isolated test branches. Synthetic test data remains in Git history, and these branches must not be merged into main.
 
 
+
+
+## 29 November 2026 - Final security validation
+
+### Gitleaks negative test
+
+A controlled negative test was completed using Gitleaks
+v8.30.1 in an isolated local Git repository.
+
+- Commits scanned: 1.
+- Synthetic secrets detected: 1.
+- Detection rule: github-pat.
+- Secret value: REDACTED.
+- Exit code: 1.
+- Scan duration: 283 ms.
+- Temporary repository successfully deleted.
+- No synthetic credentials were pushed to GitHub.
+
+The result confirms that Gitleaks detects a recognised
+secret format and returns the failure status required
+by the Jenkins security gate.
+
+The earlier negative test was inconclusive because
+the synthetic value did not match a recognised secret
+format.
+
+This validates local scanner behaviour using the
+Jenkins scan flags, rather than a live Jenkins
+deployment failure.
+
+### GitHub status checks
+
+The HTTP 403 commit-status issue was resolved on
+28 November 2026 by Yasin. Branch protection now
+requires continuous-integration/jenkins/pr-head.
+PR #56 demonstrated that a failing test prevents merging.
+
+
+### Trivy residual vulnerability evaluation
+
+The reviewed Trivy report identified 53 HIGH-severity
+findings across 13 distinct CVEs without available fixes.
+
+The pipeline blocks fixable HIGH and CRITICAL
+vulnerabilities. However, the --ignore-unfixed option
+means vulnerabilities without available patches
+remain a residual security risk.
+
+Recommended actions include:
+
+- Regular container image rescanning.
+- Monitoring upstream security updates.
+- Updating affected dependencies when fixes become available.
+- Reviewing alternative base images where appropriate.
+
+A successful security gate does not mean that the
+container is completely free from vulnerabilities.
+
+
+### Gitleaks evidence - 29 November 2026
+
+- [Verified negative test](../evidence/security/SEC-gitleaks-negative-verified.png)
+- [Safe test repository cleanup](../evidence/security/SEC-gitleaks-cleanup-verified.png)
 
