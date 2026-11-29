@@ -18,6 +18,27 @@
         fail_msg: "Missing or invalid GHCR image, release version or database secret."
       no_log: true
 
+    # Login needs a stable signing key and a first admin account. Both come
+    # from the environment's vaulted secrets file (see
+    # ansible/examples/secrets.example.yml); values are never logged.
+    - name: Validate login secrets from the environment vault
+      ansible.builtin.assert:
+        that:
+          - (app_secret_key | default('')) | length >= 32
+          - (app_admin_username | default('admin')) is match('^[A-Za-z0-9._-]{3,64}$')
+          - (app_admin_password | default('')) | length >= 8
+          - "'CHANGE_ME' not in (app_secret_key | default(''))"
+          - "'CHANGE_ME' not in (app_admin_password | default(''))"
+        fail_msg: >-
+          Missing login secrets. Add app_secret_key (at least 32 characters)
+          and app_admin_password (at least 8 characters) to this environment's
+          vaulted secrets file, e.g. ansible-vault edit
+          /var/lib/jenkins/.config/fiveops/test-secrets.yml.
+          app_admin_username is optional (default admin).
+        quiet: true
+      # No no_log here: the assertion never prints values, and the
+      # operator needs to see which setting is missing.
+
     - name: Authenticate to GHCR when using a private package
       community.docker.docker_login:
         registry_url: ghcr.io
@@ -95,6 +116,10 @@
                   environment:
                     DATABASE_URL: "postgresql+psycopg://fiveops:{{ db_password }}@db:5432/fiveops"
                     APP_VERSION: "{{ app_version }}"
+                    # "$" is doubled so Docker Compose does not interpolate it
+                    SECRET_KEY: {{ app_secret_key | replace('$', '$$') | to_json }}
+                    FIVEOPS_ADMIN_USERNAME: {{ app_admin_username | default('admin') | to_json }}
+                    FIVEOPS_ADMIN_PASSWORD: {{ app_admin_password | replace('$', '$$') | to_json }}
                   depends_on:
                     db:
                       condition: service_healthy
@@ -136,6 +161,16 @@
           until: (version_result.json | default({})).get('version', '') == app_version
           retries: 5
           delay: 3
+
+        - name: Verify ticket data requires a login
+          ansible.builtin.uri:
+            url: http://127.0.0.1:8000/tickets
+            method: GET
+            status_code: 401
+          register: login_guard
+          until: login_guard.status == 401
+          retries: 3
+          delay: 2
 
         - name: Record last successful version
           ansible.builtin.copy:
