@@ -4,6 +4,7 @@ import os
 from flask import Flask, jsonify
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import text
+from werkzeug.exceptions import HTTPException
 
 db = SQLAlchemy()
 
@@ -21,7 +22,12 @@ def create_app(test_config=None):
     from .tickets import bp
     app.register_blueprint(bp)
     with app.app_context():
-        db.create_all()
+        try:
+            db.create_all()
+        except Exception as exc:  # never log the message: it may hold a host
+            app.logger.error("startup: database unreachable (%s)",
+                             type(exc).__name__)
+            db.session.remove()
 
     @app.get("/health")
     def health():
@@ -37,6 +43,18 @@ def create_app(test_config=None):
     @app.get("/version")
     def version():
         return jsonify(version=os.environ.get("APP_VERSION", "dev"))
+
+    @app.errorhandler(404)
+    def not_found(_exc):
+        return jsonify(error="not found"), 404
+
+    @app.errorhandler(405)
+    def method_not_allowed(_exc):
+        return jsonify(error="method not allowed"), 405
+
+    @app.errorhandler(HTTPException)
+    def handle_http_exception(exc):
+        return jsonify(error=exc.description or exc.name), exc.code
 
     if not app.testing:
         from prometheus_flask_exporter import PrometheusMetrics
