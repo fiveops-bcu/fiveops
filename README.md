@@ -90,17 +90,33 @@ export DATABASE_URL='sqlite:///fiveops-local.db' # Git Bash/Linux; demo only
 python -m flask --app 'app:create_app()' run --host 127.0.0.1 --port 5000
 ```
 
-For PowerShell, activate with `.venv\Scripts\Activate.ps1` and set `$env:DATABASE_URL='sqlite:///fiveops-local.db'`. The app uses `DATABASE_URL` outside test mode; `app.create_app()` calls `db.create_all()` for this proof of concept. Use migrations and hardened secrets handling in a real service.
+For PowerShell, activate with `.venv\Scripts\Activate.ps1` and set `$env:DATABASE_URL='sqlite:///fiveops-local.db'` (and `$env:FIVEOPS_ADMIN_USERNAME`, `$env:FIVEOPS_ADMIN_PASSWORD` the same way). The app uses `DATABASE_URL` outside test mode; `app.create_app()` calls `db.create_all()` for this proof of concept. Use migrations and hardened secrets handling in a real service.
 
-Available HTTP paths from the source:
+The first time, create an admin by setting two extra variables before starting Flask (choose your own password; never commit it):
 
-- `GET /health` — checks DB availability and responds with a JSON status.
-- `GET /version` — reports `APP_VERSION` or `dev`.
-- `POST /customers` — creates a customer with validated name/email.
-- `POST /tickets`, `GET /tickets`, `PATCH /tickets/<id>` — ticket create/list/status update.
-- `GET /metrics` — Prometheus metrics enabled when the app is not in testing mode.
+```bash
+export FIVEOPS_ADMIN_USERNAME='admin'
+export FIVEOPS_ADMIN_PASSWORD='choose-a-long-password'
+export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+```
 
-**Security limitation:** These lab API endpoints do not implement user authentication/authorisation; do not expose the API or real personal data to the public internet.
+Then open `http://127.0.0.1:5000/`, sign in, and use **Administration** to create an individual account for each team member.
+
+### Features
+
+- **Login and roles:** individual staff accounts with hashed passwords, a sign-in page, session cookies for the dashboard and Bearer tokens for API clients. `agent` works tickets; `admin` also manages accounts, deletes tickets and reads the audit log. Supports evaluation target 04 (no shared logins, least privilege).
+- **Tickets:** priority (`low`–`urgent`), assignment to an agent, description, comments, a ticket detail view, search and filters (status, priority, assignee, customer) and summary stats.
+- **Audit log:** logins, failed logins, account changes and every customer/ticket change with who and when, to support traceability (target 03).
+- **Dashboard:** sign-in page, ticket table with filters and search, detail panel with comments, and an admin panel for accounts and the audit log.
+
+Main HTTP paths (full reference in [`docs/api.md`](docs/api.md)):
+
+- Public: `GET /health` (503 if the DB is down), `GET /version`, `GET /metrics`, `GET /login`.
+- Auth: `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`.
+- Signed in: `GET/POST /customers`, `GET/POST /tickets`, `GET/PATCH /tickets/<id>`, `GET/POST /tickets/<id>/comments`, `GET /stats`, `GET /users`.
+- Admin: `DELETE /tickets/<id>`, `POST /users`, `PATCH /users/<id>`, `GET /audit`.
+
+**Security limitation:** this is a coursework proof of concept. It has no rate limiting on sign-in, no password reset by email and no multi-factor login. Serve it over HTTPS with `SESSION_COOKIE_SECURE=true` and a fixed `SECRET_KEY` before exposing it beyond a lab network, and do not store real personal data.
 
 ## Run tests
 
