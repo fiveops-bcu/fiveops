@@ -25,7 +25,7 @@
           "value": "Prometheus",
           "selected": true
         },
-        "hide": 0,
+        "hide": 2,
         "includeAll": false,
         "multi": false,
         "label": "Datasource"
@@ -37,10 +37,7 @@
       "id": 1,
       "title": "Application up",
       "type": "stat",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${datasource}"
-      },
+      "datasource": "Prometheus",
       "gridPos": {
         "h": 6,
         "w": 6,
@@ -49,10 +46,7 @@
       },
       "targets": [
         {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
+          "datasource": "Prometheus",
           "editorMode": "code",
           "expr": "up{job=\"fiveops-flask-metrics\"}",
           "legendFormat": "{{instance}}",
@@ -119,10 +113,7 @@
       "id": 2,
       "title": "Error rate (4xx/5xx)",
       "type": "stat",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${datasource}"
-      },
+      "datasource": "Prometheus",
       "gridPos": {
         "h": 6,
         "w": 6,
@@ -131,10 +122,7 @@
       },
       "targets": [
         {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
+          "datasource": "Prometheus",
           "editorMode": "code",
           "expr": "sum(rate(flask_http_request_duration_seconds_count{status=~\"4..|5..\"}[5m])) / clamp_min(sum(rate(flask_http_request_duration_seconds_count[5m])), 1e-9)",
           "legendFormat": "error rate",
@@ -187,10 +175,7 @@
       "id": 3,
       "title": "Requests total by status",
       "type": "bargauge",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${datasource}"
-      },
+      "datasource": "Prometheus",
       "gridPos": {
         "h": 6,
         "w": 12,
@@ -199,10 +184,7 @@
       },
       "targets": [
         {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
+          "datasource": "Prometheus",
           "editorMode": "code",
           "expr": "sum by (status) (flask_http_request_total)",
           "legendFormat": "{{status}}",
@@ -245,10 +227,7 @@
       "id": 4,
       "title": "Request rate by path",
       "type": "timeseries",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${datasource}"
-      },
+      "datasource": "Prometheus",
       "gridPos": {
         "h": 9,
         "w": 12,
@@ -257,10 +236,7 @@
       },
       "targets": [
         {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
+          "datasource": "Prometheus",
           "editorMode": "code",
           "expr": "sum by (path) (rate(flask_http_request_duration_seconds_count[5m]))",
           "legendFormat": "{{path}}",
@@ -294,10 +270,7 @@
       "id": 5,
       "title": "Error rate by status (4xx/5xx)",
       "type": "timeseries",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${datasource}"
-      },
+      "datasource": "Prometheus",
       "gridPos": {
         "h": 9,
         "w": 12,
@@ -306,10 +279,7 @@
       },
       "targets": [
         {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
+          "datasource": "Prometheus",
           "editorMode": "code",
           "expr": "sum by (status) (rate(flask_http_request_duration_seconds_count{status=~\"4..|5..\"}[5m]))",
           "legendFormat": "{{status}}",
@@ -342,10 +312,7 @@
       "id": 6,
       "title": "p95 latency by path",
       "type": "timeseries",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${datasource}"
-      },
+      "datasource": "Prometheus",
       "gridPos": {
         "h": 9,
         "w": 24,
@@ -354,10 +321,7 @@
       },
       "targets": [
         {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
+          "datasource": "Prometheus",
           "editorMode": "code",
           "expr": "histogram_quantile(0.95, sum by (le, path) (rate(flask_http_request_duration_seconds_bucket[5m])))",
           "legendFormat": "{{path}}",
