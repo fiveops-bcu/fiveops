@@ -19,5 +19,13 @@ class Ticket(db.Model):
         db.DateTime, default=lambda: datetime.now(timezone.utc))
 
     def to_dict(self):
-        return {"id": self.id, "customer_id": self.customer_id,
-                "subject": self.subject, "status": self.status}
+        created = self.created_at
+        if created is not None and created.tzinfo is None:
+            created = created.replace(tzinfo=timezone.utc)
+        return {
+            "id": self.id,
+            "customer_id": self.customer_id,
+            "subject": self.subject,
+            "status": self.status,
+            "created_at": created.isoformat() if created is not None else None,
+        }
