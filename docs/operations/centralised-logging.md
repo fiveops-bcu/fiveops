@@ -106,3 +106,35 @@ the working live implementation without team approval.
 
 The final live configuration requires reconciliation
 with the repository following team review.
+
+## Live Configuration Inspection - 29 November 2026
+
+The deployed Loki configuration was inspected independently
+on the monitoring VM.
+
+| Configuration | Verified value |
+|---|---|
+| Loki version | 3.7.11 |
+| Image reference | Immutable SHA-256 digest |
+| Host configuration | /opt/fiveops-loki/loki-config.yaml |
+| Container configuration | /etc/loki/config.yaml |
+| Host storage | /opt/fiveops-loki/data |
+| Container storage | /tmp/loki |
+| HTTP port | 3100 |
+| Replication factor | 1 |
+| Index store | TSDB |
+| Object storage | Filesystem |
+| Schema | v13 |
+| Index period | 24h |
+
+The inspected settings retain the core storage architecture
+of the original Loki configuration, with changes to the
+software version and storage paths.
+
+Access to the deployed Alloy configuration was restricted.
+A sanitised copy was requested from Abdisalan for repository
+reconciliation.
+
+No running services or security permissions were modified.
+
+Evidence: Aissatou_Loki_Deployed_Version.png
