@@ -416,3 +416,40 @@ because of infrastructure resource limitations.
 
 Further details are documented in
 docs/operations/rollback.md.
+
+## Final Infrastructure Evaluation - 29 November 2026
+
+### Target 05 - Infrastructure Reproducibility
+
+- TEST Vagrant configuration validated successfully.
+- Monitoring Vagrant configuration validated successfully.
+- Three VMware servers confirmed running.
+- All three servers connected to Tailscale.
+- Dedicated Jenkins Tailscale connection configured.
+- TEST application and PostgreSQL health verified.
+- Grafana, Prometheus and Loki readiness verified.
+- Windows automatic sleep and hibernation disabled
+  while connected to mains power.
+
+Two previously recorded Ansible provisioning runs
+returned:
+
+test : ok=10 changed=0 unreachable=0 failed=0
+
+### Evaluation Limitations
+
+The host has 15.71 GB RAM, with only 0.58 GB
+available during the assessment.
+
+A fresh VM rebuild was deferred to protect the
+operational infrastructure and avoid interrupting
+team activities.
+
+Original standalone Ansible execution logs were
+not located.
+
+Target 05 remains PARTIAL. Full infrastructure
+reproducibility and production runtime validation
+remain outstanding.
+
+See [Target 05 evidence](../evidence/target-05/README.md).
