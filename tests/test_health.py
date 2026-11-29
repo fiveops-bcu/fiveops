@@ -59,6 +59,14 @@ def test_dashboard_page(client):
     assert res.content_type.startswith("text/html")
     assert b"FiveOps" in res.data or b"FIVEOPS" in res.data
     assert b"Evolving Ltd" in res.data
+    assert b"agent1" in res.data
+    assert b"Administration" not in res.data  # agents see no admin panel
+
+
+def test_dashboard_shows_admin_panel_to_admin(admin):
+    res = admin.get("/")
+    assert res.status_code == 200
+    assert b"Administration" in res.data
 
 
 def test_dashboard_redirects_anonymous_to_login(anon):

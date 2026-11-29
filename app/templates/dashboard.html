@@ -63,7 +63,7 @@
     main { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
     .cards {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 0.9rem;
       margin-bottom: 1.25rem;
     }
@@ -115,7 +115,7 @@
       flex-wrap: wrap;
     }
     .filters { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-    button, select, input[type="text"], input[type="email"] {
+    button, select, textarea, input[type="text"], input[type="email"], input[type="search"], input[type="password"] {
       font: inherit;
     }
     button {
@@ -155,7 +155,7 @@
     }
     form { display: grid; gap: 0.55rem; }
     label { font-size: 0.8rem; color: var(--muted); }
-    input, select {
+    input, select, textarea {
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 0.5rem 0.65rem;
@@ -172,9 +172,34 @@
     @media (max-width: 560px) {
       .cards, .forms { grid-template-columns: 1fr; }
     }
+    .metric.mine { color: #6d4bb8; }
+    .user-pill strong { font-weight: 650; }
+    header button.logout { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.25); }
+    header button.logout:hover { background: rgba(255,255,255,0.22); }
+    .filters input[type="search"] { min-width: 200px; }
+    .prio { display: inline-block; border-radius: 6px; padding: 0.1rem 0.45rem; font-size: 0.72rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.04em; }
+    .prio.low { background: #eef2f6; color: #4b5563; }
+    .prio.medium { background: #e3eefc; color: #1d4f91; }
+    .prio.high { background: #fdebd3; color: #8a4b05; }
+    .prio.urgent { background: #fde2e1; color: #b42318; }
+    a.link { color: var(--teal-dark); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+    .detail-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
+    .meta { font-size: 0.85rem; color: var(--muted); display: grid; gap: 0.3rem; align-content: start; }
+    .comments { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.5rem; }
+    .comments li { background: #f6f8fa; border: 1px solid var(--line); border-radius: 8px; padding: 0.55rem 0.7rem; }
+    .comments .who { font-size: 0.75rem; color: var(--muted); }
+    .comments .body { white-space: pre-wrap; }
+    .desc { white-space: pre-wrap; margin: 0.4rem 0 0.8rem; }
+    button.danger { background: #fff; color: #b42318; border-color: #f2c4c0; }
+    button.danger:hover { background: #fdecea; }
+    textarea { border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem 0.65rem; min-height: 70px; resize: vertical; }
+    .admin-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 0.9rem; }
+    .scroll { max-height: 320px; overflow: auto; }
+    td.small, th.small { font-size: 0.8rem; }
+    @media (max-width: 800px) { .detail-grid, .admin-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body>
+<body data-role="{{ user.role }}" data-user-id="{{ user.id }}">
   <header>
     <div class="brand">
       <h1>FIVEOPS</h1>
@@ -183,6 +208,8 @@
     <div class="status-bar">
       <span class="pill" id="health-pill"><span class="dot" id="health-dot"></span><span id="health-label">Checking health…</span></span>
       <span class="pill">Version <strong id="version-label">…</strong></span>
+      <span class="pill user-pill">Signed in as <strong id="user-label">{{ user.username }}</strong> · {{ user.role }}</span>
+      <button type="button" class="logout" id="logout">Sign out</button>
     </div>
   </header>
   <main>
@@ -191,6 +218,7 @@
       <article class="card"><h2>Open</h2><div class="metric open" id="count-open">0</div></article>
       <article class="card"><h2>In progress</h2><div class="metric progress" id="count-progress">0</div></article>
       <article class="card"><h2>Closed</h2><div class="metric closed" id="count-closed">0</div></article>
+      <article class="card"><h2>My open work</h2><div class="metric mine" id="count-mine">0</div></article>
     </section>
 
     <section class="panel card" aria-label="Status mix">
@@ -204,17 +232,33 @@
         <span><i class="seg-open"></i>Open</span>
         <span><i class="seg-progress"></i>In progress</span>
         <span><i class="seg-closed"></i>Closed</span>
+        <span id="prio-summary"></span>
       </div>
     </section>
 
     <section class="panel card">
       <div class="toolbar">
         <h2 style="margin:0">Tickets</h2>
-        <div class="filters" role="group" aria-label="Filter by status">
-          <button type="button" class="active" data-filter="" id="filter-all">All</button>
-          <button type="button" data-filter="open">Open</button>
-          <button type="button" data-filter="in_progress">In progress</button>
-          <button type="button" data-filter="closed">Closed</button>
+        <div class="filters" role="group" aria-label="Filter tickets">
+          <input type="search" id="search" placeholder="Search subject or description" aria-label="Search">
+          <select id="filter-status" aria-label="Status">
+            <option value="">All statuses</option>
+            <option value="open">Open</option>
+            <option value="in_progress">In progress</option>
+            <option value="closed">Closed</option>
+          </select>
+          <select id="filter-priority" aria-label="Priority">
+            <option value="">All priorities</option>
+            <option value="urgent">Urgent</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <select id="filter-assignee" aria-label="Assignee">
+            <option value="">Anyone</option>
+            <option value="me">Assigned to me</option>
+            <option value="none">Unassigned</option>
+          </select>
         </div>
       </div>
       <div id="ticket-empty" class="empty" hidden>No tickets to show.</div>
@@ -225,13 +269,40 @@
               <th>ID</th>
               <th>Subject</th>
               <th>Customer</th>
+              <th>Priority</th>
               <th>Status</th>
+              <th>Assignee</th>
               <th>Created</th>
               <th>Update</th>
             </tr>
           </thead>
           <tbody id="ticket-body"></tbody>
         </table>
+      </div>
+    </section>
+
+    <section class="panel card" id="detail" hidden aria-label="Ticket detail">
+      <div class="toolbar">
+        <h2 style="margin:0" id="detail-title">Ticket</h2>
+        <div class="actions">
+          <button type="button" class="danger" id="detail-delete" hidden>Delete ticket</button>
+          <button type="button" id="detail-close">Close panel</button>
+        </div>
+      </div>
+      <div class="detail-grid">
+        <div>
+          <strong id="detail-subject"></strong>
+          <div class="desc" id="detail-desc"></div>
+          <h2>Comments</h2>
+          <ul class="comments" id="detail-comments"></ul>
+          <form id="comment-form">
+            <label for="comment-body">Add a comment</label>
+            <textarea id="comment-body" required maxlength="5000" placeholder="What did you check or tell the customer?"></textarea>
+            <button type="submit" class="primary">Post comment</button>
+            <div class="msg" id="comment-msg"></div>
+          </form>
+        </div>
+        <div class="meta" id="detail-meta"></div>
       </div>
     </section>
 
@@ -256,27 +327,95 @@
           </select>
           <label for="ticket-subject">Subject</label>
           <input id="ticket-subject" name="subject" type="text" required maxlength="200" placeholder="Login broken">
+          <label for="ticket-description">Description</label>
+          <textarea id="ticket-description" maxlength="5000" placeholder="Steps, error messages, impact"></textarea>
+          <label for="ticket-priority">Priority</label>
+          <select id="ticket-priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+          </select>
+          <label for="ticket-assignee">Assign to</label>
+          <select id="ticket-assignee"><option value="">Unassigned</option></select>
           <button type="submit" class="primary">Create ticket</button>
           <div class="msg" id="ticket-msg"></div>
         </form>
       </article>
     </section>
+
+    {% if user.role == "admin" %}
+    <section class="panel card" id="admin" style="margin-top:1.25rem">
+      <h2>Administration</h2>
+      <div class="admin-grid">
+        <form id="user-form">
+          <label for="new-username">New username</label>
+          <input id="new-username" type="text" required maxlength="64" placeholder="aissatou">
+          <label for="new-password">Temporary password (8+ characters)</label>
+          <input id="new-password" type="password" required minlength="8" autocomplete="new-password">
+          <label for="new-role">Role</label>
+          <select id="new-role"><option value="agent">Agent</option><option value="admin">Admin</option></select>
+          <button type="submit" class="primary">Create account</button>
+          <div class="msg" id="user-msg"></div>
+        </form>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>User</th><th>Role</th><th>Active</th><th>Action</th></tr></thead>
+            <tbody id="user-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <h2 style="margin-top:1rem">Audit log (latest 50)</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th class="small">When</th><th class="small">User</th><th class="small">Action</th><th class="small">Target</th><th class="small">Detail</th></tr></thead>
+          <tbody id="audit-body"></tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
   </main>
   <script>
     const STATUSES = ["open", "in_progress", "closed"];
     const LABELS = { open: "Open", in_progress: "In progress", closed: "Closed" };
-    let currentFilter = "";
+    const PRIORITIES = ["low", "medium", "high", "urgent"];
+    const ROLE = document.body.dataset.role;
+    const ME = Number(document.body.dataset.userId);
     let customers = [];
+    let users = [];
+    let openTicket = null;
+    let searchTimer = null;
 
     function $(id) { return document.getElementById(id); }
 
     async function getJson(url, options) {
       const res = await fetch(url, options);
+      if (res.status === 401) {
+        window.location.href = "/login";
+        throw new Error("Session expired");
+      }
+      if (res.status === 204) return {};
       const body = await res.json().catch(function () { return {}; });
       if (!res.ok) {
         throw new Error(body.error || ("Request failed (" + res.status + ")"));
       }
       return body;
+    }
+
+    function send(url, method, payload) {
+      return getJson(url, {
+        method: method,
+        headers: { "Content-Type": "application/json" },
+        body: payload === undefined ? undefined : JSON.stringify(payload)
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     async function loadHealth() {
@@ -312,6 +451,15 @@
       return dt.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
     }
 
+    function userOptions(selectedId) {
+      return '<option value="">Unassigned</option>' + users
+        .filter(function (u) { return u.active; })
+        .map(function (u) {
+          const sel = u.id === selectedId ? " selected" : "";
+          return '<option value="' + u.id + '"' + sel + ">" + escapeHtml(u.username) + "</option>";
+        }).join("");
+    }
+
     async function loadCustomers() {
       customers = await getJson("/customers");
       const select = $("ticket-customer");
@@ -326,20 +474,37 @@
       if (previous) select.value = previous;
     }
 
-    function renderSummary(tickets) {
-      const counts = { open: 0, in_progress: 0, closed: 0 };
-      tickets.forEach(function (t) {
-        if (counts[t.status] !== undefined) counts[t.status] += 1;
-      });
-      const total = tickets.length;
+    async function loadUsers() {
+      users = await getJson("/users");
+      $("ticket-assignee").innerHTML = userOptions(null);
+      if (ROLE === "admin") renderUsers();
+    }
+
+    async function loadStats() {
+      const s = await getJson("/stats");
+      const total = s.total;
       $("count-total").textContent = total;
-      $("count-open").textContent = counts.open;
-      $("count-progress").textContent = counts.in_progress;
-      $("count-closed").textContent = counts.closed;
+      $("count-open").textContent = s.by_status.open;
+      $("count-progress").textContent = s.by_status.in_progress;
+      $("count-closed").textContent = s.by_status.closed;
+      $("count-mine").textContent = s.open_assigned_to_me;
       const pct = function (n) { return total ? (n / total * 100) : 0; };
-      $("bar-open").style.width = pct(counts.open) + "%";
-      $("bar-progress").style.width = pct(counts.in_progress) + "%";
-      $("bar-closed").style.width = pct(counts.closed) + "%";
+      $("bar-open").style.width = pct(s.by_status.open) + "%";
+      $("bar-progress").style.width = pct(s.by_status.in_progress) + "%";
+      $("bar-closed").style.width = pct(s.by_status.closed) + "%";
+      $("prio-summary").textContent = "· Urgent " + s.by_priority.urgent +
+        " · High " + s.by_priority.high + " · Medium " + s.by_priority.medium +
+        " · Low " + s.by_priority.low;
+    }
+
+    function ticketQuery() {
+      const params = new URLSearchParams();
+      if ($("search").value.trim()) params.set("q", $("search").value.trim());
+      if ($("filter-status").value) params.set("status", $("filter-status").value);
+      if ($("filter-priority").value) params.set("priority", $("filter-priority").value);
+      if ($("filter-assignee").value) params.set("assignee", $("filter-assignee").value);
+      const qs = params.toString();
+      return "/tickets" + (qs ? "?" + qs : "");
     }
 
     function renderTickets(tickets) {
@@ -355,58 +520,154 @@
         }).join("");
         tr.innerHTML =
           "<td>" + t.id + "</td>" +
-          "<td>" + escapeHtml(t.subject) + "</td>" +
+          '<td><a class="link" data-open="' + t.id + '">' + escapeHtml(t.subject) + "</a></td>" +
           "<td>" + escapeHtml(customerLabel(t.customer_id)) + "</td>" +
-          '<td><span class="badge ' + t.status + '">' + LABELS[t.status] + "</span></td>" +
+          '<td><span class="prio ' + escapeHtml(t.priority) + '">' + escapeHtml(t.priority) + "</span></td>" +
+          '<td><span class="badge ' + escapeHtml(t.status) + '">' + LABELS[t.status] + "</span></td>" +
+          "<td>" + escapeHtml(t.assignee || "—") + "</td>" +
           "<td>" + escapeHtml(formatWhen(t.created_at)) + "</td>" +
-          '<td><div class="actions"><select data-ticket-id="' + t.id + '">' + statusSelect + "</select></div></td>";
+          '<td><div class="actions"><select data-kind="status" aria-label="Status">' + statusSelect + "</select>" +
+          '<select data-kind="assignee" aria-label="Assignee">' + userOptions(t.assignee_id) + "</select></div></td>";
         body.appendChild(tr);
-        tr.querySelector("select").addEventListener("change", function (ev) {
-          changeStatus(t.id, ev.target.value);
+        tr.querySelector('[data-kind="status"]').addEventListener("change", function (ev) {
+          updateTicket(t.id, { status: ev.target.value });
+        });
+        tr.querySelector('[data-kind="assignee"]').addEventListener("change", function (ev) {
+          updateTicket(t.id, { assignee_id: ev.target.value ? Number(ev.target.value) : null });
+        });
+        tr.querySelector("[data-open]").addEventListener("click", function () {
+          showTicket(t.id).catch(showError);
         });
       });
-    }
-
-    function escapeHtml(value) {
-      return String(value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     async function loadTickets() {
-      const all = await getJson("/tickets");
-      renderSummary(all);
-      const filtered = currentFilter
-        ? all.filter(function (t) { return t.status === currentFilter; })
-        : all;
-      renderTickets(filtered);
+      renderTickets(await getJson(ticketQuery()));
+      await loadStats();
     }
 
     async function refresh() {
+      await loadUsers();
       await loadCustomers();
       await loadTickets();
+      if (ROLE === "admin") await loadAudit();
     }
 
-    async function changeStatus(id, status) {
-      await getJson("/tickets/" + id, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: status })
+    async function updateTicket(id, changes) {
+      try {
+        await send("/tickets/" + id, "PATCH", changes);
+        await loadTickets();
+        if (openTicket === id) await showTicket(id);
+        if (ROLE === "admin") await loadAudit();
+      } catch (err) {
+        showError(err);
+      }
+    }
+
+    async function showTicket(id) {
+      const t = await getJson("/tickets/" + id);
+      openTicket = id;
+      $("detail").hidden = false;
+      $("detail-title").textContent = "Ticket #" + t.id;
+      $("detail-subject").textContent = t.subject;
+      $("detail-desc").textContent = t.description || "No description.";
+      const prioSelect = PRIORITIES.map(function (p) {
+        return '<option value="' + p + '"' + (p === t.priority ? " selected" : "") + ">" + p + "</option>";
+      }).join("");
+      $("detail-meta").innerHTML =
+        "<div><strong>Customer:</strong> " + escapeHtml(customerLabel(t.customer_id)) + "</div>" +
+        "<div><strong>Status:</strong> " + LABELS[t.status] + "</div>" +
+        "<div><strong>Assignee:</strong> " + escapeHtml(t.assignee || "Unassigned") + "</div>" +
+        "<div><strong>Created:</strong> " + escapeHtml(formatWhen(t.created_at)) + "</div>" +
+        "<div><strong>Updated:</strong> " + escapeHtml(formatWhen(t.updated_at)) + "</div>" +
+        '<label for="detail-priority">Priority</label><select id="detail-priority">' + prioSelect + "</select>";
+      $("detail-priority").addEventListener("change", function (ev) {
+        updateTicket(id, { priority: ev.target.value });
       });
-      await loadTickets();
+      const list = $("detail-comments");
+      list.innerHTML = t.comments.length ? "" : '<li class="who">No comments yet.</li>';
+      t.comments.forEach(function (c) {
+        const li = document.createElement("li");
+        li.innerHTML = '<div class="who">' + escapeHtml(c.author) + " · " + escapeHtml(formatWhen(c.created_at)) +
+          '</div><div class="body">' + escapeHtml(c.body) + "</div>";
+        list.appendChild(li);
+      });
+      $("detail-delete").hidden = ROLE !== "admin";
+      $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    document.querySelectorAll(".filters button").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        document.querySelectorAll(".filters button").forEach(function (b) {
-          b.classList.remove("active");
+    function renderUsers() {
+      $("user-body").innerHTML = "";
+      users.forEach(function (u) {
+        const tr = document.createElement("tr");
+        const self = u.id === ME;
+        tr.innerHTML = "<td>" + escapeHtml(u.username) + "</td><td>" + escapeHtml(u.role) +
+          "</td><td>" + (u.active ? "Yes" : "No") + "</td><td>" +
+          (self ? "—" : '<button type="button" class="small">' + (u.active ? "Deactivate" : "Reactivate") + "</button>") + "</td>";
+        $("user-body").appendChild(tr);
+        const btn = tr.querySelector("button");
+        if (btn) btn.addEventListener("click", async function () {
+          try {
+            await send("/users/" + u.id, "PATCH", { active: !u.active });
+            await loadUsers();
+            await loadAudit();
+          } catch (err) { showError(err); }
         });
-        btn.classList.add("active");
-        currentFilter = btn.getAttribute("data-filter") || "";
-        loadTickets().catch(showError);
       });
+    }
+
+    async function loadAudit() {
+      const events = await getJson("/audit?limit=50");
+      $("audit-body").innerHTML = events.map(function (e) {
+        return '<tr><td class="small">' + escapeHtml(formatWhen(e.created_at)) + '</td><td class="small">' +
+          escapeHtml(e.user || "—") + '</td><td class="small">' + escapeHtml(e.action) + '</td><td class="small">' +
+          escapeHtml(e.entity ? e.entity + " #" + (e.entity_id == null ? "?" : e.entity_id) : "—") +
+          '</td><td class="small">' + escapeHtml(e.detail || "") + "</td></tr>";
+      }).join("");
+    }
+
+    ["filter-status", "filter-priority", "filter-assignee"].forEach(function (id) {
+      $(id).addEventListener("change", function () { loadTickets().catch(showError); });
+    });
+    $("search").addEventListener("input", function () {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () { loadTickets().catch(showError); }, 250);
+    });
+
+    $("logout").addEventListener("click", async function () {
+      await fetch("/auth/logout", { method: "POST" });
+      window.location.href = "/login";
+    });
+
+    $("detail-close").addEventListener("click", function () {
+      $("detail").hidden = true;
+      openTicket = null;
+    });
+
+    $("detail-delete").addEventListener("click", async function () {
+      if (!openTicket || !window.confirm("Delete ticket #" + openTicket + "? This cannot be undone.")) return;
+      try {
+        await send("/tickets/" + openTicket, "DELETE");
+        $("detail").hidden = true;
+        openTicket = null;
+        await refresh();
+      } catch (err) { showError(err); }
+    });
+
+    $("comment-form").addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      const msg = $("comment-msg");
+      msg.className = "msg";
+      try {
+        await send("/tickets/" + openTicket + "/comments", "POST", { body: $("comment-body").value });
+        $("comment-form").reset();
+        msg.className = "msg ok";
+        msg.textContent = "Comment posted.";
+        await showTicket(openTicket);
+      } catch (err) {
+        msg.className = "msg error";
+        msg.textContent = err.message;
+      }
     });
 
     $("customer-form").addEventListener("submit", async function (ev) {
@@ -414,13 +675,9 @@
       const msg = $("customer-msg");
       msg.className = "msg";
       try {
-        await getJson("/customers", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: $("customer-name").value,
-            email: $("customer-email").value
-          })
+        await send("/customers", "POST", {
+          name: $("customer-name").value,
+          email: $("customer-email").value
         });
         $("customer-form").reset();
         msg.className = "msg ok";
@@ -437,24 +694,46 @@
       const msg = $("ticket-msg");
       msg.className = "msg";
       try {
-        await getJson("/tickets", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            customer_id: Number($("ticket-customer").value),
-            subject: $("ticket-subject").value
-          })
+        const assignee = $("ticket-assignee").value;
+        await send("/tickets", "POST", {
+          customer_id: Number($("ticket-customer").value),
+          subject: $("ticket-subject").value,
+          description: $("ticket-description").value,
+          priority: $("ticket-priority").value,
+          assignee_id: assignee ? Number(assignee) : null
         });
         $("ticket-form").reset();
         msg.className = "msg ok";
         msg.textContent = "Ticket created.";
-        await loadTickets();
-        await loadCustomers();
+        await refresh();
       } catch (err) {
         msg.className = "msg error";
         msg.textContent = err.message;
       }
     });
+
+    if (ROLE === "admin") {
+      $("user-form").addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        const msg = $("user-msg");
+        msg.className = "msg";
+        try {
+          await send("/users", "POST", {
+            username: $("new-username").value,
+            password: $("new-password").value,
+            role: $("new-role").value
+          });
+          $("user-form").reset();
+          msg.className = "msg ok";
+          msg.textContent = "Account created.";
+          await loadUsers();
+          await loadAudit();
+        } catch (err) {
+          msg.className = "msg error";
+          msg.textContent = err.message;
+        }
+      });
+    }
 
     function showError(err) {
       $("ticket-msg").className = "msg error";
