@@ -10,7 +10,7 @@
 | Grafana application metrics | Passed |
 | Alertmanager accessibility | Passed |
 | Prometheus alert rules | Loaded successfully |
-| Discord notification delivery | Pending |
+| Discord notification delivery | Passed - synthetic alert received at 14:46 UTC on 29 November 2026 |
 
 ## Target 07 - Alert Delivery Tests
 
@@ -28,15 +28,15 @@ Required: Each rollback must complete within ten minutes.
 
 | Trial | Original version | Restored version | Start time (UTC) | Recovery time (UTC) | Duration | Result |
 |---|---|---|---|---|---|---|
-| 1 | Pending | Pending | Pending | Pending | Pending | Pending |
-| 2 | Pending | Pending | Pending | Pending | Pending | Pending |
-| 3 | Pending | Pending | Pending | Pending | Pending | Pending |
+| 1 | Not recorded | Not recorded | Not recorded | Not recorded | 15 seconds | PASS (reported) |
+| 2 | Not recorded | Not recorded | Not recorded | Not recorded | 15 seconds | PASS (reported) |
+| 3 | Not recorded | Not recorded | Not recorded | Not recorded | 14 seconds | PASS (reported) |
 
 ## PostgreSQL Recovery
 
-- Restoration outcome: Pending
+- Restoration outcome: PASS - 874 milliseconds, reported by Abdisalan
 - Application health: Pending
-- Supporting evidence: Pending
+- Supporting evidence: Matching SHA-256 hashes confirmed for the restored synthetic dataset
 
 ## Target 08 - Automated Idle Shutdown
 
@@ -49,8 +49,8 @@ Required: Each rollback must complete within ten minutes.
 ## Evaluation Summary
 
 Live monitoring has been successfully verified.
-Alert delivery, rollback, database recovery and
-scheduled shutdown results remain pending.
+Initial Discord notification delivery, rollback and database restoration have passed.
+Controlled alert trials and scheduled shutdown verification remain pending.
 
 ## Unexpected Application Interruption - 27 November 2026
 
@@ -86,13 +86,36 @@ This organisational security restriction prevented the webhook notification inte
 
 The existing Prometheus, Grafana and Alertmanager monitoring services remain unchanged.
 
-Discord was approved by the team lead as the alternative notification channel. The configuration has been prepared, but live notification delivery requires verification. Target 07 alert-delivery testing remains pending.
+Discord was approved by the team lead as the alternative notification channel. Synthetic Discord notification delivery was successfully verified at 14:46 UTC on 29 November 2026. Target 07 alert-delivery testing remains pending.
 
 ## Centralised Logging Evaluation - 29 November 2026
 
 - The original Loki and Alloy configurations were used as the basis for the live implementation.
 - Abdisalan adapted the configuration to support authenticated NGINX forwarding, file-based log collection and Alloy v1.22.0.
 - Successful application log delivery to Loki was confirmed by Abdisalan.
-- Independent Grafana verification and supporting evidence collection remain pending due to VM connectivity issues.
+- Independent Grafana verification on 28 November 2026 confirmed retrieval of 20 application log entries and recent log forwarding.
 
 Further details: docs/operations/centralised-logging.md
+
+## Supporting Recovery Evidence
+
+- Jenkins job: FiveOps-TEST-Rollback-Drill.
+- Restored release: 55b27ab.
+- Application health and database readiness were confirmed in the rollback evidence.
+- Slowest recorded rollback: 15 seconds.
+- All three reported rollback durations were below the ten-minute threshold.
+- Rollback and database restoration were performed by Abdisalan.
+- Exact rollback timestamps were unavailable in the recorded evidence.
+- Application health following the isolated database restoration remains unconfirmed.
+
+## Discord Notification Verification - 29 November 2026
+
+- Channel: Discord #alerts.
+- Alert name: FiveOpsDiscordTest.
+- Notification received: 14:46 UTC.
+- Result: PASS.
+- Test type: Synthetic notification.
+- No actual service failure occurred.
+- This test does not count towards the three Target 07 controlled alert trials.
+
+Evidence: Aissatou_03_Alertmanager_Discord_Notification.png
