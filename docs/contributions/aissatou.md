@@ -179,3 +179,23 @@ Evidence: docs/operations/centralised-logging.md
 - Complete final documentation and pull request review.
 
 Evidence: docs/operations/evaluation-results.md
+
+## Final Evidence and Evaluation Update - 30 November 2026
+
+- Reviewed the three controlled rollback drills using Jenkins execution logs.
+- Confirmed drill durations of 15, 15 and 14 seconds.
+- Verified Discord ApplicationDown firing and resolution notifications.
+- Updated the monitoring test plan with observed functional results.
+- Organised 46 screenshots covering initial implementation, monitoring, alerting, rollback, logging and individual contributions.
+- Completed a retrospective peer review of PR #67.
+- Confirmed that PR #60 and PR #64 were merged into main.
+
+### Remaining Verification
+
+- Reconcile exact alert delivery timings for Target 07.
+- Incorporate verified shutdown and startup evidence for Target 08.
+- Confirm isolated database restoration and post-restore application health.
+- Complete independent application log verification.
+- Review evidence for sensitive information before publication.
+
+Evidence: [Operations and Monitoring evidence](../evidence/aissatou-operations/README.md)

@@ -152,3 +152,14 @@ Automatic VM startup is not yet demonstrated.
 Target 07 remains partially verified.
 Target 08 remains partially verified.
 No live shutdown or timed alert pass is claimed.
+
+## Operational Evidence Update - 30 November 2026
+
+- Monitoring and application metrics were verified in TEST.
+- Discord ApplicationDown firing and resolution notifications were observed.
+- Target 07 remains partially verified until exact alert delivery timings are reconciled.
+- All three rollback drills passed, with durations of 15, 15 and 14 seconds.
+- Target 08 remains partially verified pending reconciliation of execution evidence.
+- Production verification remains outside the tested scope.
+
+Supporting evidence: [Operations and Monitoring screenshots](../evidence/aissatou-operations/README.md).

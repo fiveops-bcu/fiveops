@@ -1,0 +1,30 @@
+FIVEOPS | CMP6237 | VIVA 2
+Operations Engineer — evidence collected through 26 November 2026
+
+01_SSH_login: Ubuntu welcome confirms remote login.
+Original capture: 20261126-155530
+
+02_Hostname_and_username: hostname and whoami confirm individual test VM access; sudo password prompt remains.
+Original capture: 20261126-155848
+
+03_Application_health: HTTP 200 and status ok; Docker and Compose installed; Node Exporter service not found.
+Original capture: 20261126-160457
+
+04_Prometheus_configuration: Server and application scrape targets, Blackbox and Alertmanager integration configured; addresses need live verification.
+Original capture: 20261125-220134
+
+05_Alert_rules: ServerDown and ApplicationDown rules configured; not yet tested.
+Original capture: 20261125-213627
+
+06_Docker_Compose: Four monitoring services configured; not yet deployed.
+Original capture: 20261125-215938
+
+07_GitHub_push: Successful push to feature/operations-monitoring and clean working tree.
+Original capture: 20261125-221012
+
+08_Grafana_provisioning: Dashboard provisioning file created; live loading not yet verified.
+Original capture: 20261126-165319
+
+Outstanding: Node Exporter running; monitoring VM access; live containers; Prometheus targets; Grafana live dashboard; firing and resolved alerts; coordinated rollback test; final pull request.
+
+Presentation tip: use screenshots 03–07 for current progress, and prioritise live monitoring evidence when available. Screenshots are original uploads and may contain internal IP addresses and usernames; keep within the project team and assessment context.
