@@ -90,6 +90,7 @@ Target 04 remains partially verified and cannot yet be recorded as passed.
 - [NIST SP 800-53 Rev. 5 – Security and Privacy Controls](https://doi.org/10.6028/NIST.SP.800-53r5)
 - [Jenkins security documentation](https://www.jenkins.io/doc/book/security/)
 
+
 ## 8. Updated access-control audit - 29 November 2026
 
 | Control | Finding | Status |
@@ -115,3 +116,19 @@ and provide appropriate access to team members.
 
 No live security settings were changed during
 the audit to avoid disrupting the shared pipeline.
+
+## Team Leader reconciliation — 29 November 2026
+
+Fadumo subsequently verified organisation-wide 2FA
+enforcement, secure authentication methods and
+2FA enabled for all five organisation members.
+
+Evidence:
+https://github.com/fiveops-bcu/fiveops/pull/54#issuecomment-7259773189
+
+This supersedes the earlier pending team-wide 2FA entry.
+
+Jenkins least privilege, administrator accountability,
+credential scope and VM user permissions remain outstanding.
+Target 04 remains partially verified.
+
