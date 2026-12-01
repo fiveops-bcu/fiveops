@@ -199,3 +199,30 @@ Evidence: docs/operations/evaluation-results.md
 - Review evidence for sensitive information before publication.
 
 Evidence: [Operations and Monitoring evidence](../evidence/aissatou-operations/README.md)
+
+## Final Operational Evidence Update - 1 December 2026
+
+- Independently verified Grafana infrastructure and application monitoring.
+- Successfully retrieved TEST application logs through Loki and verified service labels and severity levels.
+- Organised Discord notification evidence for all three controlled alert trials.
+- Calculated conservative notification delivery time bounds, with all three trials provisionally meeting the five-minute requirement.
+- Consolidated scheduler execution records and application and database availability evidence supplied by Abdisalan.
+- Recorded the historical PostgreSQL restoration results.
+- Updated the operational evaluation document and organised evidence into the Target 07 and Target 08 directories.
+
+The four original scheduler execution screenshots have been recovered and organised. The original failure screenshots for Trials 1 and 2 and PostgreSQL restoration screenshots remain outstanding. Recurring nightly shutdown has not been demonstrated. All verification was limited to the TEST environment.
+
+Supporting evidence:
+
+- [Target 07 evidence](../evidence/target-07/)
+- [Target 08 evidence](../evidence/target-08/)
+
+### Historical Monitoring Verification - 1 December 2026
+
+- Independently retrieved historical Prometheus measurements for all three controlled application failure trials.
+- Corroborated application failure and recovery using timestamped UTC measurements.
+- Recovered alternative evidence for Trials 1 and 2 without repeating the experiments.
+- Added three historical verification screenshots to the Target 07 evidence directory.
+- Updated the operational evaluation document with verified results and evidence limitations.
+
+Evidence: [Target 07 historical verification](../evidence/target-07/)
