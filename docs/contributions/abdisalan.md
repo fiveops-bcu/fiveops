@@ -453,3 +453,9 @@ reproducibility and production runtime validation
 remain outstanding.
 
 See [Target 05 evidence](../evidence/target-05/README.md).
+
+
+## Platform Engineer evidence update - 2 December 2026
+Validated operational TEST and Monitoring Vagrantfiles on Windows and confirmed three running VMware VMs. Executed version-controlled common.yml from commit 502cfe6 against TEST twice: both ok=10 changed=0 unreachable=0 failed=0. Verified Docker, SSH, PostgreSQL and Alloy, application health OK and version af5a5c4. Fresh isolated VM rebuild and fresh service recovery deferred: only 0.54 GB of 15.71 GB host RAM free. Target 05 partial.
+Supported Fadumo with global Jenkins config backup, idle executor verification, admin identity, SSH fingerprint, account/group/sudo and effective SSH settings. Her individual account, actual token scopes and post-matrix administrator access remain unverified. Supported Arkadiusz by adding missing TEST Vault variables, validating names and lengths, and restoring offline TEST and Monitoring VMs. Build #46 showed a success icon; full build log/digest evidence not independently confirmed here. Credential rotation remains outstanding.
+Target 02 documented restoration: 874 ms, two synthetic customers and three tickets, matching integrity checks; original screenshots not located. Target 08 accelerated shutdown/startup completed; nightly recurrence unverified. No production deployment or fresh rebuild claimed.

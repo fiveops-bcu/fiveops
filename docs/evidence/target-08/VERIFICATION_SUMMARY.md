@@ -1,0 +1,2 @@
+# Target 08: accelerated scheduler test
+29 November 2026: Windows Task Scheduler shutdown 19:34:41 and startup 19:36:41, both result 0. VMware running VM count 3, 2, 3. PostgreSQL healthy, application and Alloy running, application health OK and version 26bab75 after restart. Later database listing verifies connectivity separately. Recurring nightly schedule is not verified. The four requested screenshots retain the checklist titles T08_05 through T08_08; additional originals are under supporting/.
