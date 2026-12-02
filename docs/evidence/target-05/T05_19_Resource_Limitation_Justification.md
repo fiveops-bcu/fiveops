@@ -1,0 +1,2 @@
+# Fresh isolated VM rebuild deferred
+On 2 December 2026 the host had 15.71 GB visible RAM and 0.54 GB free (approximately 96.6% not free). The additional VM was deferred to avoid disrupting the running Jenkins, TEST and Monitoring VMs. Both actual TEST baseline Ansible runs returned ok=10 changed=0 unreachable=0 failed=0; existing services were healthy afterwards. This is partial Target 05 achievement, not evidence of a fresh rebuild. See T05_19.
