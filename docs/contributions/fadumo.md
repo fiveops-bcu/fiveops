@@ -296,3 +296,17 @@ Individual SSH authentication improves accountability by associating access with
 
 Jenkins matrix-based permissions, GitHub token scope and the administrator's consolidated evidence pack require further verification.
 
+### Administrator evidence integration – 2 December 2026
+
+- Organised and uploaded nine administrator-provided security screenshots.
+- Created an evidence index to improve traceability.
+- Uploaded individual TEST VM SSH verification evidence.
+- Linked supporting evidence to the Target 04 access-control audit.
+- Preserved existing team documentation and audit findings.
+
+Supporting evidence:
+
+- [Administrator evidence index](../evidence/security/admin-verification/EVIDENCE_INDEX.md)
+- [Individual SSH verification](../evidence/security/T04_Individual_SSH_Access_Verified.png)
+
+Jenkins matrix-based permissions and GitHub token scope remain outstanding. These controls require further verification before Target 04 can be recorded as fully passed.

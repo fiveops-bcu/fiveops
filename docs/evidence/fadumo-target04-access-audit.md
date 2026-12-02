@@ -177,3 +177,17 @@ The administrator's consolidated evidence pack requires review before all findin
 Individual TEST VM access has been successfully verified. This strengthens accountability and supports least-privilege access control in accordance with NIST SP 800-53 Rev. 5 (NIST, 2020).
 
 Target 04 remains partially verified until the outstanding Jenkins permissions and credential controls have been validated.
+## Administrator evidence update - 2 December 2026
+
+The administrator-provided security evidence has been added to the repository to support the Target 04 access-control audit.
+
+The evidence covers Jenkins configuration backup, administrator account verification, current authorisation settings, TEST VM user accounts, group memberships, sudo permissions, SSH host fingerprint and SSH security configuration.
+
+### Supporting evidence
+
+- [Administrator security evidence index](security/admin-verification/EVIDENCE_INDEX.md)
+- [Individual SSH access verification](security/T04_Individual_SSH_Access_Verified.png)
+
+### Remaining limitations
+
+Jenkins matrix-based permissions and GitHub token scope require further verification. Target 04 therefore remains partially verified rather than fully passed.
