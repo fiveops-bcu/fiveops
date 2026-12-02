@@ -132,3 +132,48 @@ Jenkins least privilege, administrator accountability,
 credential scope and VM user permissions remain outstanding.
 Target 04 remains partially verified.
 
+## Access Control Verification - 2 December 2026
+
+### Individual TEST VM access
+
+An individual ED25519 SSH key was generated and the public key was provided to Abdi for authorised account configuration. Successful SSH authentication was independently verified.
+
+| Verification | Result |
+|---|---|
+| Username | fadumo |
+| Hostname | fiveops-test |
+| User ID | 1003 |
+| Group memberships | fadumo, users |
+| SSH authentication | Successful |
+| Non-interactive sudo check | Password required |
+
+The results demonstrate individual account access and improved accountability compared with shared credentials.
+
+The sudo check confirmed that passwordless sudo was not available during testing. However, this result alone does not establish that all administrative permissions are denied.
+
+### Administrator verification
+
+Abdi confirmed the following on 2 December 2026:
+
+- Jenkins configuration backup completed.
+- Jenkins admin account ownership confirmed.
+- TEST VM SSH host fingerprint verified.
+- VM accounts and group memberships reviewed.
+- Effective sudo permissions reviewed.
+- SSH password authentication disabled for the individual account.
+- Individual account configured without administrative permissions.
+
+The administrator's consolidated evidence pack requires review before all findings can be independently confirmed.
+
+### Outstanding controls
+
+- Apply and verify Jenkins matrix-based permissions.
+- Review administrator-side VM security evidence.
+- Confirm GitHub token permissions and credential scope.
+- Upload redacted security verification screenshots.
+
+### Updated audit conclusion
+
+Individual TEST VM access has been successfully verified. This strengthens accountability and supports least-privilege access control in accordance with NIST SP 800-53 Rev. 5 (NIST, 2020).
+
+Target 04 remains partially verified until the outstanding Jenkins permissions and credential controls have been validated.

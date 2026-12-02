@@ -273,3 +273,26 @@ container is completely free from vulnerabilities.
 
 The vulnerability review demonstrates that successful automated security checks do not eliminate all security risks. Unpatched vulnerabilities require continued monitoring, while access-control changes must be carefully coordinated to prevent disruption to team members and deployment activities.
 
+## Individual Security Contribution - 2 December 2026
+
+### Completed activities
+
+- Generated an individual ED25519 SSH key pair.
+- Coordinated with the infrastructure administrator to establish an individual TEST VM account.
+- Successfully authenticated using SSH.
+- Verified username, hostname, user ID and group memberships.
+- Performed a non-interactive sudo permissions check.
+- Updated the Target 04 access-control audit.
+- Preserved existing team documentation while adding Trivy vulnerability findings.
+- Successfully committed and pushed security documentation.
+- Confirmed that PR #69 was merged into main.
+- Created a new branch for outstanding security updates.
+
+### Critical reflection
+
+Individual SSH authentication improves accountability by associating access with a named user rather than shared credentials. The sudo test demonstrated that passwordless sudo was unavailable, although administrator-side evidence is required to confirm effective permissions.
+
+### Outstanding verification
+
+Jenkins matrix-based permissions, GitHub token scope and the administrator's consolidated evidence pack require further verification.
+
