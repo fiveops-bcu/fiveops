@@ -245,3 +245,31 @@ container is completely free from vulnerabilities.
 - [Verified negative test](../evidence/security/SEC-gitleaks-negative-verified.png)
 - [Safe test repository cleanup](../evidence/security/SEC-gitleaks-cleanup-verified.png)
 
+## Individual Security Contribution – 1 December 2026
+
+### Completed activities
+
+- Resolved the merge conflict in PR #69 while preserving both the existing security audit and the team leader's updates.
+- Successfully committed and pushed the conflict resolution (`531da9a`).
+- Reviewed the Trivy vulnerability report from Jenkins main build #38.
+- Identified 53 high-severity findings across 13 unique CVEs, with no critical vulnerabilities reported.
+- Updated the Target 06 evidence document with scan results, residual risks and remediation recommendations.
+- Confirmed TCP connectivity to the TEST VM through Tailscale on port 22.
+
+### Access-control improvements
+
+- Obtained approval from the team leader to implement Jenkins matrix-based security.
+- Prepared individual permissions based on team responsibilities and the principle of least privilege.
+- Identified the need to confirm administrator account ownership and configuration backup before applying changes.
+
+### Outstanding activities
+
+- Complete and verify Jenkins matrix-based security.
+- Confirm SSH host identity and authorised VM login details.
+- Verify VM user accounts and sudo permissions.
+- Collect final access-control screenshots and update the Target 04 audit.
+
+### Critical reflection
+
+The vulnerability review demonstrates that successful automated security checks do not eliminate all security risks. Unpatched vulnerabilities require continued monitoring, while access-control changes must be carefully coordinated to prevent disruption to team members and deployment activities.
+
