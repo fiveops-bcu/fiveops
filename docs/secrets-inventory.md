@@ -43,3 +43,27 @@ If the password is exposed, rotation must include rekeying the affected vault fi
 - Never include passwords, tokens, private keys or recovery codes in this file.
 - Do not send secret values through chat or email.
 - Revoke or rotate exposed secrets, inform the owner and record the incident in the risk log.
+
+## Credential verification - 29 November 2026
+
+Five credential entries were identified in the
+Jenkins System store, Global domain.
+
+| Credential ID | Purpose |
+| --- | --- |
+| fiveops-test-ssh | TEST VM SSH authentication |
+| fiveops-test-sudo-password | Privileged deployment operations |
+| fiveops-test-vault-password | Ansible Vault authentication |
+| ghcr-push | Container image publishing |
+| fiveops-github-ci | GitHub CI integration |
+
+Credential existence and storage location were
+verified without exposing secret values.
+
+Effective credential permissions, token scopes,
+ownership, rotation schedules and recovery
+arrangements require further confirmation.
+
+The current Jenkins authorization configuration
+does not adequately enforce least privilege.
+Restricting credential access is recommended.

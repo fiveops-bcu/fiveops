@@ -24,9 +24,9 @@ The audit supports Target 04 of the FiveOps evaluation plan.
 | Jenkins least privilege | Broad permissions for authenticated users identified as a security concern. | Improvement required |
 | Jenkins administrator account | Build history shows activity initiated by an account named admin. Shared use has not been established. | Further verification required |
 | Jenkins credentials | Existing GitHub, SSH, sudo and Ansible Vault credential entries inspected without accessing secret values. | Partially verified |
-| GHCR publishing | Dedicated publishing credential not yet verified. | Pending |
+| GHCR publishing | Dedicated ghcr-push credential identified in Jenkins. | Partially verified |
 | Virtual machine access | Individual accounts, groups and sudo permissions require further auditing. | Pending |
-| Team-wide 2FA | Confirmation required for all relevant team members. | Pending |
+| Team-wide 2FA | Organisation and team 2FA evidence collected. | Partially verified |
 
 ## 3. Identified risks and recommendations
 
@@ -90,6 +90,33 @@ Target 04 remains partially verified and cannot yet be recorded as passed.
 - [NIST SP 800-53 Rev. 5 – Security and Privacy Controls](https://doi.org/10.6028/NIST.SP.800-53r5)
 - [Jenkins security documentation](https://www.jenkins.io/doc/book/security/)
 
+
+## 8. Updated access-control audit - 29 November 2026
+
+| Control | Finding | Status |
+| --- | --- | --- |
+| VM users and sudo | Awaiting confirmation from infrastructure engineer. | Pending |
+| Team-wide 2FA | Organisation and team 2FA screenshots collected. | Evidence collected |
+| Jenkins individual accounts | Four named accounts and one admin account identified. Admin account ownership requires confirmation. | Partially verified |
+| Jenkins authorization | Logged-in users can do anything. Anonymous read access is disabled. | Not met |
+| GHCR publishing | Dedicated ghcr-push credential identified in Jenkins. | Partially verified |
+| Jenkins authentication | Jenkins user database enabled and public registration disabled. | Verified |
+| Production approval | Restricted to named users yasin and Aissatou according to the Jenkinsfile. | Verified |
+
+### Critical evaluation
+
+Target 04 remains partially satisfied. Individual
+accounts improve accountability, but the current
+Jenkins authorization strategy does not enforce
+least privilege.
+
+Matrix-based or role-based authorization is
+recommended to restrict administrative permissions
+and provide appropriate access to team members.
+
+No live security settings were changed during
+the audit to avoid disrupting the shared pipeline.
+
 ## Team Leader reconciliation — 29 November 2026
 
 Fadumo subsequently verified organisation-wide 2FA
@@ -104,3 +131,4 @@ This supersedes the earlier pending team-wide 2FA entry.
 Jenkins least privilege, administrator accountability,
 credential scope and VM user permissions remain outstanding.
 Target 04 remains partially verified.
+
