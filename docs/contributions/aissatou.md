@@ -179,3 +179,50 @@ Evidence: docs/operations/centralised-logging.md
 - Complete final documentation and pull request review.
 
 Evidence: docs/operations/evaluation-results.md
+
+## Final Evidence and Evaluation Update - 30 November 2026
+
+- Reviewed the three controlled rollback drills using Jenkins execution logs.
+- Confirmed drill durations of 15, 15 and 14 seconds.
+- Verified Discord ApplicationDown firing and resolution notifications.
+- Updated the monitoring test plan with observed functional results.
+- Organised 46 screenshots covering initial implementation, monitoring, alerting, rollback, logging and individual contributions.
+- Completed a retrospective peer review of PR #67.
+- Confirmed that PR #60 and PR #64 were merged into main.
+
+### Remaining Verification
+
+- Reconcile exact alert delivery timings for Target 07.
+- Incorporate verified shutdown and startup evidence for Target 08.
+- Confirm isolated database restoration and post-restore application health.
+- Complete independent application log verification.
+- Review evidence for sensitive information before publication.
+
+Evidence: [Operations and Monitoring evidence](../evidence/aissatou-operations/README.md)
+
+## Final Operational Evidence Update - 1 December 2026
+
+- Independently verified Grafana infrastructure and application monitoring.
+- Successfully retrieved TEST application logs through Loki and verified service labels and severity levels.
+- Organised Discord notification evidence for all three controlled alert trials.
+- Calculated conservative notification delivery time bounds, with all three trials provisionally meeting the five-minute requirement.
+- Consolidated scheduler execution records and application and database availability evidence supplied by Abdisalan.
+- Recorded the historical PostgreSQL restoration results.
+- Updated the operational evaluation document and organised evidence into the Target 07 and Target 08 directories.
+
+The four original scheduler execution screenshots have been recovered and organised. The original failure screenshots for Trials 1 and 2 and PostgreSQL restoration screenshots remain outstanding. Recurring nightly shutdown has not been demonstrated. All verification was limited to the TEST environment.
+
+Supporting evidence:
+
+- [Target 07 evidence](../evidence/target-07/)
+- [Target 08 evidence](../evidence/target-08/)
+
+### Historical Monitoring Verification - 1 December 2026
+
+- Independently retrieved historical Prometheus measurements for all three controlled application failure trials.
+- Corroborated application failure and recovery using timestamped UTC measurements.
+- Recovered alternative evidence for Trials 1 and 2 without repeating the experiments.
+- Added three historical verification screenshots to the Target 07 evidence directory.
+- Updated the operational evaluation document with verified results and evidence limitations.
+
+Evidence: [Target 07 historical verification](../evidence/target-07/)

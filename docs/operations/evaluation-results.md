@@ -152,3 +152,102 @@ Automatic VM startup is not yet demonstrated.
 Target 07 remains partially verified.
 Target 08 remains partially verified.
 No live shutdown or timed alert pass is claimed.
+
+## Operational Evidence Update - 30 November 2026
+
+- Monitoring and application metrics were verified in TEST.
+- Discord ApplicationDown firing and resolution notifications were observed.
+- Target 07 remains partially verified until exact alert delivery timings are reconciled.
+- All three rollback drills passed, with durations of 15, 15 and 14 seconds.
+- Target 08 remains partially verified pending reconciliation of execution evidence.
+- Production verification remains outside the tested scope.
+
+Supporting evidence: [Operations and Monitoring screenshots](../evidence/aissatou-operations/README.md).
+
+## Final Centralised Logging Verification - 1 December 2026
+
+- Aissatou independently accessed Grafana through an SSH tunnel.
+- Loki successfully returned TEST application logs using the selector `{environment="test",service="fiveops-app"}`.
+- Three log entries were retrieved, including two informational events and one critical worker timeout event.
+- Application log timestamps, severity levels and service labels were verified.
+- All six monitoring containers were running.
+- The TEST application returned a healthy status.
+- All three Prometheus scrape targets returned a value of 1.
+- Centralised application log retrieval and label verification: PASS.
+- Verification was limited to the TEST environment.
+
+The original logging configuration was prepared by Aissatou and adapted to the live infrastructure by Abdisalan.
+
+## Target 08 Final Execution Evidence - 1 December 2026
+
+- Execution evidence supplied by Abdisalan.
+- Scheduled shutdown and startup tested on 29 November 2026.
+- TEST VM running before the scheduled test.
+- Automated shutdown executed at 19:34:41.
+- Automated startup executed at 19:36:41.
+- Both scheduler execution results returned code 0.
+- TEST VM running following startup.
+- Accelerated scheduled execution test: PASS.
+
+Limitation: recurring nightly schedule activation has not been demonstrated. Target 08 remains partially verified against the original acceptance criterion.
+
+## Target 07 Final Timing Evaluation - 1 December 2026
+
+Three controlled application failure trials were conducted on 29 November 2026.
+
+| Trial | Failure UTC | Discord notification | Upper delivery time bound | Result |
+|---|---|---|---|---|
+| 1 | 17:30:48.745 | 17:32 | 2m 12s | Provisional PASS |
+| 2 | 17:54:28.296 | 17:56 | 2m 32s | Provisional PASS |
+| 3 | 18:09:41.589 | 18:11 | 2m 19s | Provisional PASS |
+
+Abdisalan controlled the application failures and supplied the failure timestamps. Aissatou monitored and captured the Discord notifications.
+
+All three notifications were delivered within five minutes, assuming Discord displayed UTC.
+
+Notification screenshots display minute-level precision. Exact delivery durations cannot therefore be claimed.
+
+The original failure screenshots for Trials 1 and 2 remain to be located. Their timestamps were supplied in the team conversation.
+
+Verification was limited to TEST.
+
+## Final Supporting Evidence
+
+- [Target 07 - Alert timing, notifications and monitoring evidence](../evidence/target-07/)
+- [Target 08 - Scheduler execution and service availability evidence](../evidence/target-08/)
+
+The original scheduler execution screenshots have been recovered and added to the Target 08 evidence directory. The historical PostgreSQL restoration record remains supporting documentation because its original execution screenshots have not been located.
+
+## Target 07 Historical Corroboration - 1 December 2026
+
+Historical Prometheus application health measurements were independently retrieved by Aissatou from the monitoring VM using the Prometheus query_range API at 15-second intervals.
+
+All timestamps below are UTC on 29 November 2026.
+
+| Trial | First failed reading | First recovered reading | Corroboration |
+|---|---|---|---|
+| 1 | 17:31:00 | 17:34:15 | PASS |
+| 2 | 17:54:45 | 17:58:00 | PASS |
+| 3 | 18:10:00 | 18:12:30 | PASS |
+
+All three historical records corroborate application failure and subsequent recovery. Combined with the recorded failure timestamps and Discord notifications, they support the provisional five-minute alert delivery results.
+
+The historical measurements do not establish exact failure or notification timestamps. Original failure screenshots for Trials 1 and 2 remain unavailable, but alternative historical evidence has been recovered. No experiments were repeated.
+
+Supporting evidence:
+
+- [Trial 1 historical verification](../evidence/target-07/T07_10_Trial1_Prometheus_Historical_Verification.png)
+- [Trial 2 historical verification](../evidence/target-07/T07_11_Trial2_Prometheus_Historical_Verification.png)
+- [Trial 3 historical verification](../evidence/target-07/T07_12_Trial3_Prometheus_Historical_Verification.png)
+
+## Final PostgreSQL Supporting Evidence - 1 December 2026
+
+The historical execution record supplied by Abdisalan has been organised under Target 02.
+
+The record reports successful PostgreSQL restoration in 874 milliseconds and successful SHA-256 data integrity verification for customer and ticket records.
+
+The original terminal output and screenshots remain unavailable. Therefore, these results are reported as historical supporting evidence rather than independently verified restoration results. Post-restoration application health remains unconfirmed.
+
+The team leader confirmed that missing original screenshots should not delay final submission where supporting execution records are available.
+
+Evidence: [PostgreSQL historical restoration record](../evidence/target-02/T02_PostgreSQL_Historical_Restoration_Record.md)

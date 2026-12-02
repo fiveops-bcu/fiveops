@@ -23,10 +23,10 @@ application availability and alerts are monitored.
 | T03 | Check Prometheus targets | Configured targets show UP | Passed (27 Nov 2026) |
 | T04 | Check Grafana dashboard | Live monitoring metrics are displayed | Passed (27 Nov 2026) |
 | T05 | Check application health | HTTP 200 and probe_success equals 1 | Passed (27 Nov 2026) |
-| T06 | Simulate approved test application failure | ApplicationDown alert fires | Pending |
-| T07 | Check Alertmanager | Critical alert is displayed | Pending |
-| T08 | Restore test application | Application recovers and alert resolves | Pending |
-| T09 | Verify automatic deployment rollback with team | Previous stable version is restored | Pending |
+| T06 | Simulate approved test application failure | ApplicationDown alert fires | Passed - alert firing observed |
+| T07 | Check Alertmanager | Critical alert is displayed | Passed - Discord alert received |
+| T08 | Restore test application | Application recovers and alert resolves | Passed - alert resolution observed |
+| T09 | Verify automatic deployment rollback with team | Previous stable version is restored | Passed - three rollback drills, slowest 15 seconds |
 
 ## Evidence Collection
 
@@ -46,7 +46,7 @@ without authorisation.
 
 The monitoring stack was deployed and verified on 27 November 2026.
 Initial TEST monitoring checks passed successfully.
-Discord notification delivery and controlled recovery tests remain pending.
+Discord notification delivery and alert resolution were observed. Three rollback drills passed. Exact alert delivery timings and scheduled shutdown verification remain outstanding.
 
 ## Additional Evaluation Requirements
 
