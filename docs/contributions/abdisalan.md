@@ -469,3 +469,33 @@ Target 02 documented restoration: 874 ms, two synthetic customers and three tick
 - Global matrix implementation and administrator-side verification: PASS. Independent restricted-user access checks, effective job-specific permissions, pipeline regression, broader VM access and credential-scope/rotation checks remain outstanding. No claim of comprehensive least privilege or full Target 04 acceptance.
 
 Evidence: [Target 04 matrix implementation and verification](../evidence/target-04/jenkins-matrix-20261203/EVIDENCE_INDEX.md).
+
+## Target 04 - Monitoring VM Least-Privilege Remediation - 3 December 2026
+
+### Changes implemented
+
+- Audited individual monitoring VM accounts and effective privileges.
+- Identified root-equivalent access through Docker group membership.
+- Configured restricted container-listing permissions for Aissatou.
+- Removed Aissatou from the unrestricted Docker group.
+- Verified that direct Docker access was denied.
+- Verified that authorised container listing remained functional.
+- Confirmed all six monitoring containers remained running.
+- Confirmed no remaining processes under Aissatou's account.
+- Verified SSH key permissions and locked account password.
+
+### Evaluation
+
+Monitoring Docker privilege remediation: PASS.
+
+Platform-side access-control remediation has been completed and verified within the tested scope.
+
+Full Target 04 acceptance remains subject to outstanding team-level security verification, independent operational access confirmation and residual SSH security risks.
+
+### Supporting evidence
+
+- T04_39_Monitoring_VM_Account_Privilege_Audit.png
+- T04_40_Monitoring_VM_SSH_Security_Verification.png
+- T04_41_Monitoring_Restricted_Docker_Access.png
+- T04_42_Monitoring_Least_Privilege_Verification.png
+- T04_43_Monitoring_Remaining_Session_Verification.png
