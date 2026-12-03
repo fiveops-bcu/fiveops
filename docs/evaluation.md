@@ -234,3 +234,28 @@ Historical observations are retained for traceability.
 
 No unperformed test is recorded as passed.
 Production acceptance remains unverified.
+
+
+## Target 04 — Independent Jenkins account verification, 3 December 2026
+
+**Result: Partial.** The individual Jenkins account `yasin` could open the dashboard, the FiveOps `main` build history, and successful [build #50](https://win-d52ppdakv0f.tailc7815e.ts.net/job/FiveOps-Pipeline/job/main/50/) for revision `30fd86c`. This verified an existing authenticated session. A fresh password sign-in was outside the observed checks.
+
+| Check | Observed result |
+|---|---|
+| Dashboard and individual account | Dashboard opened and Jenkins identified the signed-in user as `yasin`. |
+| Pipeline history and build results | The `main` history listed builds #50 and #49. Build #50 opened and showed Success. |
+| Global security settings | `/manage/configureSecurity/` redirected to Jenkins sign-in. The settings page did not open. |
+| Credential administration | `/manage/credentials/` redirected to Jenkins sign-in. The credential administration page did not open. |
+| Pipeline configuration | `/job/FiveOps-Pipeline/configure` redirected to Jenkins sign-in. The job configuration page did not open. |
+
+The dashboard still recognised `yasin` after the route checks. The redirects establish the observed browser restriction for these routes. Jenkins displayed a sign-in page, so no explicit permission error or HTTP 403 is claimed. The implementer separately reported verifying administrator access, the server-side project-based matrix and service availability. The independent checks covered this account and these pages. Wider verification of shared administrator access, credential scope and VM access remains open.
+
+Screenshot evidence for the dashboard, pipeline history, build #50 and the three restricted routes is attached to [PR #74](https://github.com/fiveops-bcu/fiveops/pull/74#issue-6767324657).
+
+Follow-up Step 3 evidence: Yasin supplied a screenshot of `/manage/` displaying **Access Denied** for `yasin`. Jenkins identifies `Overall/Manage` or `Overall/Administer` as required. This confirms the application-level denial after the earlier sign-in redirect. The screenshot does not expose the HTTP status. See [T04_29_Yasin_Admin_Access_Denied.png](https://github.com/user-attachments/assets/c5fede40-a2e1-4178-b352-3eae84fbed9d).
+
+Follow-up Step 4 evidence: Yasin supplied a screenshot of `/configureSecurity/` displaying **Access Denied** for `yasin` because `Overall/Administer` is missing. The screenshot confirms the application-level denial. The HTTP status is not visible. See [T04_30_Yasin_Security_Access_Denied.png](https://github.com/user-attachments/assets/18a24b55-0ca0-4c2b-b965-72dded3d7350).
+
+Follow-up Step 5 evidence: Yasin supplied a screenshot of `/job/FiveOps-Pipeline/configure` displaying **Access Denied** for `yasin` because `Job/Configure` is missing. The HTTP status is not visible. See [T04_31_Yasin_Pipeline_Configuration_Denied.png](https://github.com/user-attachments/assets/a6862449-1cce-4361-a0aa-bfd87e6a4bd5).
+
+Follow-up Step 6 evidence (PASS): Jenkins showed **Access Denied** for `yasin` at `/credentials/` because `Credentials/View` is missing. This confirms denial on the shared credentials route. The personal store was outside the check and the screenshot does not show the HTTP status. See [T04_32_Yasin_Credentials_Access_Restricted.png](evidence/T04_32_Yasin_Credentials_Access_Restricted.png).
