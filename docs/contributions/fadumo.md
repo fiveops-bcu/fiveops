@@ -245,3 +245,68 @@ container is completely free from vulnerabilities.
 - [Verified negative test](../evidence/security/SEC-gitleaks-negative-verified.png)
 - [Safe test repository cleanup](../evidence/security/SEC-gitleaks-cleanup-verified.png)
 
+## Individual Security Contribution – 1 December 2026
+
+### Completed activities
+
+- Resolved the merge conflict in PR #69 while preserving both the existing security audit and the team leader's updates.
+- Successfully committed and pushed the conflict resolution (`531da9a`).
+- Reviewed the Trivy vulnerability report from Jenkins main build #38.
+- Identified 53 high-severity findings across 13 unique CVEs, with no critical vulnerabilities reported.
+- Updated the Target 06 evidence document with scan results, residual risks and remediation recommendations.
+- Confirmed TCP connectivity to the TEST VM through Tailscale on port 22.
+
+### Access-control improvements
+
+- Obtained approval from the team leader to implement Jenkins matrix-based security.
+- Prepared individual permissions based on team responsibilities and the principle of least privilege.
+- Identified the need to confirm administrator account ownership and configuration backup before applying changes.
+
+### Outstanding activities
+
+- Complete and verify Jenkins matrix-based security.
+- Confirm SSH host identity and authorised VM login details.
+- Verify VM user accounts and sudo permissions.
+- Collect final access-control screenshots and update the Target 04 audit.
+
+### Critical reflection
+
+The vulnerability review demonstrates that successful automated security checks do not eliminate all security risks. Unpatched vulnerabilities require continued monitoring, while access-control changes must be carefully coordinated to prevent disruption to team members and deployment activities.
+
+## Individual Security Contribution - 2 December 2026
+
+### Completed activities
+
+- Generated an individual ED25519 SSH key pair.
+- Coordinated with the infrastructure administrator to establish an individual TEST VM account.
+- Successfully authenticated using SSH.
+- Verified username, hostname, user ID and group memberships.
+- Performed a non-interactive sudo permissions check.
+- Updated the Target 04 access-control audit.
+- Preserved existing team documentation while adding Trivy vulnerability findings.
+- Successfully committed and pushed security documentation.
+- Confirmed that PR #69 was merged into main.
+- Created a new branch for outstanding security updates.
+
+### Critical reflection
+
+Individual SSH authentication improves accountability by associating access with a named user rather than shared credentials. The sudo test demonstrated that passwordless sudo was unavailable, although administrator-side evidence is required to confirm effective permissions.
+
+### Outstanding verification
+
+Jenkins matrix-based permissions, GitHub token scope and the administrator's consolidated evidence pack require further verification.
+
+### Administrator evidence integration – 2 December 2026
+
+- Organised and uploaded nine administrator-provided security screenshots.
+- Created an evidence index to improve traceability.
+- Uploaded individual TEST VM SSH verification evidence.
+- Linked supporting evidence to the Target 04 access-control audit.
+- Preserved existing team documentation and audit findings.
+
+Supporting evidence:
+
+- [Administrator evidence index](../evidence/security/admin-verification/EVIDENCE_INDEX.md)
+- [Individual SSH verification](../evidence/security/T04_Individual_SSH_Access_Verified.png)
+
+Jenkins matrix-based permissions and GitHub token scope remain outstanding. These controls require further verification before Target 04 can be recorded as fully passed.

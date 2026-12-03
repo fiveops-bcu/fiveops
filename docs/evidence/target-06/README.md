@@ -81,3 +81,39 @@ Jenkins was not isolated as the sole merge blocker.
 Full release-wide compliance requires further assessment.
 Production runtime validation remains outstanding.
 The wider Target 04 access-control audit is not complete.
+
+## Additional Security Validation – Trivy Review
+
+**Contributor:** Fadumo Ibrahim – Quality and Security Engineer
+
+**Review date:** 1 December 2026
+
+**Evidence:** Jenkins main build #38 (29 November 2026), `trivy.json`
+
+### Scan results
+
+- Critical vulnerabilities: 0
+
+- High-severity package-level findings: 53
+
+- Unique CVEs: 13
+
+- Affected findings: 46
+
+- Fix deferred: 7
+
+- Fixed versions listed: 0
+
+- Python dependency vulnerabilities reported: 0
+
+### Security evaluation
+
+Although build #38 completed successfully, the remaining vulnerabilities demonstrate that a successful pipeline does not guarantee a vulnerability-free container.
+
+The container runs under the non-root account `appuser`, reducing privilege-related security risks. However, regular vulnerability scanning, base-image updates and documented risk assessments remain necessary.
+
+### Limitations and recommendations
+
+Build #38 was the last successful main build available for review. These findings do not establish the vulnerability status of subsequent builds.
+
+Container vulnerability scanning has been verified for build #38, but residual vulnerabilities require continued monitoring and remediation when suitable patches become available.

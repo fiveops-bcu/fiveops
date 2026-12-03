@@ -1,0 +1,14 @@
+[
+  {
+    "test_id": "B404",
+    "test_name": "blacklist",
+    "issue_severity": "LOW",
+    "issue_confidence": "HIGH"
+  },
+  {
+    "test_id": "B602",
+    "test_name": "subprocess_popen_with_shell_equals_true",
+    "issue_severity": "HIGH",
+    "issue_confidence": "HIGH"
+  }
+]
