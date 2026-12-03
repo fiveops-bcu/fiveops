@@ -234,3 +234,18 @@ Historical observations are retained for traceability.
 
 No unperformed test is recorded as passed.
 Production acceptance remains unverified.
+
+
+## Target 04 — Independent Jenkins account verification, 3 December 2026
+
+**Result: Partial.** The individual Jenkins account `yasin` could open the dashboard, the FiveOps `main` build history, and successful [build #50](https://win-d52ppdakv0f.tailc7815e.ts.net/job/FiveOps-Pipeline/job/main/50/) for revision `30fd86c`. This verified an existing authenticated session. A fresh password sign-in was outside the observed checks.
+
+| Check | Observed result |
+|---|---|
+| Dashboard and individual account | Dashboard opened and Jenkins identified the signed-in user as `yasin`. |
+| Pipeline history and build results | The `main` history listed builds #50 and #49. Build #50 opened and showed Success. |
+| Global security settings | `/manage/configureSecurity/` redirected to Jenkins sign-in. The settings page did not open. |
+| Credential administration | `/manage/credentials/` redirected to Jenkins sign-in. The credential administration page did not open. |
+| Pipeline configuration | `/job/FiveOps-Pipeline/configure` redirected to Jenkins sign-in. The job configuration page did not open. |
+
+The dashboard still recognised `yasin` after the route checks. The redirects establish the observed browser restriction for these routes. Jenkins displayed a sign-in page, so no explicit permission error or HTTP 403 is claimed. The implementer separately reported verifying administrator access, the server-side project-based matrix and service availability. The independent checks covered this account and these pages. Wider verification of shared administrator access, credential scope and VM access remains open.
