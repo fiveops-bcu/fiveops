@@ -249,3 +249,5 @@ Production acceptance remains unverified.
 | Pipeline configuration | `/job/FiveOps-Pipeline/configure` redirected to Jenkins sign-in. The job configuration page did not open. |
 
 The dashboard still recognised `yasin` after the route checks. The redirects establish the observed browser restriction for these routes. Jenkins displayed a sign-in page, so no explicit permission error or HTTP 403 is claimed. The implementer separately reported verifying administrator access, the server-side project-based matrix and service availability. The independent checks covered this account and these pages. Wider verification of shared administrator access, credential scope and VM access remains open.
+
+Screenshot evidence for the dashboard, pipeline history, build #50 and the three restricted routes is attached to [PR #74](https://github.com/fiveops-bcu/fiveops/pull/74#issue-6767324657).
