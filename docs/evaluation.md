@@ -253,3 +253,5 @@ The dashboard still recognised `yasin` after the route checks. The redirects est
 Screenshot evidence for the dashboard, pipeline history, build #50 and the three restricted routes is attached to [PR #74](https://github.com/fiveops-bcu/fiveops/pull/74#issue-6767324657).
 
 Follow-up Step 3 evidence: Yasin supplied a screenshot of `/manage/` displaying **Access Denied** for `yasin`. Jenkins identifies `Overall/Manage` or `Overall/Administer` as required. This confirms the application-level denial after the earlier sign-in redirect. The screenshot does not expose the HTTP status. See [T04_29_Yasin_Admin_Access_Denied.png](https://github.com/user-attachments/assets/c5fede40-a2e1-4178-b352-3eae84fbed9d).
+
+Follow-up Step 4 evidence: Yasin supplied a screenshot of `/configureSecurity/` displaying **Access Denied** for `yasin` because `Overall/Administer` is missing. The screenshot confirms the application-level denial. The HTTP status is not visible. See [T04_30_Yasin_Security_Access_Denied.png](https://github.com/user-attachments/assets/18a24b55-0ca0-4c2b-b965-72dded3d7350).
