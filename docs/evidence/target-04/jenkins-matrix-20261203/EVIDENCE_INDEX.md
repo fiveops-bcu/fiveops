@@ -2,7 +2,7 @@
 
 Contributor: Abdisalan Mohamed (Platform Engineer). Evidence dates: 2–3 December 2026 (UTC).
 
-All PNGs are original user-supplied files, renamed only. The evidence pack contains 16 screenshots from 3 December and three related TEST account screenshots from 2 December. Preparation screenshots do not independently establish effective access.
+All PNGs are original user-supplied files, renamed only. The evidence pack contains 21 screenshots from 3 December and three related TEST account screenshots from 2 December. Preparation screenshots do not independently establish effective access.
 
 | Evidence | Observation | Original filename |
 |---|---|---|
@@ -31,3 +31,25 @@ All PNGs are original user-supplied files, renamed only. The evidence pack conta
 Global authorisation implementation and administrator-side verification: PASS. Independent restricted-user tests, job-level permission checks, pipeline regression, wider VM and credential audit: pending. Overall Target 04 remains partial.
 
 The additional Jenkins directory records `ymmiah` and `noreply` were not granted global permissions; their purpose and effective automation access must be confirmed. The screenshots contain account identifiers and local configuration metadata: review before sharing beyond the authorised project repository. No raw config backup, secret values, private keys or tokens are included.
+
+## Additional monitoring VM evidence — 3 December 2026
+
+| Evidence | Observation |
+|---|---|
+| [T04_39](T04_39_Monitoring_VM_Account_Privilege_Audit.png) | Identified root-equivalent Docker privileges for Aissatou. |
+| [T04_40](T04_40_Monitoring_VM_SSH_Security_Verification.png) | Verified locked password, SSH key permissions and authentication settings. |
+| [T04_41](T04_41_Monitoring_Restricted_Docker_Access.png) | Configured and validated restricted Docker container listing. |
+| [T04_42](T04_42_Monitoring_Least_Privilege_Verification.png) | Removed unrestricted Docker membership and verified restricted access. All six monitoring containers remained running. |
+| [T04_43](T04_43_Monitoring_Remaining_Session_Verification.png) | No remaining processes observed under Aissatou's account. |
+
+### Evaluation
+
+Monitoring VM Docker privilege remediation: PASS.
+
+Residual risks: password authentication remains enabled at server level, key-based root SSH login remains permitted, and the Vagrant administrative account retains elevated privileges.
+
+Independent confirmation of Aissatou's revised operational access remains outstanding.
+
+Screenshots T04_27 to T04_38 are currently unavailable. Their absence does not establish failure or successful verification of the associated controls.
+
+Platform-side monitoring access-control remediation has passed within the tested scope. Full Target 04 acceptance remains subject to outstanding team-level verification and residual security risks.
