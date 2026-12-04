@@ -332,3 +332,38 @@ unverified.
 
 Individual contribution attribution is preserved for
 both Aissatou and Abdisalan.
+
+## Target 08 - Live Idle Shutdown Retest, 4 December 2026
+
+**Result: Live shutdown and recovery demonstration PASS.
+Recurring nightly acceptance remains partially verified.**
+
+Abdisalan and Aissatou conducted a coordinated operational
+validation using the version-controlled Jenkins and Ansible
+idle-shutdown implementation.
+
+| Verification | Result |
+|---|---|
+| Jenkins Build 3 - Dry run | PASS |
+| Automated idle-condition evaluation | PASS |
+| Jenkins Build 4 - Live shutdown | PASS |
+| Actual TEST VM power-off | PASS |
+| VM startup and automatic container recovery | PASS |
+| Application and Prometheus recovery | PASS |
+| Persistent shutdown audit log | PASS |
+| Recurring nightly trigger configuration | PASS |
+
+The nightly Jenkins trigger is configured for 20:58
+Europe/London, with dry-run mode enabled by default.
+
+Three nightly dry-run executions and recurring live
+shutdown activation remain outstanding.
+
+All 24 screenshots and the evidence README passed
+SHA-256 integrity verification.
+
+Production remained isolated throughout the demonstration.
+
+Evidence: [Target 08 December retest](evidence/target-08/retest-20261204/README.md).
+
+Detailed results: [Operational evaluation](operations/evaluation-results.md).
