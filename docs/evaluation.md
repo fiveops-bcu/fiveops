@@ -259,3 +259,31 @@ Follow-up Step 4 evidence: Yasin supplied a screenshot of `/configureSecurity/` 
 Follow-up Step 5 evidence: Yasin supplied a screenshot of `/job/FiveOps-Pipeline/configure` displaying **Access Denied** for `yasin` because `Job/Configure` is missing. The HTTP status is not visible. See [T04_31_Yasin_Pipeline_Configuration_Denied.png](https://github.com/user-attachments/assets/a6862449-1cce-4361-a0aa-bfd87e6a4bd5).
 
 Follow-up Step 6 evidence (PASS): Jenkins showed **Access Denied** for `yasin` at `/credentials/` because `Credentials/View` is missing. This confirms denial on the shared credentials route. The personal store was outside the check and the screenshot does not show the HTTP status. See [T04_32_Yasin_Credentials_Access_Restricted.png](evidence/T04_32_Yasin_Credentials_Access_Restricted.png).
+
+
+## Target 07 — Final alert timing evaluation, 4 December 2026
+
+**Accountable owner:** Aissatou Diallo
+
+**Environment:** TEST and Monitoring VMs.
+
+**Application version:** `64a5128`
+
+Three controlled application-outage trials were conducted to validate automated failure detection, Discord notifications and service recovery.
+
+| Trial | Application stopped (UTC) | Discord FIRING (UTC) | Approximate delay | Result |
+|---|---|---|---|---|
+| 1 | 00:49:19.137 | 00:50 | 41 seconds | Provisional PASS |
+| 2 | 01:10:00.145 | 01:11 | 60 seconds | PASS |
+| 3 | 01:27:02.909 | 01:28 | 57 seconds | PASS |
+
+All three recorded alert delays support meeting the five-minute acceptance criterion. Delays are approximate because the recorded Discord timestamps have minute-level precision.
+
+Prometheus detected application failures, Alertmanager processed the alerts, and Discord received failure and recovery notifications. Following restoration, probe_success returned to 1 and active alerts cleared.
+
+Aissatou monitored the alert lifecycle, captured monitoring evidence and evaluated notification timings. Abdisalan performed the controlled application stops and restarts and supplied supporting infrastructure evidence.
+
+**Result:** PASS (TEST). All three controlled alert notification trials met the five-minute acceptance criterion. The original Trial 1 application-stop timestamp has now been verified using supporting PowerShell evidence supplied by Abdisalan.
+**Evidence:** Supporting screenshots and trial results are stored under `docs/evidence/`.
+
+**Limitations:** Discord notification timestamps have minute-level precision; therefore, recorded alert delays are approximate. Application restoration was performed manually. Production monitoring and automated recovery were not validated.
