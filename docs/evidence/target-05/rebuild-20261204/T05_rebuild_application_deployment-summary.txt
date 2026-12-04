@@ -1,0 +1,2 @@
+Source: T05_rebuild_application_deployment.log
+rebuild : ok=14   changed=5    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0

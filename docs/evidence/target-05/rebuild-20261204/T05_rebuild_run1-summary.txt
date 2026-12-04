@@ -1,0 +1,2 @@
+Source: T05_rebuild_run1.log
+rebuild : ok=10   changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
