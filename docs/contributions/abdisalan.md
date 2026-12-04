@@ -566,3 +566,38 @@ remain outstanding.
 Production remained isolated throughout testing.
 
 Evidence: [Target 08 December retest](../evidence/target-08/retest-20261204/README.md).
+
+## Final Production Integration - 4 December 2026
+
+As Platform Engineer, I completed:
+
+- Production VM provisioning using Vagrant and VMware.
+- Ansible baseline configuration and idempotency verification.
+- Production SSH hardening and dedicated deployment access.
+- Production inventory and encrypted Ansible Vault.
+- Read-only GHCR authentication verification.
+- Dedicated Jenkins production folder and access matrix.
+- Production infrastructure security and resource assessment.
+- Dedicated trusted production pipeline implementation.
+- Successful Jenkinsfile syntax validation.
+- Default deployment safety gate verification in Build 5.
+- Mandatory production safety lock verification in Build 6.
+- Production evidence consolidation and integrity verification.
+
+## Final engineering decision
+
+Production deployment remains locked because the shared
+Jenkins controller has root-equivalent Docker privileges
+and available host memory limits isolated infrastructure.
+
+This decision preserves TEST availability, monitoring
+and production credential security.
+
+Production infrastructure and pipeline preparation are
+partially complete. Live deployment, trusted execution,
+credential integration and production rollback remain
+unverified.
+
+Evidence: [Production final evidence](../evidence/production/production-final-20261204/README.md).
+
+Related PRs: #80, #82 and #83.
