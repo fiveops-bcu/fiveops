@@ -191,3 +191,28 @@ The evidence covers Jenkins configuration backup, administrator account verifica
 ### Remaining limitations
 
 Jenkins matrix-based permissions and GitHub token scope require further verification. Target 04 therefore remains partially verified rather than fully passed.
+
+## Jenkins access-control verification - 3 December 2026
+
+Project-based matrix authorisation was implemented by Abdi and verified at 11:12 UTC on 3 December 2026.
+
+Independent security verification completed by Fadumo:
+
+- PASS: Named Jenkins account successfully authenticated.
+- PASS: Administrative access denied due to missing Overall/Manage and Overall/Administer permissions.
+- PASS: Unauthenticated dashboard access redirected to the Jenkins login page.
+- PASS: Individual TEST VM SSH access previously verified.
+
+### Supporting evidence
+
+- [Restricted user access](security/T04_04_Restricted_User_Access.png)
+- [Anonymous access verification](security/T04_05_Anonymous_Access_Disabled.png)
+- [Team matrix implementation evidence](https://github.com/fiveops-bcu/fiveops/tree/main/docs/evidence/target-04/jenkins-matrix-20261203)
+
+### Critical evaluation
+
+The implemented configuration reduces excessive permissions and improves accountability for Evolving Ltd. Independent testing confirms that administrative access is restricted for the auditing account.
+
+However, named administrator accountability, shared administrator removal, effective job-specific permissions, credential scopes and pipeline regression testing require further verification.
+
+Target 04 remains partially achieved, with significant improvement in access-control enforcement.
