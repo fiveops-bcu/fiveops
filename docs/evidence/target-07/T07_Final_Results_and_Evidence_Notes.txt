@@ -1,0 +1,8 @@
+T07 controlled application failure trials — 4 December 2026 (UTC)
+Trial 1: Discord FIRING 00:50; RESOLVED 00:55; firing ID 1578211938024955985.
+Trial 2: FIRING 01:11 (1578217159748882524); RESOLVED 01:21 (1578219550577533081).
+Trial 3: FIRING 01:28 (1578221437955604561); RESOLVED 01:32 (1578222318935871569).
+Trial 1 archive contains recovery evidence and coordination request; original failure screenshots are not available in this session. Trial 2 separate final curl health check screenshot is not available. Trial 3 final health check confirms status ok and probe_success=1.
+Evidence demonstrates automated detection and notifications with manual container restart, not automated rollback. Original image bytes preserved. Folder-selection screenshot excluded as unrelated.
+
+Additional Trial 3 evidence from Abdi: Prometheus /api/v1/alerts returned status success and an empty alerts array. Exact check time is not displayed.
