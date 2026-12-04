@@ -5,7 +5,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /srv
 # Patch vulnerable Debian system packages
 RUN apt-get update && \
-    apt-get install -y --only-upgrade libzstd1 zlib1g && \
+    apt-get install -y --only-upgrade \
+        libzstd1 zlib1g libssl3t64 openssl openssl-provider-legacy && \
     rm -rf /var/lib/apt/lists/*
 
 # Install packages first, so Docker can reuse this layer
