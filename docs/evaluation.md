@@ -271,18 +271,20 @@ Follow-up Step 6 evidence (PASS): Jenkins showed **Access Denied** for `yasin` a
 
 Three controlled application-outage trials were conducted to validate automated failure detection, Discord notifications and service recovery.
 
-| Trial | Discord FIRING (UTC) | Discord RESOLVED (UTC) |
-|---|---|---|
-| 1 | 00:50 | 00:55 |
-| 2 | 01:11 | 01:21 |
-| 3 | 01:28 | 01:32 |
+| Trial | Application stopped (UTC) | Discord FIRING (UTC) | Approximate delay | Result |
+|---|---|---|---|---|
+| 1 | 00:49:19.137 | 00:50 | 41 seconds | Provisional PASS |
+| 2 | 01:10:00.145 | 01:11 | 60 seconds | PASS |
+| 3 | 01:27:02.909 | 01:28 | 57 seconds | PASS |
 
-Prometheus detected application failures, Alertmanager processed the alerts, and Discord received failure and recovery notifications. Following restoration, monitoring confirmed that the application was healthy, `probe_success` returned to 1, and active alerts cleared.
+All three recorded alert delays support meeting the five-minute acceptance criterion. Delays are approximate because the recorded Discord timestamps have minute-level precision.
 
-Aissatou monitored the alert lifecycle, captured monitoring evidence and recorded notification results. Abdisalan performed the controlled application stops and restarts and supplied supporting infrastructure evidence.
+Prometheus detected application failures, Alertmanager processed the alerts, and Discord received failure and recovery notifications. Following restoration, probe_success returned to 1 and active alerts cleared.
 
-**Result:** Automated failure and recovery notifications demonstrated across three trials. Final confirmation of the five-minute acceptance criterion requires comparison against the recorded application-stop timestamps.
+Aissatou monitored the alert lifecycle, captured monitoring evidence and evaluated notification timings. Abdisalan performed the controlled application stops and restarts and supplied supporting infrastructure evidence.
+
+**Result:** All three recorded trials support meeting Target 07 in the TEST environment. Full evidence verification remains pending recovery of the original Trial 1 application-stop screenshot.
 
 **Evidence:** Supporting screenshots and trial results are stored under `docs/evidence/`.
 
-**Limitations:** Testing was restricted to the TEST environment. Application restoration was performed manually. Production monitoring and automated recovery were not validated by these trials.
+**Limitations:** Trial 1 relies on the previously recorded stop timestamp. Application restoration was performed manually. Production monitoring and automated recovery were not validated.
