@@ -310,3 +310,29 @@ Supporting evidence:
 - [Individual SSH verification](../evidence/security/T04_Individual_SSH_Access_Verified.png)
 
 Jenkins matrix-based permissions and GitHub token scope remain outstanding. These controls require further verification before Target 04 can be recorded as fully passed.
+## Individual security contribution - 3 December 2026
+
+Following the implementation of project-based matrix authorisation by Abdi, I independently tested Jenkins access controls against Target 04.
+
+### Completed activities
+
+- Verified authentication using my individual Jenkins account.
+- Confirmed administrative access was denied because my account lacked Overall/Manage and Overall/Administer permissions.
+- Tested unauthenticated access using an InPrivate browser session and confirmed redirection to the Jenkins login page.
+- Collected and sanitised screenshots of both successful security tests.
+- Reviewed the administrator-provided matrix implementation evidence.
+- Updated the Target 04 security audit with verified findings and remaining limitations.
+
+### Evidence
+
+- [Restricted user access](../evidence/security/T04_04_Restricted_User_Access.png)
+- [Anonymous access verification](../evidence/security/T04_05_Anonymous_Access_Disabled.png)
+- [Updated Target 04 audit](../evidence/fadumo-target04-access-audit.md)
+
+### Critical reflection
+
+Independent verification demonstrated that the implemented access restrictions were effective for my auditing account. This reduces the risk of unauthorised administrative changes and supports accountability for Evolving Ltd.
+
+Target 04 remains partially achieved because named administrator accountability, job-specific permissions, credential scopes and pipeline regression testing require further verification.
+
+The implementation and independent testing demonstrate effective collaboration between the Platform Engineer and Quality and Security Engineer.

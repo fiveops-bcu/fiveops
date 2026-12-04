@@ -260,9 +260,36 @@ Follow-up Step 5 evidence: Yasin supplied a screenshot of `/job/FiveOps-Pipeline
 
 Follow-up Step 6 evidence (PASS): Jenkins showed **Access Denied** for `yasin` at `/credentials/` because `Credentials/View` is missing. This confirms denial on the shared credentials route. The personal store was outside the check and the screenshot does not show the HTTP status. See [T04_32_Yasin_Credentials_Access_Restricted.png](evidence/T04_32_Yasin_Credentials_Access_Restricted.png).
 
-## Target 07 - Controlled Retest, 4 December 2026
+## Target 07 — Final alert timing evaluation, 4 December 2026
 
-**Result: Two confirmed passes and one provisional pass.**
+**Accountable owner:** Aissatou Diallo
+
+**Environment:** TEST and Monitoring VMs.
+
+**Application version:** `64a5128`
+
+Three controlled application-outage trials were conducted to validate automated failure detection, Discord notifications and service recovery.
+
+| Trial | Application stopped (UTC) | Discord FIRING (UTC) | Approximate delay | Result |
+|---|---|---|---|---|
+| 1 | 00:49:19.137 | 00:50 | 41 seconds | Provisional PASS |
+| 2 | 01:10:00.145 | 01:11 | 60 seconds | PASS |
+| 3 | 01:27:02.909 | 01:28 | 57 seconds | PASS |
+
+All three recorded alert delays support meeting the five-minute acceptance criterion. Delays are approximate because the recorded Discord timestamps have minute-level precision.
+
+Prometheus detected application failures, Alertmanager processed the alerts, and Discord received failure and recovery notifications. Following restoration, probe_success returned to 1 and active alerts cleared.
+
+Aissatou monitored the alert lifecycle, captured monitoring evidence and evaluated notification timings. Abdisalan performed the controlled application stops and restarts and supplied supporting infrastructure evidence.
+
+**Accountable owner's recorded result:** PASS (TEST). All three controlled alert notification trials met the five-minute acceptance criterion. The original Trial 1 application-stop timestamp has now been verified using supporting PowerShell evidence supplied by Abdisalan.
+**Evidence:** Supporting screenshots and trial results are stored under `docs/evidence/`.
+
+**Limitations:** Discord notification timestamps have minute-level precision; therefore, recorded alert delays are approximate. Application restoration was performed manually. Production monitoring and automated recovery were not validated.
+
+### Target 07 - Supplementary platform retest evidence
+
+**Platform retest result: Two confirmed passes and one provisional pass.**
 
 Three coordinated TEST application failure trials were conducted
 by Abdisalan and Aissatou.
@@ -284,3 +311,24 @@ Production remained isolated from the controlled tests.
 Evidence: [December Target 07 retest](evidence/target-07/retest-20261204/README.md).
 
 Detailed results: [Operational evaluation](operations/evaluation-results.md).
+
+### Consolidated Target 07 assessment
+
+Both timing assessments are retained for traceability.
+The approximate Discord notification delays and the
+platform-recorded upper bounds are reported separately.
+
+Trial 1 application-stop evidence was subsequently
+verified, as recorded by the accountable owner.
+
+Trials 1 and 2 are confirmed passes. Trial 3 remains
+provisional in the consolidated assessment pending
+reconciliation of its final UTC firing timestamp.
+
+All recorded timings are below the 300-second threshold.
+Application restoration was manually initiated.
+Production monitoring and automated recovery remain
+unverified.
+
+Individual contribution attribution is preserved for
+both Aissatou and Abdisalan.
