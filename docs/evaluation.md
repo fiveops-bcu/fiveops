@@ -259,3 +259,28 @@ Follow-up Step 4 evidence: Yasin supplied a screenshot of `/configureSecurity/` 
 Follow-up Step 5 evidence: Yasin supplied a screenshot of `/job/FiveOps-Pipeline/configure` displaying **Access Denied** for `yasin` because `Job/Configure` is missing. The HTTP status is not visible. See [T04_31_Yasin_Pipeline_Configuration_Denied.png](https://github.com/user-attachments/assets/a6862449-1cce-4361-a0aa-bfd87e6a4bd5).
 
 Follow-up Step 6 evidence (PASS): Jenkins showed **Access Denied** for `yasin` at `/credentials/` because `Credentials/View` is missing. This confirms denial on the shared credentials route. The personal store was outside the check and the screenshot does not show the HTTP status. See [T04_32_Yasin_Credentials_Access_Restricted.png](evidence/T04_32_Yasin_Credentials_Access_Restricted.png).
+
+## Target 07 - Controlled Retest, 4 December 2026
+
+**Result: Two confirmed passes and one provisional pass.**
+
+Three coordinated TEST application failure trials were conducted
+by Abdisalan and Aissatou.
+
+| Trial | Alert delivery upper bound | Result |
+|---|---:|---|
+| 1 | 101.825 seconds | PASS |
+| 2 | 120.578 seconds | PASS |
+| 3 | 117.740 seconds | Provisional PASS |
+
+Acceptance threshold: 300 seconds per trial.
+
+Application recovery, Discord resolution notifications and final
+Prometheus alert clearance were verified.
+
+Trial 3 firing timestamp requires final UTC confirmation.
+Production remained isolated from the controlled tests.
+
+Evidence: [December Target 07 retest](evidence/target-07/retest-20261204/README.md).
+
+Detailed results: [Operational evaluation](operations/evaluation-results.md).
