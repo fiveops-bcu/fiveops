@@ -260,7 +260,6 @@ Follow-up Step 5 evidence: Yasin supplied a screenshot of `/job/FiveOps-Pipeline
 
 Follow-up Step 6 evidence (PASS): Jenkins showed **Access Denied** for `yasin` at `/credentials/` because `Credentials/View` is missing. This confirms denial on the shared credentials route. The personal store was outside the check and the screenshot does not show the HTTP status. See [T04_32_Yasin_Credentials_Access_Restricted.png](evidence/T04_32_Yasin_Credentials_Access_Restricted.png).
 
-
 ## Target 07 — Final alert timing evaluation, 4 December 2026
 
 **Accountable owner:** Aissatou Diallo
@@ -283,7 +282,88 @@ Prometheus detected application failures, Alertmanager processed the alerts, and
 
 Aissatou monitored the alert lifecycle, captured monitoring evidence and evaluated notification timings. Abdisalan performed the controlled application stops and restarts and supplied supporting infrastructure evidence.
 
-**Result:** PASS (TEST). All three controlled alert notification trials met the five-minute acceptance criterion. The original Trial 1 application-stop timestamp has now been verified using supporting PowerShell evidence supplied by Abdisalan.
+**Accountable owner's recorded result:** PASS (TEST). All three controlled alert notification trials met the five-minute acceptance criterion. The original Trial 1 application-stop timestamp has now been verified using supporting PowerShell evidence supplied by Abdisalan.
 **Evidence:** Supporting screenshots and trial results are stored under `docs/evidence/`.
 
 **Limitations:** Discord notification timestamps have minute-level precision; therefore, recorded alert delays are approximate. Application restoration was performed manually. Production monitoring and automated recovery were not validated.
+
+### Target 07 - Supplementary platform retest evidence
+
+**Platform retest result: Two confirmed passes and one provisional pass.**
+
+Three coordinated TEST application failure trials were conducted
+by Abdisalan and Aissatou.
+
+| Trial | Alert delivery upper bound | Result |
+|---|---:|---|
+| 1 | 101.825 seconds | PASS |
+| 2 | 120.578 seconds | PASS |
+| 3 | 117.740 seconds | Provisional PASS |
+
+Acceptance threshold: 300 seconds per trial.
+
+Application recovery, Discord resolution notifications and final
+Prometheus alert clearance were verified.
+
+Trial 3 firing timestamp requires final UTC confirmation.
+Production remained isolated from the controlled tests.
+
+Evidence: [December Target 07 retest](evidence/target-07/retest-20261204/README.md).
+
+Detailed results: [Operational evaluation](operations/evaluation-results.md).
+
+### Consolidated Target 07 assessment
+
+Both timing assessments are retained for traceability.
+The approximate Discord notification delays and the
+platform-recorded upper bounds are reported separately.
+
+Trial 1 application-stop evidence was subsequently
+verified, as recorded by the accountable owner.
+
+Trials 1 and 2 are confirmed passes. Trial 3 remains
+provisional in the consolidated assessment pending
+reconciliation of its final UTC firing timestamp.
+
+All recorded timings are below the 300-second threshold.
+Application restoration was manually initiated.
+Production monitoring and automated recovery remain
+unverified.
+
+Individual contribution attribution is preserved for
+both Aissatou and Abdisalan.
+
+## Target 08 - Live Idle Shutdown Retest, 4 December 2026
+
+**Result: Live shutdown and recovery demonstration PASS.
+Recurring nightly acceptance remains partially verified.**
+
+Abdisalan and Aissatou conducted a coordinated operational
+validation using the version-controlled Jenkins and Ansible
+idle-shutdown implementation.
+
+| Verification | Result |
+|---|---|
+| Jenkins Build 3 - Dry run | PASS |
+| Automated idle-condition evaluation | PASS |
+| Jenkins Build 4 - Live shutdown | PASS |
+| Actual TEST VM power-off | PASS |
+| VM startup and automatic container recovery | PASS |
+| Application and Prometheus recovery | PASS |
+| Persistent shutdown audit log | PASS |
+| Recurring nightly trigger configuration | PASS |
+
+The nightly Jenkins trigger is configured for 20:58
+Europe/London, with dry-run mode enabled by default.
+
+Three nightly dry-run executions and recurring live
+shutdown activation remain outstanding.
+
+All 24 screenshots and the evidence README passed
+SHA-256 integrity verification.
+
+Production remained isolated throughout the demonstration.
+
+Evidence: [Target 08 December retest](evidence/target-08/retest-20261204/README.md).
+
+Detailed results: [Operational evaluation](operations/evaluation-results.md).

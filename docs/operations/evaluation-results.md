@@ -251,3 +251,105 @@ The original terminal output and screenshots remain unavailable. Therefore, thes
 The team leader confirmed that missing original screenshots should not delay final submission where supporting execution records are available.
 
 Evidence: [PostgreSQL historical restoration record](../evidence/target-02/T02_PostgreSQL_Historical_Restoration_Record.md)
+
+## Target 07 Controlled Retest - 4 December 2026
+
+A coordinated retest was conducted by Abdisalan (Platform Engineer)
+and Aissatou (Operations Engineer) to strengthen the previous
+Target 07 evidence.
+
+The TEST application was running version 64a5128.
+
+| Trial | Failure initiated (UTC) | Discord firing (UTC) | Upper bound | Result |
+|---|---|---|---|---|
+| 1 | 00:49:18.175 | 00:50 | 101.825 seconds | PASS |
+| 2 | 01:09:59.422 | 01:11 | 120.578 seconds | PASS |
+| 3 | 01:27:02.260 | 01:28 | 117.740 seconds | Provisional PASS |
+
+All three firing notifications were observed within the
+300-second threshold, subject to final UTC confirmation for Trial 3.
+
+Abdisalan prepared the infrastructure, controlled the application
+failures, recorded UTC timestamps and restored the application.
+
+Aissatou independently monitored Prometheus, Alertmanager and
+Discord notification delivery and resolution.
+
+Final verification confirmed:
+- Application health returned to normal.
+- Prometheus probe_success returned 1.
+- No active Prometheus alerts remained.
+- Production was isolated from the experiment.
+- All 28 evidence screenshots passed SHA-256 verification.
+
+Limitations:
+- Discord minute-level timestamps provide conservative timing bounds.
+- Trial 3 firing timestamp requires final UTC confirmation.
+- Trials 1 and 2 exceeded the planned outage window before restoration.
+- Testing was limited to TEST.
+
+Evidence: [Target 07 controlled retest](../evidence/target-07/retest-20261204/README.md).
+
+The previous November evaluation is retained for historical traceability.
+
+## Target 08 - Live Idle Shutdown Retest, 4 December 2026
+
+Abdisalan and Aissatou conducted a coordinated live
+idle-shutdown and recovery demonstration.
+
+### Improvements over the November demonstration
+
+- Replaced the preparation-only Jenkins job configuration
+  with the version-controlled idle-shutdown pipeline.
+- Verified automated idle-condition evaluation.
+- Resolved the initial DRY_RUN parameter execution error.
+- Successfully executed dry-run and live shutdown builds.
+- Verified actual TEST VM power-off.
+- Verified automatic container recovery after VM startup.
+- Confirmed persistent shutdown audit records.
+- Confirmed recurring nightly Jenkins trigger configuration.
+
+### Execution results
+
+| Verification | Result |
+|---|---|
+| Jenkins Build 3 - Dry run | PASS |
+| Dry-run load average | 0.08 |
+| Jenkins Build 4 - Live shutdown | PASS |
+| Live shutdown decision UTC | 03:41:26 |
+| Live-run load average | 0.22 |
+| Logged-in users | 0 |
+| Actual TEST VM power-off | PASS |
+| Manual VM startup | PASS |
+| Automatic container recovery | PASS |
+| Application health | PASS |
+| Prometheus recovery | PASS |
+| Persistent audit log | PASS |
+| Nightly trigger configuration | 20:58 Europe/London |
+
+Abdisalan configured Jenkins, executed the shutdown,
+verified VM power state and restored TEST availability.
+
+Aissatou independently verified monitoring behaviour,
+service availability and recovery.
+
+The recovered application version was b9327a4.
+Build 56 source checkout and image publication were verified
+before shutdown. Final pre-shutdown deployment confirmation
+remains outstanding.
+
+### Remaining limitations
+
+- Three actual nightly dry-run executions remain outstanding.
+- Recurring live shutdown activation remains outstanding.
+- VM startup was manually initiated through Vagrant.
+- Team approval was reported; supporting approval records
+  should be retained.
+
+Result: Live shutdown and recovery demonstration PASS.
+Full recurring nightly acceptance remains partially verified.
+
+Evidence: [Target 08 December retest](../evidence/target-08/retest-20261204/README.md).
+
+All 24 screenshots and the README passed SHA-256 verification.
+Previous November evidence is preserved.
