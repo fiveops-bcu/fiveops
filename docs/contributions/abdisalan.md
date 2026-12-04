@@ -499,3 +499,37 @@ Full Target 04 acceptance remains subject to outstanding team-level security ver
 - T04_41_Monitoring_Restricted_Docker_Access.png
 - T04_42_Monitoring_Least_Privilege_Verification.png
 - T04_43_Monitoring_Remaining_Session_Verification.png
+
+## Target 07 - Controlled Alert Retest, 4 December 2026
+
+Role: Platform Engineer
+
+In collaboration with Aissatou, I repeated the controlled
+application failure trials to strengthen the Target 07 evidence.
+
+My individual contributions:
+- Safely suspended PROD to release host resources.
+- Restored TEST and Monitoring VM availability.
+- Verified all nine application and monitoring containers.
+- Confirmed application health and deployed version 64a5128.
+- Verified Prometheus scrape targets and application probes.
+- Executed three controlled TEST application failures.
+- Recorded precise UTC failure and restart timestamps.
+- Restored the application following each trial.
+- Verified final application health and alert clearance.
+- Prepared 28 screenshots and verified their SHA-256 checksums.
+
+Aissatou independently verified monitoring behaviour,
+Discord firing notifications and alert resolution.
+
+Results:
+- Trial 1: 101.825 seconds upper bound - PASS.
+- Trial 2: 120.578 seconds upper bound - PASS.
+- Trial 3: 117.740 seconds upper bound - Provisional PASS.
+
+All observed notification times were below 300 seconds.
+Trial 3 remains subject to final firing timestamp UTC confirmation.
+
+Production remained isolated throughout testing.
+
+Evidence: [Target 07 December retest](../evidence/target-07/retest-20261204/README.md).
