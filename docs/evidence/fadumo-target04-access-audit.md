@@ -216,3 +216,67 @@ The implemented configuration reduces excessive permissions and improves account
 However, named administrator accountability, shared administrator removal, effective job-specific permissions, credential scopes and pipeline regression testing require further verification.
 
 Target 04 remains partially achieved, with significant improvement in access-control enforcement.
+
+## Final Target 04 evidence consolidation - 4 December 2026
+
+Reviewed the administrator-provided screenshots T04_23-T04_26 and supporting documentation, alongside independent security verification completed on 3 December 2026.
+
+### Matrix authorisation findings
+
+- Project-based matrix authorisation has been successfully implemented by the Platform Engineer.
+- The designated admin account holds Overall/Administer permission.
+- Ordinary team members have restricted global Overall/Read, Job/Read and View/Read permissions.
+- Anonymous and Authenticated Users groups have no explicit global permission grants.
+- Administrator-side verification confirms that the configuration was applied and persisted.
+
+### Acceptance criteria evaluation
+
+| Security control | Result |
+|---|---|
+| GitHub 2FA for all five team members | PASS |
+| Project-based matrix authorisation | PASS |
+| Administrator permission restricted to designated admin account at global level | PASS |
+| Restricted global permissions for ordinary team members | PASS |
+| Independent named-user authentication | PASS |
+| Administrative access denied for auditing account | PASS |
+| Anonymous dashboard access restricted | PASS |
+| Individual TEST VM SSH authentication | PASS |
+| Monitoring VM privilege remediation | PASS - team evidence |
+| Exclusive ownership of administrator account | Outstanding |
+| Complete removal of shared administrator access | Outstanding |
+| Effective job-specific permissions | Outstanding |
+| Credential scopes and rotation | Outstanding |
+| Post-configuration pipeline regression testing | Outstanding |
+| Comprehensive VM access verification | Outstanding |
+
+### Supporting evidence
+
+- [T04_23 - Administrator authorisation](target-04/jenkins-matrix-20261203/T04_23_Admin_Jenkins_Authorisation.png)
+- [T04_24 - Complete authorisation matrix](target-04/jenkins-matrix-20261203/T04_24_Complete_Jenkins_Authorisation_Matrix.png)
+- [T04_25 - Matrix applied](target-04/jenkins-matrix-20261203/T04_25_Jenkins_Matrix_Applied.png)
+- [T04_26 - Active authorisation verification](target-04/jenkins-matrix-20261203/T04_26_Jenkins_Active_Authorisation_Verification.png)
+- [Supporting evidence index](target-04/jenkins-matrix-20261203/EVIDENCE_INDEX.md)
+- [Independent restricted-user verification](security/T04_04_Restricted_User_Access.png)
+- [Independent anonymous-user verification](security/T04_05_Anonymous_Access_Disabled.png)
+
+### Merged team contributions
+
+- [PR #74 - Independent Jenkins verification](https://github.com/fiveops-bcu/fiveops/pull/74)
+- [PR #76 - Jenkins matrix implementation](https://github.com/fiveops-bcu/fiveops/pull/76)
+- [PR #77 - Monitoring VM security remediation](https://github.com/fiveops-bcu/fiveops/pull/77)
+
+### Final critical evaluation
+
+The combined implementation and independent verification evidence demonstrates measurable improvement in access-control enforcement for Evolving Ltd. Restricting administrative privileges reduces the risk of unauthorised configuration changes and supports individual accountability.
+
+The separation of implementation and independent security verification also strengthens assurance and demonstrates effective collaboration between the Platform Engineer and Quality and Security Engineer.
+
+Target 04 remains PARTIALLY ACHIEVED. Successful global matrix implementation does not independently establish complete least privilege or prove that all shared administrator access has been eliminated. Outstanding controls require further verification before full acceptance can be justified.
+
+### Final screenshot review - 4 December 2026
+
+Screenshots T04_23 to T04_26 were reviewed. The evidence confirms that project-based matrix authorisation is configured and active. Only the admin account holds Overall/Administer permissions. The four ordinary team members hold global Overall/Read, Job/Read and View/Read permissions. Anonymous and Authenticated Users have no global permissions. Public registration is disabled.
+
+Independent restricted-user and anonymous-access tests support these findings.
+
+Exclusive administrator account ownership, effective job-level permissions, credential scopes and pipeline regression testing remain outstanding. Target 04 therefore remains partially achieved.
