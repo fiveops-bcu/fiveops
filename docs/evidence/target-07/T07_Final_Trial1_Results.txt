@@ -1,0 +1,11 @@
+FiveOps | Trial 1 | 4 December 2026
+Discord FIRING: 00:50 UK time (user reported, minute precision)
+Message ID: 1578211938024955985
+Discord RESOLVED: 00:55 UK time (user reported, minute precision)
+Message ID: 1578213196664148021
+Manual container restart (Abdi): 00:55:14.907 UTC
+Successful health check (Abdi): 00:57:21.266 UTC
+All three Prometheus targets UP; both alert rules inactive; Alertmanager no alert groups.
+Independent PromQL verification: probe_success = 1, approximately 01:03 UK time.
+Recovery method: manual container restart, not automated rollback.
+Archive contains nine screenshots from this conversation, preserved in original WebP format. Earlier baseline and firing screenshots from the previous conversation are not included. Discord timestamps are user-reported and not independently verified here.
