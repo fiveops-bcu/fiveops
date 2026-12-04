@@ -499,3 +499,36 @@ Full Target 04 acceptance remains subject to outstanding team-level security ver
 - T04_41_Monitoring_Restricted_Docker_Access.png
 - T04_42_Monitoring_Least_Privilege_Verification.png
 - T04_43_Monitoring_Remaining_Session_Verification.png
+
+## Target 08 - Automated Idle Shutdown Retest, 4 December 2026
+
+Role: Platform Engineer
+
+In collaboration with Aissatou, I completed the live
+automated idle-shutdown and recovery demonstration.
+
+My individual contributions:
+- Audited existing Windows scheduled tasks and triggers.
+- Reconfigured Jenkins to use the version-controlled pipeline.
+- Troubleshot the initial DRY_RUN parameter error.
+- Successfully executed Jenkins dry-run Build 3.
+- Verified automated idle-condition evaluation.
+- Successfully executed live shutdown Build 4.
+- Confirmed actual TEST VM power-off.
+- Restored TEST using Vagrant.
+- Verified automatic application, database and Alloy recovery.
+- Verified application health and Prometheus recovery.
+- Confirmed persistent shutdown audit records.
+- Verified the nightly Jenkins trigger at 20:58 UK time.
+- Consolidated 24 screenshots and verified evidence integrity.
+
+Aissatou independently verified operational monitoring,
+service interruption and recovery.
+
+The live shutdown and recovery demonstration passed.
+Recurring nightly execution and live schedule activation
+remain outstanding.
+
+Production remained isolated throughout testing.
+
+Evidence: [Target 08 December retest](../evidence/target-08/retest-20261204/README.md).
