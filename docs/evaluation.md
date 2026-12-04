@@ -283,8 +283,7 @@ Prometheus detected application failures, Alertmanager processed the alerts, and
 
 Aissatou monitored the alert lifecycle, captured monitoring evidence and evaluated notification timings. Abdisalan performed the controlled application stops and restarts and supplied supporting infrastructure evidence.
 
-**Result:** All three recorded trials support meeting Target 07 in the TEST environment. Full evidence verification remains pending recovery of the original Trial 1 application-stop screenshot.
-
+**Result:** PASS (TEST). All three controlled alert notification trials met the five-minute acceptance criterion. The original Trial 1 application-stop timestamp has now been verified using supporting PowerShell evidence supplied by Abdisalan.
 **Evidence:** Supporting screenshots and trial results are stored under `docs/evidence/`.
 
-**Limitations:** Trial 1 relies on the previously recorded stop timestamp. Application restoration was performed manually. Production monitoring and automated recovery were not validated.
+**Limitations:** Discord notification timestamps have minute-level precision; therefore, recorded alert delays are approximate. Application restoration was performed manually. Production monitoring and automated recovery were not validated.
