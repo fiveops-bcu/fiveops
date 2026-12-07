@@ -54,7 +54,7 @@ def test_wrong_method_returns_json_405(client):
 
 
 def test_dashboard_page(client):
-    res = client.get("/")
+    res = client.get("/staff/dashboard")
     assert res.status_code == 200
     assert res.content_type.startswith("text/html")
     assert b"FiveOps" in res.data or b"FIVEOPS" in res.data
@@ -64,13 +64,13 @@ def test_dashboard_page(client):
 
 
 def test_dashboard_shows_admin_panel_to_admin(admin):
-    res = admin.get("/")
+    res = admin.get("/staff/dashboard")
     assert res.status_code == 200
     assert b"Administration" in res.data
 
 
 def test_dashboard_redirects_anonymous_to_login(anon):
-    res = anon.get("/")
+    res = anon.get("/staff/dashboard")
     assert res.status_code == 302
     assert res.headers["Location"].endswith("/login")
     page = anon.get("/login")
@@ -111,3 +111,18 @@ def test_http_exception_returns_json():
         db.session.remove()
         db.drop_all()
         db.engine.dispose()
+
+
+
+def test_welcome_is_public_and_staff_shortcut_is_role_aware(anon, client):
+    for browser in (anon, client):
+        landing = browser.get("/")
+        assert landing.status_code == 200
+        assert b"Customer portal" in landing.data and b"Staff desk" in landing.data
+        assert b"Administration" not in landing.data and b"agent1" not in landing.data
+        assert b'href="/staff"' in landing.data and b'href="/customer/"' in landing.data
+    for route in ("/staff", "/staff/"):
+        assert anon.get(route).headers["Location"] == "/staff/login"
+        assert client.get(route).headers["Location"] == "/staff/dashboard"
+    assert anon.get("/staff/login").status_code == 200
+    assert client.get("/staff/login").headers["Location"] == "/staff/dashboard"

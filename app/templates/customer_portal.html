@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>{% if page == "request" %}Request a customer account{% elif page == "request_received" %}Access request received{% elif customer %}Customer portal{% else %}Customer sign-in{% endif %} | Evolving Ltd</title>
+<style>
+*{box-sizing:border-box}body{font:1rem/1.5 system-ui,sans-serif;background:#f0f5f7;color:#102938;margin:0}header{background:#0f2a43;color:white;padding:1rem 1.5rem;font-weight:700}
+main{background:white;border:1px solid #d4e1e7;border-radius:12px;padding:1.25rem;margin:1.5rem auto;width:min(42rem,calc(100% - 1.5rem))}
+label{display:block;font-weight:600;margin-top:.7rem}input{width:100%;padding:.55rem;border:1px solid #7a90a2;border-radius:6px;font:inherit}button{margin-top:.8rem;padding:.55rem .9rem;border:none;border-radius:6px;background:#0b625d;color:white;font:inherit;cursor:pointer}
+a{color:#075e63}li{margin-bottom:.5rem;overflow-wrap:anywhere}.error{color:#a02323}h1{margin-top:0}
+.demo-banner{background:#eaf6fb;border:1px solid #aed1dd;border-radius:8px;padding:.75rem 1rem;margin:1rem 0}
+.ticket-list{list-style:none;padding:0;margin:1rem 0}.ticket-list li{padding:.75rem 1rem;border:1px solid #d4e1e7;border-radius:8px}
+.ticket-meta{font-size:.875rem;color:#3f5667}.ticket-title{display:block;margin:.25rem 0 .4rem}
+.badge{display:inline-block;border-radius:2em;padding:.1rem .55rem;font-size:.8rem;font-weight:700;background:#edf0f2;color:#304957}
+.badge.sample{margin-left:.25rem;background:#dceff6;color:#15475a}.badge.open{background:#fff0cb;color:#634500}.badge.in_progress{background:#e4f0ff;color:#1c4884}.badge.closed{background:#dcf3e8;color:#16573e}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #08768a;outline-offset:3px}
+
+.action{display:inline-block;padding:.55rem .9rem;border-radius:6px;background:#0b625d;color:white;text-decoration:none;font-weight:600}
+.toolbar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:1rem 0}.toolbar label{display:inline;margin:0}
+select,textarea{padding:.55rem;border:1px solid #7a90a2;border-radius:6px;background:white;color:inherit;font:inherit}
+textarea{width:100%;resize:vertical}.report-body{white-space:pre-wrap;overflow-wrap:anywhere}.help{color:#3f5667;font-size:.9rem}
+
+body{background:#eff5f5}header{background:#102e36;padding:1.1rem max(1rem,calc((100% - 54rem) / 2))}
+main{width:min(54rem,calc(100% - 1.5rem));padding:clamp(1rem,4vw,2rem);box-shadow:0 5px 24px #122e3610}
+.heading-row,.ticket-top,.ticket-footer,.paging{display:flex;justify-content:space-between;gap:.6rem 1rem;align-items:center;flex-wrap:wrap}
+.heading-row h1{margin:0;line-height:1.2}.account{margin:.65rem 0 1.2rem;color:#3f5667}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:1rem 0}
+.summary-grid a{min-width:0;padding:.6rem .75rem;border:1px solid #cedee2;border-radius:8px;background:#f6fafb;text-decoration:none}
+.summary-grid a[aria-current]{background:#e6f5f0;border-color:#0b625d}
+.summary-grid strong{display:block;color:#102938;font-size:1.2rem}
+.ticket-search{display:grid;grid-template-columns:minmax(0,1fr) minmax(8rem,auto) auto;gap:.5rem .7rem;align-items:end}
+.ticket-search label{margin:0 0 .22rem}.ticket-search select,.ticket-search button{min-height:44px;width:100%;margin:0}
+.ticket-search input{min-height:44px}.ticket-title{font-size:1.08rem;margin:.4rem 0}.ticket-list li.has-reply{border-left:4px solid #0b625d}
+.reply-label{color:#0b625d;font-weight:700}.ticket-footer{font-size:.875rem;color:#3f5667}.paging{margin:1rem 0}
+.action:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #08768a;outline-offset:3px}
+@media(max-width:520px){.ticket-search{grid-template-columns:1fr}.heading-row .action{text-align:center;width:100%}.summary-grid a{padding:.5rem;font-size:.82rem}}
+
+.auth-card{max-width:32rem;margin:auto}.auth-kicker{letter-spacing:.07em;font-size:.79rem;font-weight:750;text-transform:uppercase;color:#0b625d}
+.auth-card h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.2;margin-bottom:.5rem}
+.auth-card input:not([type=hidden]){min-height:46px}.auth-card .submit{width:100%;min-height:44px;margin:1rem 0 .35rem}
+.auth-secondary{border-top:1px solid #d4e1e7;margin-top:1.25rem;padding-top:1rem}
+.auth-secondary p{margin:.2rem 0 .75rem}.auth-secondary a{font-weight:650}
+
+.demo-example{margin:.8rem 0;padding:.65rem .85rem;border:1px solid #cedee2;border-radius:8px;background:#f5fafa;font-size:.92rem}
+.demo-example summary{cursor:pointer;font-weight:650;color:#075e63}.demo-example p{margin:.5rem 0}.demo-example .demo-feedback:empty{display:none}
+.demo-fill[hidden]{display:none!important}
+.portal-credit{max-width:54rem;margin:1rem auto 1.75rem;padding:0 .75rem;color:#415c66;font-size:.875rem;text-align:center}
+</style></head>
+<body><header><a style="color:inherit" href="{{ url_for('welcome') }}">Evolving Ltd</a> | Customer portal</header><main>
+{% macro status_badge(status) -%}
+<span class="badge {{ status if status in ('open', 'in_progress', 'closed') else '' }}">{{ {'open':'Open','in_progress':'In progress','closed':'Closed'}.get(status, 'Status unavailable') }}</span>
+{%- endmacro %}
+{% if customer and page in ('new', 'detail', 'missing') %}
+  <p><a href="{{ url_for('customer_portal.tickets') }}">Back to your tickets</a></p>
+  {% if page == 'new' %}
+    <h1>Report an issue</h1>
+    <p>Tell the support team what happened. Please do not include passwords or payment details.</p>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="{{ url_for('customer_portal.new_ticket') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label for="report-subject">Subject</label>
+      <input id="report-subject" name="subject" maxlength="200" required value="{{ subject|default('') }}">
+      <label for="report-description">What happened?</label>
+      <textarea id="report-description" name="description" maxlength="5000" required rows="6" aria-describedby="report-help">{{ description|default('') }}</textarea>
+      <p class="help" id="report-help">Include what you were trying to do and any error message you saw.</p>
+
+      <details class="demo-example">
+        <summary>Example text for a quick demo</summary>
+        <p><strong>Subject:</strong> <span data-example-target="report-subject">Demo: Unable to download a project report</span></p><p><strong>Description:</strong> <span data-example-target="report-description">I opened Reports and selected Download. The page showed a temporary error and no file was saved. I tried once more with the same result. This is a fictional demo ticket.</span></p>
+        <button type="button" class="demo-fill" hidden>Use example ticket</button>
+        <p class="demo-feedback" role="status"></p>
+      </details>
+      <button type="submit">Submit ticket</button>
+    </form>
+  {% elif page == 'detail' %}
+    {% for message in get_flashed_messages() %}<p class="demo-banner" role="status">{{ message }}</p>{% endfor %}
+    <p class="ticket-meta"><strong>Ticket reference: #{{ ticket.id }}</strong></p>
+    <h1>{{ ticket.subject }}</h1>
+    <p>Status: {{ status_badge(ticket.status) }}</p>
+    {% if ticket.created_at %}<p class="help">Opened {{ ticket.created_at.strftime('%d %b %Y') }}</p>{% endif %}
+    {% if ticket.body %}<h2>Your original report</h2><p class="report-body">{{ ticket.body }}</p>{% endif %}
+    <section id="messages" aria-labelledby="messages-title">
+      <h2 id="messages-title">Messages with support</h2>
+      <p class="help">Showing up to 100 recent messages. Please do not share passwords.</p>
+      <ul class="ticket-list" aria-label="Conversation">
+        {% for message in messages %}
+        <li>
+          <span class="ticket-meta"><strong>{{ 'You' if message.sender == 'customer' else 'Support team' }}</strong>
+            &middot; <time datetime="{{ message.created_at.strftime('%Y-%m-%dT%H:%M:%SZ') }}">{{ message.created_at.strftime('%d %b %Y, %H:%M UTC') }}</time>
+          </span>
+          <div class="report-body">{{ message.body }}</div>
+        </li>
+        {% else %}
+        <li>No messages yet. Add an update or ask a question below.</li>
+        {% endfor %}
+      </ul>
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+      <form method="post" action="{{ url_for('customer_portal.view_ticket', ticket_id=ticket.id, _anchor='messages') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label for="ticket-message">Write to support</label>
+        <textarea id="ticket-message" name="message" rows="4" maxlength="5000" required>{{ draft|default('') }}</textarea>
+
+      <details class="demo-example">
+        <summary>Example message to support</summary>
+        <p><strong>Message:</strong> <span data-example-target="ticket-message">Thanks for looking into this. I tried again this morning and still see the same error when I select Download.</span></p>
+        <button type="button" class="demo-fill" hidden>Use example message</button>
+        <p class="demo-feedback" role="status"></p>
+      </details>
+        <button type="submit">Send message</button>
+      </form>
+    </section>
+  {% else %}
+    <h1>Ticket not found</h1>
+    <p>This ticket is not available in your account.</p>
+  {% endif %}
+{% elif customer %}
+  <div class="heading-row">
+    <h1>Your support tickets</h1>
+    <a class="action" href="{{ url_for('customer_portal.new_ticket') }}">Report an issue</a>
+  </div>
+  <p class="account">Signed in as <strong>{{ customer.name }}</strong></p>
+  {% if customer.name.endswith(' (Demo)') %}
+  <aside class="demo-banner"><strong>Demo account.</strong> Tickets marked "Sample ticket" are examples.</aside>
+  {% endif %}
+  <nav class="summary-grid" aria-label="Your tickets by status">
+    {% for value, label in (('open', 'Open'), ('in_progress', 'In progress'), ('closed', 'Closed')) %}
+    <a href="{{ url_for('customer_portal.tickets', status=value) }}"{% if status_filter == value and not search %} aria-current="page"{% endif %}><strong>{{ counts.get(value, 0) }}</strong>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  <form class="ticket-search" role="search" method="get" action="{{ url_for('customer_portal.tickets') }}">
+    <div>
+      <label for="ticket-search">Find a ticket</label>
+      <input id="ticket-search" name="q" type="search" maxlength="100" placeholder="Subject or reference, e.g. #12" value="{{ search }}">
+    </div>
+    <div>
+      <label for="status-filter">Status</label>
+      <select id="status-filter" name="status">
+        {% for value, label in (('', 'All tickets'), ('open', 'Open'), ('in_progress', 'In progress'), ('closed', 'Closed')) %}
+        <option value="{{ value }}"{% if status_filter == value %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit">Search</button>
+  </form>
+  {% if search or status_filter %}<p class="help"><a href="{{ url_for('customer_portal.tickets') }}">Clear filters</a></p>{% endif %}
+  <ul class="ticket-list" aria-label="Tickets, latest activity first">
+  {% for ticket in tickets %}
+    {% set sample = customer.name.endswith(' (Demo)') and ticket.subject.endswith(' (Demo)') %}
+    <li{% if ticket.last_sender == 'support' %} class="has-reply"{% endif %}>
+      <div class="ticket-top">
+        <span class="ticket-meta">Ticket #{{ ticket.id }}{% if sample %} <span class="badge sample">Sample ticket</span>{% endif %}</span>
+        {{ status_badge(ticket.status) }}
+      </div>
+      <a class="ticket-title" href="{{ url_for('customer_portal.view_ticket', ticket_id=ticket.id) }}"><strong>{{ ticket.subject[:-7] if sample else ticket.subject }}</strong></a>
+      <div class="ticket-footer">
+        {% if ticket.last_sender == 'support' %}<span class="reply-label">Support replied</span>
+        {% elif ticket.last_sender == 'customer' %}<span>Last message from you</span>
+        {% else %}<span>No messages yet</span>{% endif %}
+        {% if ticket.activity_at %}<span>Latest activity: <time datetime="{{ ticket.activity_at.strftime('%Y-%m-%dT%H:%M:%SZ') }}">{{ ticket.activity_at.strftime('%d %b %Y, %H:%M UTC') }}</time></span>{% endif %}
+      </div>
+    </li>
+  {% else %}
+    <li>{{ "No tickets match your search." if search or status_filter else "You have no support tickets yet." }}</li>
+  {% endfor %}
+  </ul>
+  {% if page_no > 1 or has_more %}
+  <nav class="paging" aria-label="Ticket pages">
+    {% if page_no > 1 %}<a href="{{ url_for('customer_portal.tickets', q=search, status=status_filter, p=page_no-1) }}">Previous page</a>{% endif %}
+    <span>Page {{ page_no }}</span>
+    {% if has_more %}<a href="{{ url_for('customer_portal.tickets', q=search, status=status_filter, p=page_no+1) }}">Next page</a>{% endif %}
+  </nav>
+  {% endif %}
+  <form method="post" action="{{ url_for('customer_portal.logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">Sign out</button></form>
+{% else %}
+  <section class="auth-card" aria-labelledby="access-heading">
+    <p class="auth-kicker">Evolving Ltd customer support</p>
+    {% if page == 'request' %}
+      <h1 id="access-heading">Request a customer account</h1>
+      <p class="help">Use the email address you have given to support. An administrator reviews requests before enabling access.</p>
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+      <form method="post" action="{{ url_for('customer_portal.request_access') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label for="request-name">Full name</label>
+        <input id="request-name" name="name" required maxlength="120" autocomplete="name" value="{{ name|default('') }}">
+        <label for="request-email">Email address</label>
+        <input id="request-email" type="email" name="email" required maxlength="254" autocomplete="email" value="{{ email|default('') }}">
+
+      <details class="demo-example">
+        <summary>Example account request</summary>
+        <p><strong>Name:</strong> <span data-example-target="request-name">Casey Patel (Demo)</span></p><p><strong>Email:</strong> <span data-example-target="request-email">casey.demo@example.test</span></p>
+        <button type="button" class="demo-fill" hidden>Use example details</button>
+        <p class="demo-feedback" role="status"></p>
+      </details>
+        <button class="submit" type="submit">Submit access request</button>
+      </form>
+      <div class="auth-secondary"><a href="{{ url_for('customer_portal.login') }}">Back to customer sign-in</a></div>
+    {% elif page == 'request_received' %}
+      <h1 id="access-heading">Check with support for access</h1>
+      <p class="demo-banner">Your request has been received for review. No account has been activated automatically.</p>
+      <p class="help">If you already have an account, sign in with your existing details. Contact your support team if you need help.</p>
+      <a class="action" href="{{ url_for('customer_portal.login') }}">Back to sign-in</a>
+    {% else %}
+      <h1 id="access-heading">Customer sign-in</h1>
+      <p class="help">Open support tickets, check their status and reply to the support team.</p>
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+      <form method="post" action="{{ url_for('customer_portal.login') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label for="customer-username">Username</label>
+        <input id="customer-username" name="username" maxlength="64" required autocomplete="username" autocapitalize="none" spellcheck="false">
+        <label for="customer-password">Password</label>
+        <input id="customer-password" name="password" type="password" maxlength="128" required autocomplete="current-password">
+        <button class="submit" type="submit">Sign in</button>
+      </form>
+      <div class="auth-secondary">
+        <p>New to the portal? <a href="{{ url_for('customer_portal.request_access') }}">Request a customer account</a>.</p>
+        <p class="help"><a href="{{ url_for('auth.login_page') }}">Staff sign-in</a></p>
+      </div>
+    {% endif %}
+  </section>
+{% endif %}
+</main><footer class="portal-credit">Powered by <strong>FiveOps</strong></footer><script src="{{ url_for('static', filename='demo_examples.js') }}" defer></script>
+</body></html>

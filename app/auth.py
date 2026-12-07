@@ -2,6 +2,7 @@
 import functools
 import logging
 import re
+from datetime import timedelta
 
 import click
 from flask import (Blueprint, abort, current_app, g, jsonify, redirect,
@@ -9,7 +10,7 @@ from flask import (Blueprint, abort, current_app, g, jsonify, redirect,
 from itsdangerous import BadSignature, URLSafeTimedSerializer
 
 from . import db
-from .models import ROLES, AuditEvent, User
+from .models import ROLES, AuditEvent, User, utcnow
 
 bp = Blueprint("auth", __name__, cli_group=None)
 log = logging.getLogger(__name__)
@@ -135,6 +136,7 @@ def seed_admin(app):
 # ---- Pages -------------------------------------------------------------
 
 @bp.get("/login")
+@bp.get("/staff/login")
 def login_page():
     if current_user() is not None:
         return redirect(url_for("dashboard"))
@@ -224,6 +226,8 @@ def update_user(user_id):
     if "role" in data:
         if data["role"] not in ROLES:
             return bad("role must be " + " or ".join(ROLES))
+        if user.id == current_user().id and data["role"] != user.role:
+            return bad("you cannot change your own role")
         user.role = data["role"]
         changes.append(f"role={user.role}")
     if "active" in data:
@@ -246,6 +250,30 @@ def update_user(user_id):
 
 
 # ---- Audit log ----------------------------------------------------------
+
+@bp.get("/security/alerts")
+@login_required("admin")
+def security_alerts():
+    """Advisory summary of audit events for this support desk."""
+    now = utcnow()
+    failed = AuditEvent.query.filter(
+        AuditEvent.action.in_(("auth.login_failed", "customer.login_failed")),
+        AuditEvent.created_at >= now - timedelta(minutes=30),
+        AuditEvent.created_at <= now,
+    ).count()
+    changes = AuditEvent.query.filter(
+        AuditEvent.action.in_(("user.created", "user.updated", "customer.login_created")),
+        AuditEvent.created_at >= now - timedelta(hours=24),
+        AuditEvent.created_at <= now,
+    ).order_by(AuditEvent.created_at.desc(), AuditEvent.id.desc()).limit(10).all()
+    response = jsonify(
+        failed_signins=failed,
+        repeated_failures=failed >= 3,
+        account_changes=[event.to_dict() for event in changes],
+    )
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
 
 @bp.get("/audit")
 @login_required("admin")

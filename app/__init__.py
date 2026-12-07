@@ -71,6 +71,10 @@ def create_app(test_config=None):
     from .tickets import bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(bp)
+    from .customer_portal import bp as customer_portal_bp
+    app.register_blueprint(customer_portal_bp)
+    from .jenkins_status import bp as jenkins_bp, controller_origin
+    app.register_blueprint(jenkins_bp)
     with app.app_context():
         try:
             db.create_all()
@@ -98,12 +102,23 @@ def create_app(test_config=None):
     def version():
         return jsonify(version=os.environ.get("APP_VERSION", "dev"))
 
+    @app.get("/staff", strict_slashes=False)
+    def staff_entry():
+        if current_user() is None:
+            return redirect(url_for("auth.login_page"))
+        return redirect(url_for("dashboard"))
+
     @app.get("/")
+    def welcome():
+        return render_template("welcome.html")
+
+    @app.get("/staff/dashboard", strict_slashes=False)
     def dashboard():
         user = current_user()
         if user is None:
             return redirect(url_for("auth.login_page"))
-        return render_template("dashboard.html", user=user)
+        return render_template("dashboard.html", user=user,
+                               jenkins_origin=controller_origin() if user.role == "admin" else None)
 
     @app.errorhandler(404)
     def not_found(_exc):

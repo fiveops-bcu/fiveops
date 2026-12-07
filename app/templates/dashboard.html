@@ -175,6 +175,9 @@
     .metric.mine { color: #6d4bb8; }
     .user-pill strong { font-weight: 650; }
     header button.logout { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.25); }
+    header a.admin-shortcut { color: #fff; border: 1px solid rgba(255,255,255,0.45); border-radius: 0.5rem; padding: 0.45rem 0.7rem; font-weight: 600; text-decoration: none; }
+    header a.admin-shortcut:hover { background: rgba(255,255,255,0.22); }
+    header a.admin-shortcut:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
     header button.logout:hover { background: rgba(255,255,255,0.22); }
     .filters input[type="search"] { min-width: 200px; }
     .prio { display: inline-block; border-radius: 6px; padding: 0.1rem 0.45rem; font-size: 0.72rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -193,11 +196,21 @@
     button.danger { background: #fff; color: #b42318; border-color: #f2c4c0; }
     button.danger:hover { background: #fdecea; }
     textarea { border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem 0.65rem; min-height: 70px; resize: vertical; }
+    .staff-filters { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: .6rem; }
+    .staff-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+    .security-panel { border: 1px solid var(--line); border-radius: 8px; padding: .8rem; margin: .85rem 0; }
+    .security-panel h3 { margin: 0 0 .3rem; }
+    .security-warning { color: #804410; font-weight: 650; }
+    .role-guide { margin-block: .8rem 1rem; }
     .admin-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 0.9rem; }
     .scroll { max-height: 320px; overflow: auto; }
     td.small, th.small { font-size: 0.8rem; }
     @media (max-width: 800px) { .detail-grid, .admin-grid { grid-template-columns: 1fr; } }
-  </style>
+
+.demo-example{margin:.8rem 0;padding:.65rem .85rem;border:1px solid #cedee2;border-radius:8px;background:#f5fafa;font-size:.92rem}
+.demo-example summary{cursor:pointer;font-weight:650;color:#075e63}.demo-example p{margin:.5rem 0}.demo-example .demo-feedback:empty{display:none}
+.demo-fill[hidden]{display:none!important}
+</style>
 </head>
 <body data-role="{{ user.role }}" data-user-id="{{ user.id }}">
   <header>
@@ -209,6 +222,10 @@
       <span class="pill" id="health-pill"><span class="dot" id="health-dot"></span><span id="health-label">Checking health…</span></span>
       <span class="pill">Version <strong id="version-label">…</strong></span>
       <span class="pill user-pill">Signed in as <strong id="user-label">{{ user.username }}</strong> · {{ user.role }}</span>
+      {% if user.role == "admin" %}
+      <a class="admin-shortcut" href="#new-username">Add user</a>
+      {% if jenkins_origin %}<a class="admin-shortcut" id="jenkins-link" href="{{ jenkins_origin }}/login" target="_blank" rel="noopener noreferrer">Open Jenkins</a>{% endif %}
+      {% endif %}
       <button type="button" class="logout" id="logout">Sign out</button>
     </div>
   </header>
@@ -293,12 +310,37 @@
         <div>
           <strong id="detail-subject"></strong>
           <div class="desc" id="detail-desc"></div>
-          <h2>Comments</h2>
+
+          <h2>Customer conversation</h2>
+          <p>Replies here are visible to the customer in their portal.</p>
+          <ul class="comments" id="detail-public-messages"></ul>
+          <form id="public-reply-form">
+            <label for="public-reply-body">Reply to customer</label>
+            <textarea id="public-reply-body" required maxlength="5000"></textarea>
+
+      <details class="demo-example">
+        <summary>Example reply to customer</summary>
+        <p><strong>Reply:</strong> <span data-example-target="public-reply-body">Thanks for reporting this. We are checking the download issue. Could you confirm which report you selected and roughly when the error appeared? Please do not include passwords or other sensitive details.</span></p>
+        <button type="button" class="demo-fill" hidden>Use example reply</button>
+        <p class="demo-feedback" role="status"></p>
+      </details>
+            <button type="submit" class="primary" id="public-reply-send">Send customer reply</button>
+            <div class="msg" id="public-reply-status" role="status"></div>
+          </form>
+          <h2>Internal notes</h2>
+          <p>Internal notes are never shown to the customer.</p>
           <ul class="comments" id="detail-comments"></ul>
           <form id="comment-form">
-            <label for="comment-body">Add a comment</label>
-            <textarea id="comment-body" required maxlength="5000" placeholder="What did you check or tell the customer?"></textarea>
-            <button type="submit" class="primary">Post comment</button>
+            <label for="comment-body">Add an internal note</label>
+            <textarea id="comment-body" required maxlength="5000" placeholder="Private note for staff"></textarea>
+
+      <details class="demo-example">
+        <summary>Example internal note</summary>
+        <p><strong>Internal note:</strong> <span data-example-target="comment-body">Demo note: Check the report export logs for the time the customer reported. Keep this note internal.</span></p>
+        <button type="button" class="demo-fill" hidden>Use example note</button>
+        <p class="demo-feedback" role="status"></p>
+      </details>
+            <button type="submit" class="primary">Save internal note</button>
             <div class="msg" id="comment-msg"></div>
           </form>
         </div>
@@ -347,24 +389,118 @@
     {% if user.role == "admin" %}
     <section class="panel card" id="admin" style="margin-top:1.25rem">
       <h2>Administration</h2>
+      <section class="security-panel" aria-labelledby="security-title">
+        <h3 id="security-title">Security alerts</h3>
+        <p id="security-status" role="status">Checking recent sign-ins.</p>
+        <details>
+          <summary>Recent account changes (up to 10 in the last 24 hours)</summary>
+          <ul id="security-changes"></ul>
+        </details>
+        <button id="security-refresh" type="button">Refresh alerts</button>
+        <details id="security-demo" class="demo-example">
+          <summary>Security demo (simulation)</summary>
+          <p>Walk through a fictional sign-in incident. The demo does not make login attempts, affect accounts, or add audit records.</p>
+          <div id="security-demo-player" hidden>
+            <p id="security-demo-result" role="status" aria-live="polite"></p>
+            <button id="security-demo-next" type="button">Start demo</button>
+            <button id="security-demo-reset" type="button">Reset demo</button>
+          </div>
+          <noscript><p>Demo sequence: failed sign-ins are recorded, an alert appears, the fictional sign-in flow pauses, and it becomes available again after the cooldown.</p></noscript>
+          <p><strong>Live controls:</strong> Staff failures are logged. The administrator alert flags three or more recent failures across staff and customer sign-ins. The customer portal pauses sign-ins after ten recent failures in five minutes. The staff login is not blocked by this alert.</p>
+          <details>
+            <summary>Other security controls to show</summary>
+            <ul>
+              <li><strong>Separate roles:</strong> Admins manage accounts, agents work on tickets, and customers use a different sign-in page.</li>
+              <li><strong>Ticket privacy:</strong> Customers can open and message only on their own tickets. Customer replies are separate from internal staff notes.</li>
+              <li><strong>Account approval:</strong> Submitting the customer access form does not create a login. An administrator verifies the request before approving.</li>
+            </ul>
+          </details>
+        </details>
+      </section>
+      <section class="security-panel" aria-labelledby="jenkins-title">
+        <h3 id="jenkins-title">Jenkins checks</h3>
+        <p>Read-only. This panel checks the FiveOps main build. It never starts builds or deploys anything.</p>
+        <p id="jenkins-status" role="status">Not checked yet.</p>
+        <p id="jenkins-next"></p>
+        <button id="jenkins-refresh" type="button">Check Jenkins</button>
+        <ul id="jenkins-builds" aria-label="Recent builds"></ul>
+        <ul id="jenkins-stages" aria-label="Stage results for latest build"></ul>
+        <p id="jenkins-stage-note"></p>
+        <details>
+          <summary>What to check when a build fails</summary>
+          <ul>
+            <li><strong>Checkout or missing main job:</strong> confirm the multibranch job points at the FiveOps repository and discovers main. Check the GitHub read credential and branch scan log.</li>
+            <li><strong>Tests:</strong> check the first pytest failure, the PostgreSQL test service, and the coverage result. A failed gate is not a Jenkins outage.</li>
+            <li><strong>Gitleaks, Bandit or Trivy:</strong> open the scanner report. Fix or review the flagged finding rather than bypassing the gate.</li>
+            <li><strong>Image build or GHCR publish:</strong> check Docker on the build agent, image tag, and the scoped registry credential.</li>
+            <li><strong>TEST deployment:</strong> check the first failed Ansible task, target reachability, and the running app's health and version. Keep PROD separate and gated.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Set up read access</summary>
+          <p>Use an authorised Jenkins account with controller read access and read access to the FiveOps job only. Do not grant Build, Configure, Credentials, or Admin permissions for this panel. Keep anonymous access off.</p>
+          <p>Set <code>FIVEOPS_JENKINS_HOST</code> and, if needed, <code>FIVEOPS_JENKINS_USER</code> and <code>FIVEOPS_JENKINS_TOKEN</code> in the application process environment. Set them privately before startup. Never paste a token here, in chat, or in Git.</p>
+          <p>Expected multibranch job: <strong>FiveOps-Pipeline / main</strong>. A different job name can be set locally with <code>FIVEOPS_JENKINS_JOB</code>. Stage results are optional and depend on the Jenkins Pipeline REST API.</p>
+          <p><a href="https://www.jenkins.io/doc/book/using/remote-access-api/" target="_blank" rel="noopener noreferrer">Jenkins Remote Access API documentation</a></p>
+        </details>
+      </section>
+      <details class="role-guide" open>
+        <summary>Role permissions</summary>
+        <ul>
+          <li><strong>Agent:</strong> add customers, work tickets and leave comments.</li>
+          <li><strong>Admin:</strong> everything an agent can do, plus manage staff accounts, view the audit log and delete tickets.</li>
+          <li><strong>Customer:</strong> a separate portal login, when enabled. Customers cannot use the staff dashboard.</li>
+        </ul>
+      </details>
       <div class="admin-grid">
-        <form id="user-form">
+        <form id="user-form" aria-labelledby="user-form-title">
+          <h3 id="user-form-title">Add a staff user</h3>
+          <p>Choose Agent for day-to-day ticket work or Admin to manage users and view the audit log. <a href="#customer-name">Add a customer</a> instead if they do not need a staff login.</p>
           <label for="new-username">New username</label>
-          <input id="new-username" type="text" required maxlength="64" placeholder="aissatou">
+          <input id="new-username" type="text" required maxlength="64" placeholder="e.g. demo.agent">
           <label for="new-password">Temporary password (8+ characters)</label>
           <input id="new-password" type="password" required minlength="8" autocomplete="new-password">
           <label for="new-role">Role</label>
           <select id="new-role"><option value="agent">Agent</option><option value="admin">Admin</option></select>
-          <button type="submit" class="primary">Create account</button>
-          <div class="msg" id="user-msg"></div>
+          <button type="submit" class="primary">Create staff account</button>
+          <div class="msg" id="user-msg" role="status" aria-live="polite"></div>
         </form>
-        <div class="scroll">
-          <table>
-            <thead><tr><th>User</th><th>Role</th><th>Active</th><th>Action</th></tr></thead>
-            <tbody id="user-body"></tbody>
-          </table>
+        <div>
+          <h3 id="staff-settings">Manage staff</h3>
+          <div class="staff-filters">
+            <div><label for="staff-search">Find staff</label><input id="staff-search" type="search"></div>
+            <div><label for="staff-role">Filter by role</label><select id="staff-role"><option value="">All roles</option><option value="agent">Agent</option><option value="admin">Admin</option></select></div>
+            <div><label for="staff-state">Account status</label><select id="staff-state"><option value="">All accounts</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+          </div>
+          <p id="staff-count" role="status"></p>
+          <p class="msg" id="staff-msg" role="status"></p>
+          <div class="scroll">
+            <table aria-labelledby="staff-settings">
+              <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="user-body"></tbody>
+            </table>
+          </div>
         </div>
       </div>
+      <section aria-labelledby="customer-access-heading">
+        <h2 id="customer-access-heading">Customer access requests</h2>
+        <p>Review requests from the Evolving Ltd customer sign-in page.</p>
+        <p><a href="{{ url_for('customer_portal.review_access') }}">Review customer access requests</a></p>
+      </section>
+      <details class="role-guide">
+        <summary>Add a customer login</summary>
+        <p>Link a username and password to an existing customer. They can report issues, track their own tickets and message support, but cannot see internal staff notes. <a href="/customer/login">Customer sign-in</a></p>
+        <form id="customer-login-form">
+          <label for="portal-customer">Customer record</label>
+          <select id="portal-customer" required></select>
+          <label for="portal-username">Customer username</label>
+          <input id="portal-username" required minlength="3" maxlength="64" autocomplete="off">
+          <label for="portal-password">Customer password (12+ characters)</label>
+          <input id="portal-password" type="password" required minlength="12" maxlength="128" autocomplete="new-password">
+          <button type="submit" class="primary">Create customer login</button>
+          <p id="portal-msg" class="msg" role="status"></p>
+        </form>
+      </details>
       <h2 style="margin-top:1rem">Audit log (latest 50)</h2>
       <div class="scroll">
         <table>
@@ -391,7 +527,7 @@
     async function getJson(url, options) {
       const res = await fetch(url, options);
       if (res.status === 401) {
-        window.location.href = "/login";
+        window.location.href = "/staff/login";
         throw new Error("Session expired");
       }
       if (res.status === 204) return {};
@@ -462,6 +598,15 @@
 
     async function loadCustomers() {
       customers = await getJson("/customers");
+      const portal = $("portal-customer");
+      if (portal) {
+        const previousCustomer = portal.value;
+        portal.replaceChildren(new Option("Select a customer", ""));
+        for (const customer of customers) {
+          const id = String(customer.id);
+          portal.add(new Option(customer.name + " (" + customer.email + ")", id, false, id === previousCustomer));
+        }
+      }
       const select = $("ticket-customer");
       const previous = select.value;
       select.innerHTML = '<option value="">Select a customer</option>';
@@ -566,6 +711,10 @@
 
     async function showTicket(id) {
       const t = await getJson("/tickets/" + id);
+      if (openTicket !== id) {
+        $("public-reply-form").reset();
+        $("public-reply-status").textContent = "";
+      }
       openTicket = id;
       $("detail").hidden = false;
       $("detail-title").textContent = "Ticket #" + t.id;
@@ -593,27 +742,157 @@
         list.appendChild(li);
       });
       $("detail-delete").hidden = ROLE !== "admin";
+      await loadPublicMessages(id);
       $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function renderUsers() {
-      $("user-body").innerHTML = "";
-      users.forEach(function (u) {
+      const body = $("user-body");
+      const query = $("staff-search").value.trim().toLowerCase();
+      const role = $("staff-role").value;
+      const state = $("staff-state").value;
+      const matching = users.filter(u => (!role || role === u.role)
+        && (!state || (state === "active") === u.active)
+        && u.username.toLowerCase().includes(query));
+      body.replaceChildren();
+      $("staff-count").textContent = matching.length + " of " + users.length + " staff accounts";
+      matching.forEach(function (u) {
         const tr = document.createElement("tr");
-        const self = u.id === ME;
-        tr.innerHTML = "<td>" + escapeHtml(u.username) + "</td><td>" + escapeHtml(u.role) +
-          "</td><td>" + (u.active ? "Yes" : "No") + "</td><td>" +
-          (self ? "—" : '<button type="button" class="small">' + (u.active ? "Deactivate" : "Reactivate") + "</button>") + "</td>";
-        $("user-body").appendChild(tr);
-        const btn = tr.querySelector("button");
-        if (btn) btn.addEventListener("click", async function () {
-          try {
-            await send("/users/" + u.id, "PATCH", { active: !u.active });
-            await loadUsers();
-            await loadAudit();
-          } catch (err) { showError(err); }
-        });
+        for (const value of [u.username, u.role === "admin" ? "Admin" : "Agent", u.active ? "Active" : "Inactive"]) {
+          const td = tr.insertCell();
+          td.textContent = value;
+        }
+        const cell = tr.insertCell();
+        if (u.id === ME) {
+          cell.textContent = "Your account (protected)";
+        } else {
+          const actions = document.createElement("div");
+          actions.className = "staff-actions";
+          const select = document.createElement("select");
+          select.setAttribute("aria-label", "Role for " + u.username);
+          for (const [label, value] of [["Agent", "agent"], ["Admin", "admin"]]) {
+            select.add(new Option(label, value, false, value === u.role));
+          }
+          const save = document.createElement("button");
+          save.type = "button";
+          save.textContent = "Save role";
+          save.disabled = true;
+          select.addEventListener("change", () => { save.disabled = select.value === u.role; });
+          save.addEventListener("click", () => {
+            const next = select.value;
+            if (next === u.role || !window.confirm("Change " + u.username + " to " + next + "?")) return;
+            saveStaff(u, {role: next}, actions, save);
+          });
+          const toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.textContent = u.active ? "Deactivate" : "Reactivate";
+          toggle.addEventListener("click", () => {
+            if (window.confirm(toggle.textContent + " " + u.username + "?")) {
+              saveStaff(u, {active: !u.active}, actions, toggle);
+            }
+          });
+          actions.append(select, save, toggle);
+          cell.append(actions);
+        }
+        body.appendChild(tr);
       });
+    }
+
+    async function saveStaff(user, data, actions, button) {
+      const msg = $("staff-msg");
+      const fields = [...actions.querySelectorAll("button, select")];
+      const disabled = fields.map(field => field.disabled);
+      fields.forEach(field => { field.disabled = true; });
+      msg.textContent = "";
+      try {
+        await send("/users/" + user.id, "PATCH", data);
+        msg.className = "msg ok";
+        msg.textContent = "Saved changes for " + user.username + ".";
+        try {
+          await loadUsers();
+          await loadAudit();
+          await loadSecurityAlerts();
+        } catch (_) {
+          msg.textContent += " Refresh to reload the staff list or audit log.";
+        }
+        $("staff-search").focus();
+      } catch (err) {
+        msg.className = "msg error";
+        msg.textContent = err.message;
+        fields.forEach((field, i) => { field.disabled = disabled[i]; });
+        button.focus();
+      }
+    }
+
+    async function checkJenkins() {
+      const button = $("jenkins-refresh");
+      const status = $("jenkins-status");
+      const builds = $("jenkins-builds");
+      const stages = $("jenkins-stages");
+      button.disabled = true;
+      status.textContent = "Checking Jenkins...";
+      $("jenkins-next").textContent = "";
+      $("jenkins-stage-note").textContent = "";
+      builds.replaceChildren();
+      stages.replaceChildren();
+      try {
+        const snapshot = await getJson("/admin/jenkins/status");
+        status.textContent = snapshot.message;
+        $("jenkins-next").textContent = snapshot.next_step || "";
+        for (const build of snapshot.builds) {
+          const row = document.createElement("li");
+          row.append(document.createTextNode("#" + build.number + " | " + build.result
+            + (build.when ? " | " + formatWhen(build.when) : "")
+            + (build.duration_seconds !== null ? " | " + build.duration_seconds + "s" : "") + " "));
+          const link = document.createElement("a");
+          link.href = build.console;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "View console";
+          row.append(link);
+          builds.append(row);
+        }
+        for (const stage of snapshot.stages) {
+          const row = document.createElement("li");
+          row.textContent = stage.name + " | " + stage.status;
+          stages.append(row);
+        }
+        $("jenkins-stage-note").textContent = snapshot.stage_note || "";
+      } catch (_) {
+        status.textContent = "The local Jenkins check could not be loaded.";
+        $("jenkins-next").textContent = "Sign in as a FiveOps admin and try again.";
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function loadSecurityAlerts() {
+      const status = $("security-status");
+      try {
+        const result = await getJson("/security/alerts");
+        const count = result.failed_signins;
+        status.className = result.repeated_failures ? "security-warning" : "";
+        status.textContent = (result.repeated_failures ? "Review sign-in activity. " : "")
+          + count + " failed sign-in" + (count === 1 ? "" : "s") + " in the past 30 minutes.";
+        const list = $("security-changes");
+        list.replaceChildren();
+        for (const change of result.account_changes) {
+          const item = document.createElement("li");
+          item.textContent = formatWhen(change.created_at) + " | " + (change.user || "Unknown staff")
+            + (change.action.endsWith("created") ? " created" : " updated") + " account #" + change.entity_id
+            + (change.detail ? " (" + change.detail + ")" : "");
+          list.appendChild(item);
+        }
+        if (!list.children.length) {
+          const item = document.createElement("li");
+          item.textContent = "No recent account changes.";
+          list.appendChild(item);
+        }
+      } catch (_) {
+        status.className = "security-warning";
+        status.textContent = "Security alerts are unavailable. Try refreshing or check the audit log.";
+        $("security-changes").replaceChildren();
+      }
     }
 
     async function loadAudit() {
@@ -636,7 +915,7 @@
 
     $("logout").addEventListener("click", async function () {
       await fetch("/auth/logout", { method: "POST" });
-      window.location.href = "/login";
+      window.location.href = "/staff/login";
     });
 
     $("detail-close").addEventListener("click", function () {
@@ -654,6 +933,63 @@
       } catch (err) { showError(err); }
     });
 
+
+    function publicMessageUrl(id) {
+      return "/customer/staff/tickets/" + id + "/messages";
+    }
+
+    async function loadPublicMessages(id) {
+      const list = $("detail-public-messages");
+      list.textContent = "Loading conversation...";
+      try {
+        const messages = await getJson(publicMessageUrl(id));
+        if (openTicket !== id) return;
+        list.replaceChildren();
+        if (!messages.length) {
+          const empty = document.createElement("li");
+          empty.textContent = "No customer messages yet.";
+          list.appendChild(empty);
+        }
+        messages.forEach(function (message) {
+          const li = document.createElement("li");
+          const heading = document.createElement("div");
+          const body = document.createElement("div");
+          heading.className = "who";
+          heading.textContent = (message.sender === "customer" ? "Customer" : "Support")
+            + " | " + formatWhen(message.created_at);
+          body.className = "body";
+          body.textContent = message.body;
+          li.append(heading, body);
+          list.appendChild(li);
+        });
+      } catch (err) {
+        if (openTicket === id) list.textContent = "Could not load the conversation.";
+      }
+    }
+
+    $("public-reply-form").addEventListener("submit", async function (event) {
+      event.preventDefault();
+      const id = openTicket;
+      const form = event.currentTarget;
+      const status = $("public-reply-status");
+      const sendButton = $("public-reply-send");
+      if (!id || sendButton.disabled) return;
+      sendButton.disabled = true;
+      status.textContent = "";
+      try {
+        await send(publicMessageUrl(id), "POST", { body: $("public-reply-body").value });
+        if (openTicket === id) {
+          form.reset();
+          await loadPublicMessages(id);
+          if (openTicket === id) status.textContent = "Reply sent to the customer.";
+        }
+      } catch (err) {
+        if (openTicket === id) status.textContent = err.message;
+      } finally {
+        sendButton.disabled = false;
+      }
+    });
+
     $("comment-form").addEventListener("submit", async function (ev) {
       ev.preventDefault();
       const msg = $("comment-msg");
@@ -662,7 +998,7 @@
         await send("/tickets/" + openTicket + "/comments", "POST", { body: $("comment-body").value });
         $("comment-form").reset();
         msg.className = "msg ok";
-        msg.textContent = "Comment posted.";
+        msg.textContent = "Internal note saved.";
         await showTicket(openTicket);
       } catch (err) {
         msg.className = "msg error";
@@ -713,6 +1049,37 @@
     });
 
     if (ROLE === "admin") {
+      $("jenkins-refresh").addEventListener("click", checkJenkins);
+      $("security-refresh").addEventListener("click", loadSecurityAlerts);
+      loadSecurityAlerts();
+      setInterval(loadSecurityAlerts, 60000);
+      $("customer-login-form").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const button = form.querySelector("button[type=submit]");
+        const msg = $("portal-msg");
+        button.disabled = true;
+        msg.className = "msg";
+        try {
+          await send("/customer/accounts", "POST", {
+            customer_id: Number($("portal-customer").value),
+            username: $("portal-username").value,
+            password: $("portal-password").value
+          });
+          form.reset();
+          msg.className = "msg ok";
+          msg.textContent = "Customer login created.";
+          await loadSecurityAlerts();
+        } catch (err) {
+          msg.className = "msg error";
+          msg.textContent = err.message;
+        } finally {
+          button.disabled = false;
+        }
+      });
+      $("staff-search").addEventListener("input", renderUsers);
+      $("staff-role").addEventListener("change", renderUsers);
+      $("staff-state").addEventListener("change", renderUsers);
       $("user-form").addEventListener("submit", async function (ev) {
         ev.preventDefault();
         const msg = $("user-msg");
@@ -728,6 +1095,7 @@
           msg.textContent = "Account created.";
           await loadUsers();
           await loadAudit();
+          await loadSecurityAlerts();
         } catch (err) {
           msg.className = "msg error";
           msg.textContent = err.message;
@@ -740,10 +1108,42 @@
       $("ticket-msg").textContent = err.message;
     }
 
+
+    if ($("security-demo-player")) {
+      const scenes = [
+        "Normal operation: the fictional customer sign-in is available.",
+        "Failed sign-ins: the fictional audit records the failures without recording passwords.",
+        "Alert raised: three recent failures make a warning visible to the fictional administrator.",
+        "Temporary pause: the fictional customer sign-in stops accepting new attempts after repeated failures.",
+        "Cooldown ends: customer sign-in is available again. The administrator can still review the fictional audit history."
+      ];
+      const player = $("security-demo-player");
+      const next = $("security-demo-next");
+      const result = $("security-demo-result");
+      let position = -1;
+      function renderSecurityDemo() {
+        result.textContent = position < 0 ? "Ready. No real activity will be generated."
+          : "Step " + (position + 1) + " of " + scenes.length + ": " + scenes[position];
+        next.textContent = position < 0 ? "Start demo" : (position === scenes.length - 1 ? "Replay demo" : "Next step");
+      }
+      next.addEventListener("click", function () {
+        position = (position + 1) % scenes.length;
+        renderSecurityDemo();
+      });
+      $("security-demo-reset").addEventListener("click", function () {
+        position = -1;
+        renderSecurityDemo();
+        next.focus();
+      });
+      player.hidden = false;
+      renderSecurityDemo();
+    }
+
     loadHealth();
     loadVersion();
     refresh().catch(showError);
     setInterval(loadHealth, 15000);
   </script>
+<script src="{{ url_for('static', filename='demo_examples.js') }}" defer></script>
 </body>
 </html>
