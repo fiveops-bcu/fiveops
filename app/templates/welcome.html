@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support centre | Evolving Ltd</title>
+<style>
+:root{color-scheme:light;--ink:#122d34;--muted:#43616a;--deep:#092e34;--green:#075e56;--pale:#e9f6f1;--line:#d3e6e1}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f8f6;color:var(--ink);font:1rem/1.55 system-ui,-apple-system,sans-serif}
+.shell{width:min(1060px,calc(100% - 2rem));margin-inline:auto}
+.hero{background:radial-gradient(ellipse at 100% 0,#1a5355 0,transparent 57%),var(--deep);color:#fff;padding:1.5rem 0 clamp(3.75rem,8vw,6rem)}
+.brand{display:flex;align-items:center;gap:.7rem;font-size:1.05rem;font-weight:750;letter-spacing:.01em}
+.mark{display:grid;place-items:center;width:2.35rem;height:2.35rem;border-radius:.65rem;color:#0b3a36;background:#d4f5e6;font-weight:850}
+.eyebrow{font-size:.78rem;text-transform:uppercase;font-weight:750;letter-spacing:.13em;color:#b2f0d6;margin:clamp(2rem,5vw,4rem) 0 .5rem}
+h1{font-size:clamp(2.45rem,7vw,4.65rem);letter-spacing:-.045em;line-height:1.02;margin:0;max-width:18ch}
+.lead{max-width:47ch;color:#d5eae7;margin:1rem 0 0;font-size:clamp(1rem,2vw,1.18rem)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:-2rem}
+.card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:1.15rem;background:#fff;padding:clamp(1.1rem,3vw,2rem);box-shadow:0 .65rem 2rem #153f3820}
+.icon{border-radius:.75rem;display:grid;place-items:center;width:3rem;height:3rem;background:var(--pale);color:var(--green)}
+.icon svg{width:1.45rem;height:1.45rem;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.team .icon{background:#ecf1fa;color:#234572}
+.card-tag{margin:1rem 0 .35rem;font-size:.78rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.card h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.16;margin:0}
+.card p:not(.card-tag){color:var(--muted);margin:.65rem 0 1.1rem}
+.actions{display:flex;align-items:baseline;flex-wrap:wrap;gap:.45rem 1rem;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:44px;padding:.65rem 1rem;border-radius:.55rem;border:1px solid transparent;background:var(--green);color:#fff;text-decoration:none;font-weight:700}
+.btn:hover{background:#074b45}.team .btn{background:#fff;color:#234572;border-color:#9db0ce}.team .btn:hover{background:#ecf1fa}
+a{color:var(--green);text-underline-offset:.18em}a:focus-visible{outline:3px solid #bd7720;outline-offset:4px}
+footer{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;color:var(--muted);font-size:.875rem;padding:1.6rem 0 2rem}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.card{box-shadow:0 .4rem 1.2rem #153f381a}.actions{align-items:center}.hero{padding-bottom:3.6rem}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="shell">
+    <div class="brand"><span class="mark" aria-hidden="true">E</span> Evolving Ltd</div>
+    <p class="eyebrow">Support centre</p>
+    <h1>Welcome to Evolving Ltd support</h1>
+    <p class="lead">Choose the customer portal to get help, or open the staff desk to manage support requests.</p>
+  </div>
+</header>
+<main class="shell grid" aria-label="Choose your portal">
+  <section class="card" aria-labelledby="customer-card">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4V5Z"/><path d="M8 9h8M8 13h5"/></svg></span>
+    <p class="card-tag">For customers</p>
+    <h2 id="customer-card">Customer portal</h2>
+    <p>Report a new issue, track an existing ticket and message the support team.</p>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('customer_portal.tickets') }}">Open customer portal <span aria-hidden="true">&rarr;</span></a>
+      <a href="{{ url_for('customer_portal.request_access') }}">Request an account</a>
+    </div>
+  </section>
+  <section class="card team" aria-labelledby="staff-card">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1M4 12h16m-10 0v2h4v-2"/></svg></span>
+    <p class="card-tag">For agents and administrators</p>
+    <h2 id="staff-card">Staff desk</h2>
+    <p>Review incoming tickets, update progress and reply to customers.</p>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('staff_entry') }}">Open staff desk <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+</main>
+<footer class="shell"><span>Evolving Ltd Support</span><span>Powered by <strong>FiveOps</strong></span></footer>
+</body>
+</html>

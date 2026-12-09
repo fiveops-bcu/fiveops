@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Customer access requests | FiveOps staff</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff5f5;color:#102938;font:1rem/1.5 system-ui,sans-serif}main{width:min(49rem,calc(100% - 2rem));margin:2rem auto;background:white;border:1px solid #cedee2;border-radius:12px;padding:clamp(1rem,4vw,2rem)}
+a{color:#075e63}li{margin:1rem 0;padding:1rem;display:block;border:1px solid #cedee2;border-radius:8px;overflow-wrap:anywhere}ol{padding:0}button{background:#0b625d;color:white;border:1px solid #0b625d;padding:.55rem .8rem;border-radius:7px;margin:.6rem .4rem 0 0;font:inherit;cursor:pointer}
+button.secondary{background:white;color:#153f3e}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #08768a;outline-offset:3px}.issued{background:#eaf6fb;padding:.65rem 1rem;border-radius:8px;overflow-wrap:anywhere}.error{color:#a02323}.meta{color:#3f5667}
+</style>
+</head>
+<body><main>
+<p><a href="{{ url_for('dashboard') }}">Back to staff dashboard</a></p>
+<h1>Customer access requests</h1>
+<p>Verify the requester's identity and email using your normal support process before approving. Matching verified emails link to existing customer records and their tickets.</p>
+{% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if issued %}
+<section class="issued" aria-labelledby="issued-heading">
+  <h2 id="issued-heading">Account created for request #{{ issued.request_id }}</h2>
+  <p>Share these credentials privately with the verified customer. The password is shown only in this response; nothing has been emailed.</p>
+  <dl><dt>Username</dt><dd><code>{{ issued.username }}</code></dd><dt>Password</dt><dd><code>{{ issued.password }}</code></dd></dl>
+  <p><a href="{{ url_for('customer_portal.review_access') }}">Hide credentials and return to the queue</a></p>
+</section>
+{% endif %}
+<ol aria-label="Pending access requests">
+{% for item in items %}
+<li>
+  <strong>{{ item.name }}</strong> &middot; {{ item.email }}
+  <p class="meta">Request #{{ item.id }} &middot; {{ item.requested_at.strftime('%d %b %Y, %H:%M UTC') }}</p>
+  <form method="post" action="{{ url_for('customer_portal.decide_access', entry_id=item.id) }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label><input type="checkbox" name="verified" value="yes"> I verified the customer's identity and email.</label><br>
+    <button name="decision" value="approve">Approve and create login</button>
+    <button class="secondary" name="decision" value="decline">Decline request</button>
+  </form>
+</li>
+{% else %}
+<li>No pending requests.</li>
+{% endfor %}
+</ol>
+</main></body></html>

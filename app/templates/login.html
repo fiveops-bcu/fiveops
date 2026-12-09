@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FiveOps · Sign in</title>
+  <title>Staff sign-in | FiveOps</title>
   <style>
     :root { --navy: #0f2a43; --teal: #0f7a75; --teal-dark: #0b5e5a; --line: #e2e8ef; --muted: #5c6773; }
     * { box-sizing: border-box; }
@@ -17,7 +17,8 @@
       width: min(92vw, 380px); background: #fff; border-radius: 14px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.25); padding: 2rem 1.8rem 1.6rem;
     }
-    h1 { margin: 0; letter-spacing: 0.12em; color: var(--navy); font-size: 1.4rem; }
+    h1 { margin: 0; letter-spacing: 0; color: var(--navy); font-size: 1.4rem; }
+    .brand { color: var(--teal-dark); margin: 0 0 .35rem; font-size: .85rem; font-weight: 700; }
     .sub { margin: 0.2rem 0 1.4rem; color: var(--muted); font-size: 0.9rem; }
     form { display: grid; gap: 0.55rem; }
     label { font-size: 0.8rem; color: var(--muted); }
@@ -34,16 +35,19 @@
 </head>
 <body>
   <main class="box">
-    <h1>FIVEOPS</h1>
-    <p class="sub">Support desk · Evolving Ltd — staff sign in</p>
-    <form id="login-form">
+    <p class="brand">FiveOps staff desk</p>
+    <h1>Staff sign-in</h1>
+    <p class="sub">Evolving Ltd support desk. For agents and administrators only.</p>
+    <form id="login-form" data-destination="{{ url_for('dashboard') }}">
       <label for="username">Username</label>
       <input id="username" name="username" autocomplete="username" required maxlength="64" autofocus>
       <label for="password">Password</label>
       <input id="password" name="password" type="password" autocomplete="current-password" required>
-      <button type="submit">Sign in</button>
+      <button type="submit">Sign in as staff</button>
       <div class="msg" id="login-msg" role="alert"></div>
     </form>
+      <p><a href="/customer/login">Sign in as a customer</a></p>
+    <p><a href="{{ url_for('welcome') }}">Back to welcome page</a></p>
     <p class="foot">Individual accounts only — no shared logins. Ask an administrator for an account.</p>
   </main>
   <script>
@@ -62,7 +66,7 @@
         });
         const body = await res.json().catch(function () { return {}; });
         if (!res.ok) throw new Error(body.error || "Sign in failed");
-        window.location.href = "/";
+        window.location.href = ev.target.dataset.destination;
       } catch (err) {
         msg.textContent = err.message;
       }
